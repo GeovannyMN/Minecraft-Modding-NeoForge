@@ -4,33 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "d6c85437adb51d59",
+        "id": "bb61fb99b5da145b",
         "type": "tabs",
         "children": [
           {
-            "id": "d11699ee0e96694d",
+            "id": "0440e399103a15ba",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "Nova aba"
-            }
-          }
-        ]
-      },
-      {
-        "id": "e46d01388968c342",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "654a61aee299ba57",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Visualização em gráfico"
+              "type": "canvas",
+              "state": {
+                "file": "Sem título.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Sem título"
             }
           }
         ]
@@ -200,8 +191,10 @@
       "bases:Criar nova base": false
     }
   },
-  "active": "654a61aee299ba57",
+  "active": "0440e399103a15ba",
   "lastOpenFiles": [
+    "Sem título 1.canvas",
+    "Sem título.canvas",
     "Client/modelo-e-animacoes.md",
     "Client/particulas.md",
     "Client/hud-blink-wand.md",
@@ -233,7 +226,6 @@
     "Equipamento/00-equipamento.md",
     "Equipamento",
     "Itens/chisel.md",
-    "Itens/blink-wand.md",
     "Itens",
     "Comidas",
     "Tecnico",
