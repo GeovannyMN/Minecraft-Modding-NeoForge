@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:sugar"
+    },
+    "C": {
+      "item": "minecraft:cocoa_beans"
+    },
+    "L": {
+      "item": "minecraft:milk_bucket"
+    }
+  },
+  "pattern": [
+    " A ",
+    "CLC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vohasarpro:chocolated_milk"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "vohasarpro:vohasarite"
+    },
+    "title": {
+      "translate": "advancements.vohasarpro.conquistas.root.title"
+    },
+    "description": {
+      "translate": "advancements.vohasarpro.conquistas.root.description"
+    },
+    "background": "vohasarpro:textures/gui/advancements/backgrounds/vohasar.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

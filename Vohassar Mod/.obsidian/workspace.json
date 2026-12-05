@@ -1,0 +1,242 @@
+{
+  "main": {
+    "id": "4c98a74dce104e98",
+    "type": "split",
+    "children": [
+      {
+        "id": "d6c85437adb51d59",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d11699ee0e96694d",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nova aba"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e46d01388968c342",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "654a61aee299ba57",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Visualização em gráfico"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f450ab42c68e8867",
+    "type": "split",
+    "children": [
+      {
+        "id": "98a32681bc8daae7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d24188af7a382f77",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "9ce5507607c29567",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "80959483b721a983",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f6cca92aa4485fb0",
+    "type": "split",
+    "children": [
+      {
+        "id": "4915661e620818e5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7925464ac49694c4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Bem-vindo.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "e424771dbfccb7a4",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Bem-vindo.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "ac919dd4788c241e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "5e10f1b223982027",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "a720dffb75c997d6",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Bem-vindo.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false
+    }
+  },
+  "active": "654a61aee299ba57",
+  "lastOpenFiles": [
+    "Client/modelo-e-animacoes.md",
+    "Client/particulas.md",
+    "Client/hud-blink-wand.md",
+    "Client/00-client.md",
+    "Client",
+    "Conquistas/voahassando-alto.md",
+    "Conquistas/sabor-brasileiro.md",
+    "Conquistas/aba-vohasar.md",
+    "Conquistas/00-conquistas.md",
+    "Encantamentos/swift-step.md",
+    "Encantamentos/tupas-wrath.md",
+    "Encantamentos/00-encantamentos.md",
+    "Encantamentos",
+    "Mundo/lampada-e-bloco-magico.md",
+    "Mundo/palmeira-e-worldgen.md",
+    "Mundo/blocos-de-vohasarite.md",
+    "Mundo/00-mundo.md",
+    "Mundo",
+    "Bem-vindo.md",
+    "Conquistas/como-adicionar-conquista.md",
+    "Mobs/escopo.md",
+    "Conquistas",
+    "Mobs/capivara.md",
+    "Mobs/hierarquia-e-mobspec.md",
+    "Mobs/00-mobs.md",
+    "Mobs",
+    "Equipamento/escopo.md",
+    "Equipamento/armadura-de-vohassaryte.md",
+    "Equipamento/00-equipamento.md",
+    "Equipamento",
+    "Itens/chisel.md",
+    "Itens/blink-wand.md",
+    "Itens",
+    "Comidas",
+    "Tecnico",
+    "00-inicio.base"
+  ]
+}

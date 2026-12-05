@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.galak.vohasar.regression.AchievementTabAssetsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-01T23:59:26.568Z" hostname="GEOVANNY-PC" time="0.752">
+  <properties/>
+  <testcase name="every mod advancement hangs from the tab root" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.041"/>
+  <testcase name="every advancement is translated in both languages" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.007"/>
+  <testcase name="the tab root file exists where the code expects it" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.685"/>
+  <testcase name="the mod has exactly one advancement root and it is the tab root" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.004"/>
+  <testcase name="AchievementTab.DECLARED is a well-formed list" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.002"/>
+  <testcase name="every advancement has a display, and only the root has a background" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.002"/>
+  <testcase name="AchievementTab.DECLARED matches the advancement files" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.003"/>
+  <testcase name="the tab background is a real PNG with a 16-pixel grid" classname="net.galak.vohasar.regression.AchievementTabAssetsTest" time="0.005"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+#Halve the anvil experience cost of adding an enchantment to vohasarite items.
+halveVohasariteAnvilCost = true
+#Height (Y) at which a blink wand use earns the high altitude advancement.
+# Default: 100.0
+# Range: 0.0 ~ 2048.0
+highAltitudeY = 100.0
+#Durability the blink wand spends per use.
+# Default: 1
+# Range: 1 ~ 100
+blinkWandDurabilityPerUse = 1

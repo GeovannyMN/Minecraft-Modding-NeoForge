@@ -1,0 +1,50 @@
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/time set day
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/time set day
+/time set ni
+/time set night
+/kill @a
+/time set day
+/gam
+/gamemode survival
+/gamemode creative
+/time set d
+/time set day
+/gamemode survival
+/gamemode creative
+/give Dev minecraft:ex
+/give Dev minecraft:explorer_pottery_sherd
+/give Dev minecraft:experience_bottle 640
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/time set day
+/gam
+/gamemode
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/time set day
+/gamemode survival
+/gamemode
+/gamemode creative
+/time set day
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/time set day
