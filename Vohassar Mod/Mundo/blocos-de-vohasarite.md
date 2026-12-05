@@ -14,7 +14,7 @@ Conjunto completo de construção, no mesmo padrão de pedra vanilla:
 |---|---|---|
 | `vohasarite_block` | 2,0 | som de ametista |
 | `raw_vohasarite_block` | 2,0 | som de cluster de ametista |
-| `vohasarite_stair`, `_slab`, `_pressure_plate`, `_button`, `_fence`, `_fence_gate`, `_wall`, `_door`, `_trapdoor` | 1,0 | placa e botão usam `BlockSetType.GOLD` |
+| `vohasarite_stair`, `_slab`, `_pressure_plate`, `_button`, `_fence`, `_fence_gate`, `_wall`, `_door`, `_trapdoor` | 1,0 | placa, botão, porta e alçapão usam `BlockSetType.GOLD`; o portão usa `WoodType.MANGROVE` |
 
 Todos exigem ferramenta correta para dropar. Os minérios (com XP) estão em [[Itens/vohasarite-e-derivados|vohasarite-e-derivados]].
 

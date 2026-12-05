@@ -10,6 +10,8 @@ atualizado: 2026-12-05
 
 Todo recurso declarativo do mod (models, blockstates, tags, loot tables, receitas, loot modifiers, enchantments e features) é gerado por providers e escrito em `src/generated/resources/`. Rodar `./gradlew runData` reescreve essa árvore; ela é versionada e **nunca** editada à mão.
 
+Exceção: tags escritas à mão em `src/main/resources/data/` não passam por provider — `vohasarpro:transformable_items`, `vohasarpro:incorrect_for_vohassaryte_tool` e `minecraft:enchantment/in_enchanting_table`.
+
 `runData` nunca roda na mesma invocação do `runGameTestServer`: o teste leria recursos antigos.
 
 ## Onde está no código

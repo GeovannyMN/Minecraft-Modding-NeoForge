@@ -2,10 +2,10 @@
 tipo: plano
 status: plano
 atualizado: 2026-12-05
-etapa-atual: "capivara (fase 1) implementada; ver secao 9"
+etapa-atual: "fases 0 e 1 concluídas; fase 2 (Tupã-Raiv) é a próxima"
 ---
 
-> [!INFO] Escopo da area de mobs: 7 dos 8 mobs planejados nao existem no codigo. A capivara esta em [[Mobs/capivara]]. Texto migrado de `docs/mobs.md` em 2026-12-05 sem reescrita; as fases estao na secao 9 e ainda nao ha checklist por etapa.
+> [!INFO] Escopo da área de mobs: 7 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]]. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na seção 9 e ainda não há checklist por etapa.
 
 # Vohasar — Plano Unificado de Mobs (Hostis + Passivos)
 
@@ -27,7 +27,7 @@ Escopo consolidado: **8 mobs** — 4 hostis (Tupã-Raiv, Curupira, Mapinguari, G
 | **Pacotes e arquivos** | espalhado na prosa | espalhado na prosa | **§8, mapa único de classes e providers** |
 | Fases | 5 ondas hostis | 5 ondas passivas | §9, uma sequência de **10 etapas** (fase 0 a 9) |
 | Riscos | 5 itens | 7 itens | §10, 12 itens sem repetição |
-| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **73 gametests** em 7 classes (`ModGameTests` com 1779 linhas) |
+| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **74 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
 | Total de animações do plano hostil | linha "17 usos" | — | **corrigido**: a soma real é 23 usos / 14 definições / ~150 keyframes |
 
 Divergência real entre os dois planos, agora resolvida explicitamente: o hostil deixava **spawn natural fora do escopo** e o passivo já o definia por *biome modifier*. Decisão única em §7.2: ovos de spawn para os 8 desde a fase 0; spawn natural por biome modifier para os passivos no seu próprio ciclo; hostis só na fase 9.
@@ -153,7 +153,7 @@ A capivara **não dropa nada ao ser abatida**; o loot dela é uma interação:
 2. O item é consumido e há **30% de chance** de ela devolver **um item mais poderoso**: `VOHASARITE`, em `CapivaraMob.rewardItem()`.
 3. Em caso de falha, nada volta: a capivara toca `VILLAGER_NO` (e `VILLAGER_YES` no sucesso, sem partícula) e a próxima troca espera 2400 ticks.
 
-A chance mora em `rollBarter(RandomSource)` — método puro no default da interface, onde a rolagem é `getRandom().nextInt(100) < 30` com o comentário "30%", nunca `0.3f`. Um `RandomSource` semeado testa 1000 rolagens contra a faixa 270–330 sem flakiness (§7.4). A interação entra por `mobInteract(Player, InteractionHand)` sobrescrito **apenas** na capivara.
+A chance mora em `rollBarter(RandomSource)` — método puro no default da interface, onde a rolagem é `random.nextInt(100) < BARTER_CHANCE_PERCENT` com o comentário "30%", nunca `0.3f`. Um `RandomSource` semeado testa 1000 rolagens contra a faixa 270–330 sem flakiness (§7.4). A interação entra por `mobInteract(Player, InteractionHand)` sobrescrito **apenas** na capivara.
 
 Decisões ainda abertas:
 
@@ -225,7 +225,7 @@ Spawn natural no NeoForge é **biome modifier JSON no datagen** — `BiomeModifi
 
 ### 7.4 Testes
 
-Nova classe `EntityGameTests` — `ModGameTests` já tem 1779 linhas e não deve inchar. O ponto de OO aqui é que os testes de base são **parametrizados pela lista de specs**, então um mob novo nasce coberto:
+Nova classe `EntityGameTests` — `ModGameTests` já tem 1820 linhas e não deve inchar. O ponto de OO aqui é que os testes de base são **parametrizados pela lista de specs**, então um mob novo nasce coberto:
 
 | Teste | Alcance | O que garante |
 |---|---|---|
@@ -250,7 +250,7 @@ Consequência prática: ao adicionar um mob concreto, os testes marcados "todos 
 ./gradlew runGameTestServer
 ```
 
-Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **73 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
+Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **74 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
 
 ## 8. Pacotes e caminhos de arquivo
 
@@ -338,7 +338,7 @@ O registro dos renderers entra em `Vohasar.ClientModEvents` (`src/main/java/net/
 
 | Classe | Caminho | Papel |
 |---|---|---|
-| `EntityGameTests` | `src/main/java/net/galak/vohasar/gametest/EntityGameTests.java` | os gametests da §7.4, fora de `ModGameTests` (1779 linhas) |
+| `EntityGameTests` | `src/main/java/net/galak/vohasar/gametest/EntityGameTests.java` | os gametests da §7.4, fora de `ModGameTests` (1820 linhas) |
 
 ### 8.9 Recursos e saída gerada
 
@@ -434,13 +434,13 @@ Armadura vanilla trava em 20 (redução máxima de 80%). Progressão acima disso
 
 Conteúdo criativo (nomes finais, pelagens, sons, qual item é a oferta e qual é o retorno da capivara), valores de balanceamento além dos já fechados em §3, e implementação de telas ou conquistas ligadas aos mobs. Essas decisões continuam do diretor criativo do projeto.
 
-Documentos irmãos no repositório: `docs/comidas.md` — fonte das comidas que alimentam capivara, arara e mico — e `docs/conquistas.md` — como uma conquista é declarada e testada.
+Documentos irmãos na vault: [[Comidas/00-comidas|Comidas]] — as comidas que alimentam capivara, arara e mico — e [[Conquistas/como-adicionar-conquista|como adicionar conquista]].
 
 ## 13. Progresso de implementação — fases 0 e 1 (capivara)
 
 Registro do que foi realmente construído, conferido contra este plano. Estado em 4/12/2026: fases 0 e 1 concluídas e verificadas; **nada commitado** (as mudanças estão no working tree).
 
-Verificação executada nesta ordem: `./gradlew compileJava` (OK), `./gradlew runData` (OK — gerou `loot_table/entities/capivara.json`, `neoforge/biome_modifier/spawn_capivara.json`, `tags/entity_type/passive_mobs.json` e `models/item/capivara_spawn_egg.json`) e `./gradlew runGameTestServer` (**73 testes, todos passaram**, em 7 classes). `runClient` **não** foi executado em nenhuma etapa, então nada visual foi visto em jogo.
+Verificação executada nesta ordem: `./gradlew compileJava` (OK), `./gradlew runData` (OK — gerou `loot_table/entities/capivara.json`, `neoforge/biome_modifier/spawn_capivara.json`, `tags/entity_type/passive_mobs.json` e `models/item/capivara_spawn_egg.json`) e `./gradlew runGameTestServer` (**74 testes, todos passaram**, em 7 classes). `runClient` **não** foi executado em nenhuma etapa, então nada visual foi visto em jogo.
 
 ### 13.1 O que saiu exatamente como o plano
 

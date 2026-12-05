@@ -18,7 +18,7 @@ Tier `vohassaryte`, um passo acima de netherite, com os números em inteiros:
 | Encantabilidade | 23 | 15 |
 | Reparo | `vohasarite` | lingote de netherite |
 
-Cinco ferramentas: picareta (dano base 1,0), machado (5,0), pá (2,0), espada (3, ataque −2,0) e enxada (−4,0). O tier não recusa nenhum bloco; blocos que exigem vohassaryte entram em `ModTags.Blocks.NEEDS_VOHASSARYTE_TOOL`, referenciada pelas tags de "ferramenta incorreta" de diamante e netherite.
+Cinco ferramentas: picareta (dano base 1,0), machado (5,0), pá (2,0), espada (3, ataque −2,0) e enxada (−4,0). O tier não recusa nenhum bloco; blocos que exigem vohassaryte entram em `ModTags.Blocks.NEEDS_VOHASSARYTE_TOOL`, recusada por **todos** os tiers abaixo (madeira, pedra, ferro, ouro, diamante e netherite).
 
 ## Onde está no código
 

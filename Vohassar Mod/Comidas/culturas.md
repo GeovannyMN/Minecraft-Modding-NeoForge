@@ -13,6 +13,7 @@ Batata-doce e mandioca são **comida e semente ao mesmo tempo** (`ItemNameBlockI
 - Crescimento: `CropBlock` com idades 0–7, mesmas propriedades das batatas e cenouras vanilla.
 - Colheita madura (idade 7): **3–6 raízes**, média 4,71 (1 fixa + 2 fixas + bônus binomial de 3 rolagens com p=0,5714286; Fortune entra no bônus).
 - Aldeões: as raízes estão em `#minecraft:villager_plantable_seeds`, então o fazendeiro replanta.
+- Composteira: 65% crua e 85% assada, as mesmas chances da batata e da cenoura.
 - Animais: as raízes estão em `#minecraft:pig_food`, `#minecraft:chicken_food`, `#minecraft:rabbit_food` e `#minecraft:cow_food` (criação, não fonte de item).
 - Mandioca crua envenena: Veneno I por 3 s (60 ticks), 60% por mordida; assar remove o efeito.
 
@@ -24,6 +25,7 @@ Batata-doce e mandioca são **comida e semente ao mesmo tempo** (`ItemNameBlockI
 | `src/main/java/net/galak/vohasar/item/ModItems.java` | raiz como `ItemNameBlockItem` |
 | `src/main/java/net/galak/vohasar/datagen/MobBlockLootTableProvider.java` (`createRootCropDrops`) | loot da colheita |
 | `src/main/java/net/galak/vohasar/datagen/ModItemTagProvider.java` | tag de semente plantável e de comida animal |
+| `src/main/java/net/galak/vohasar/datagen/ModDataMapProvider.java` | chances de compostagem |
 | `src/generated/resources/data/vohasarpro/loot_table/blocks/{sweet_potatoes,cassavas}.json` | saída do datagen |
 
 ## Como verificar

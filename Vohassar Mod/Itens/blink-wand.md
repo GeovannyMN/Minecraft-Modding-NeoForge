@@ -36,7 +36,7 @@ A recarga é guardada como **tempo absoluto** em data component no stack, uma po
 
 ## Como verificar
 
-1. `./gradlew runGameTestServer` — `EntityGameTests` cobre o dash e a imunidade.
+1. `./gradlew runGameTestServer` — `ModGameTests` cobre dash, cargas, recarga, imunidade e teto (`blinkWandDashCoversConfiguredDistance`, `blinkWandFallImmunityRunsFromTheLastUse`, `blinkWandDashStopsBelowTheBuildLimit`).
 2. No jogo: usar as três cargas em sequência, confirmar que cada pip enche em 10 s, que o dash cobre ~25 blocos no chão e no ar e que cair depois do dash não causa dano.
 3. Subir acima de Y=100 e usar a varinha para a conquista [[Conquistas/voahassando-alto|Voahassando Alto]].
 

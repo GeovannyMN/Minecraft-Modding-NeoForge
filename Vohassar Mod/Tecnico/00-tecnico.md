@@ -16,7 +16,7 @@ Tudo que sustenta o mod sem ser conteúdo de jogo: datagen, suíte de testes, bu
 |---|---|---|
 | [[Tecnico/datagen\|datagen]] | em-andamento | `./gradlew runData` gera `src/generated/resources`; nada de editar gerado à mão |
 | [[Tecnico/config-e-componentes\|config-e-componentes]] | em-andamento | 4 opções em `Config` e os data components do Blink Wand |
-| [[Tecnico/testes\|testes]] | pronto | 73 gametests em 7 classes + 3 testes de regressão |
+| [[Tecnico/testes\|testes]] | pronto | 74 gametests em 7 classes + 3 testes de regressão |
 | [[Tecnico/build-e-ci\|build-e-ci]] | pronto | `./gradlew build`, JDK 21, GitHub Actions |
 | [[Tecnico/decisoes-da-vault\|decisoes-da-vault]] | pronto | por que a vault é a fonte da verdade e como o estado é registrado |
 
@@ -32,7 +32,7 @@ O projeto compila com `./gradlew build` e a suíte roda em três alvos: `runData
 
 | Caminho | Papel |
 |---|---|
-| `src/main/java/net/galak/vohasar/datagen/` | 10 providers de datagen |
+| `src/main/java/net/galak/vohasar/datagen/` | 11 providers de datagen |
 | `src/main/java/net/galak/vohasar/gametest/` | 7 classes de gametest |
 | `src/test/java/net/galak/vohasar/regression/` | 3 testes JUnit de assets gerados |
 | `src/main/java/net/galak/vohasar/Config.java` | opções do mod |

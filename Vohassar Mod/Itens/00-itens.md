@@ -21,7 +21,7 @@ Tudo que o jogador usa **na mão**: o metal vohasarite e seus derivados, as ferr
 
 ## Estado
 
-Duas abas criativas próprias ("Vohasar Items" e "Vohasar Blocks", em `ModCreativeModeTabs`). Nenhum item de progressão fica preso ao criativo: o metal vem de minério e a varinha e o chisel são craftáveis (receitas em `ModRecipeProvider`).
+Duas abas criativas próprias ("Vohasar Items" e "Vohasar Blocks", em `ModCreativeModeTabs`). Nenhum item de progressão fica preso ao criativo: o metal vem de minério e a varinha é craftável (receitas em `ModRecipeProvider`). O Chisel, hoje, só existe na aba criativa — não tem receita.
 
 ## Decisões
 

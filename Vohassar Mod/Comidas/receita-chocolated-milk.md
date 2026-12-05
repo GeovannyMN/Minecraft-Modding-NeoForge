@@ -9,11 +9,11 @@ atualizado: 2026-12-05
 ## Regra
 
 ```
-V A V
-C L C
+ A
+CLC
 ```
 
-`A` = açúcar, `C` = cacau (`minecraft:cocoa_beans`), `L` = balde de leite (`minecraft:milk_bucket`), `V` = vazio. Rende **1** `vohasarpro:chocolated_milk`, categoria `misc`, destrava com `has_cocoa_beans`.
+`A` = açúcar, `C` = cacau (`minecraft:cocoa_beans`), `L` = balde de leite (`minecraft:milk_bucket`); as casas sem letra ficam vazias. Rende **1** `vohasarpro:chocolated_milk`, categoria `food`, destrava com `has_cocoa_beans`.
 
 O balde **não** é consumido: leite é ingrediente-container no vanilla, então a mesa devolve um balde vazio (mesmo comportamento do bolo). Mudar isso exigiria uma receita própria sobrescrevendo `getRemainingItems`, porque mexer no item afetaria a receita de bolo.
 

@@ -19,11 +19,11 @@ Catálogo do que verifica o mod e como rodar. Nenhum teste aqui substitui a veri
 
 ## Arquivos e testes
 
-**Gametests — 73 testes em 7 classes (`src/main/java/net/galak/vohasar/gametest/`):**
+**Gametests — 74 testes em 7 classes (`src/main/java/net/galak/vohasar/gametest/`):**
 
 | Classe | Cobre |
 |---|---|
-| `ModGameTests.java` | receitas, loot de vila e de colheita, comida, chocolate, plantio (~1779 linhas, a maior) |
+| `ModGameTests.java` | receitas, loot, comida, plantio, Blink Wand, Chisel, bloco mágico, lâmpada, bigorna e config (46 testes, ~1820 linhas, a maior) |
 | `AchievementTabGameTests.java` | aba de conquistas: arquivo declarado, arquivo existente, capacidade |
 | `ArmorTagGameTests.java` | tags de armadura |
 | `BlockMiningGameTests.java` | mineração e drops de bloco |

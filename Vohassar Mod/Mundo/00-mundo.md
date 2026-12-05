@@ -20,7 +20,7 @@ Blocos e geração de mundo: o conjunto de vohasarite (minério de pedra, ardós
 
 ## Estado
 
-Todos os blocos estão registrados, com blockstate, modelo, loot e tags gerados. A palmeira cresce a partir da muda (`TreeGrower`) e **não** tem geração natural no mundo.
+Todos os blocos estão registrados, com blockstate, modelo, loot e tags gerados.
 
 ## Onde está no código
 

@@ -33,6 +33,8 @@ Valores de fome e saturação (saturação em pontos = fome × modificador × 2)
 | `baked_cassava` | 7 | 7.0 | — |
 | `chocolated_milk` | 5 | 9.0 | Health Boost 200 t, 50% |
 
+A `sweet_potato` também rende **2 açúcares** (`sugar_from_sweet_potato`). As duas raízes e as duas assadas são compostáveis: 65% cru e 85% assado, as mesmas chances da batata e da cenoura.
+
 ## Decisões
 
 - [[Tecnico/decisoes-da-vault|Decisões da vault]] — por que item e equipamento são áreas separadas.

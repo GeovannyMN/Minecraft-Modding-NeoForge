@@ -29,4 +29,4 @@ O ovo de spawn usa o modelo `template_spawn_egg`, então não tem modelo própri
 
 ## Pendências
 
-Orçamento de animações do plano (§6) não foi exercitado; nenhum outro mob usa `AnimationSet` ainda.
+Três animações keyframed (`idle`, `walk`, `sit`); faltam `eat` e a reação à troca. Nenhum outro mob usa `AnimationSet` ainda.

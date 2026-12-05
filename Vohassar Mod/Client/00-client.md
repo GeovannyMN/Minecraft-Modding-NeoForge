@@ -20,7 +20,7 @@ Tudo que só existe no lado cliente: HUD da Blink Wand, partículas, modelo e re
 
 ## Estado
 
-O cliente registra providers de partícula e a camada de GUI no `Vohasar.ClientModEvents`; o modelo da capivara usa o template vanilla de quadrúpede e o ovo de spawn usa `template_spawn_egg`.
+Providers de partícula e camada de HUD ficam em `Vohasar.ClientModEvents`; camada do modelo e renderer da capivara, em `VohasarClient`.
 
 ## Onde está no código
 

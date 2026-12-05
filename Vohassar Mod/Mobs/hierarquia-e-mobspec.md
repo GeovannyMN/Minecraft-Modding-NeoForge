@@ -48,4 +48,4 @@ Animação fica fora da interface: `AnimationDefinition` é `@OnlyIn(Dist.CLIENT
 
 ## Pendências
 
-`AnimationSet` ainda não é usado por nenhum mob além da capivara; o orçamento de animações do plano (§6) não foi exercitado.
+Só o ramo animal foi exercitado (capivara); `AbstractVohasarMonster` e `AbstractVohasarWaterAnimal` ainda não têm mob concreto.
