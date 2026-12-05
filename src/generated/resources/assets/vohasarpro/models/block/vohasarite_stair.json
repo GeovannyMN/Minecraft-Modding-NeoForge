@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "vohasarpro:block/vohasarite_block",
+    "side": "vohasarpro:block/vohasarite_block",
+    "top": "vohasarpro:block/vohasarite_block"
+  }
+}

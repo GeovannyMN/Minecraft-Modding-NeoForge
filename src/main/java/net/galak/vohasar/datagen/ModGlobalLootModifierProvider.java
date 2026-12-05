@@ -7,10 +7,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 
@@ -40,9 +41,35 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                         new LootTableIdCondition.Builder(ResourceLocation.withDefaultNamespace("chests/jungle_temple")).build()
                 }, ModItems.VOHASARITE.get()));
 
-        this.add("guarana_from_creeper",
-                new AddLootModifier(new LootItemCondition[]{
-                        new LootTableIdCondition.Builder(ResourceLocation.withDefaultNamespace("entities/creeper")).build()
-                }, ModItems.GUARANA.get()));
+        // The five village house chests are the village tables that also hold food (bread, potatoes,
+        // wheat, sweet berries). One chest in four holds a small bunch of a fruit or of a crop root,
+        // which is the only survival source of the two new crops.
+        this.add("acai_from_village_houses",
+                new AddLootModifier(villageHouseFind(), ModItems.ACAI.get(),
+                        UniformGenerator.between(1.0F, 2.0F)));
+        this.add("guarana_from_village_houses",
+                new AddLootModifier(villageHouseFind(), ModItems.GUARANA.get(),
+                        UniformGenerator.between(1.0F, 2.0F)));
+        this.add("sweet_potato_from_village_houses",
+                new AddLootModifier(villageHouseFind(), ModItems.SWEET_POTATO.get(),
+                        UniformGenerator.between(1.0F, 2.0F)));
+        this.add("cassava_from_village_houses",
+                new AddLootModifier(villageHouseFind(), ModItems.CASSAVA.get(),
+                        UniformGenerator.between(1.0F, 2.0F)));
+    }
+
+    /** A 25% find in any of the five village house chests, shared by the fruit and the new crops. */
+    private static LootItemCondition[] villageHouseFind() {
+        return new LootItemCondition[]{
+                AnyOfCondition.anyOf(
+                        villageHouse("plains"), villageHouse("desert"), villageHouse("savanna"),
+                        villageHouse("snowy"), villageHouse("taiga")).build(),
+                LootItemRandomChanceCondition.randomChance(0.25F).build()
+        };
+    }
+
+    private static LootItemCondition.Builder villageHouse(String house) {
+        return new LootTableIdCondition.Builder(
+                ResourceLocation.withDefaultNamespace("chests/village/village_" + house + "_house"));
     }
 }

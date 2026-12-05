@@ -1,0 +1,21 @@
+{
+  "values": [
+    "vohasarpro:vohasarite_block",
+    "vohasarpro:vohasarite_ore",
+    "vohasarpro:vohasarite_deepslate_ore",
+    "vohasarpro:vohasarite_nether_ore",
+    "vohasarpro:vohasarite_end_ore",
+    "vohasarpro:magical_block",
+    "vohasarpro:raw_vohasarite_block",
+    "vohasarpro:vohasarite_stair",
+    "vohasarpro:vohasarite_slab",
+    "vohasarpro:vohasarite_pressure_plate",
+    "vohasarpro:vohasarite_button",
+    "vohasarpro:vohasarite_fence",
+    "vohasarpro:vohasarite_fence_gate",
+    "vohasarpro:vohasarite_wall",
+    "vohasarpro:vohasarite_door",
+    "vohasarpro:vohasarite_trapdoor",
+    "vohasarpro:vohasarite_lamp"
+  ]
+}

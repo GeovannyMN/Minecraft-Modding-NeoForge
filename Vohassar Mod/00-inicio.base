@@ -1,0 +1,82 @@
+properties:
+  note.tipo:
+    displayName: Tipo
+  note.status:
+    displayName: Status
+  note.verificacao:
+    displayName: Verificação
+  note.etapa-atual:
+    displayName: Etapa atual
+  note.atualizado:
+    displayName: Atualizado
+  file.folder:
+    displayName: Pasta
+
+views:
+  - type: table
+    name: Em execução
+    filters:
+      and:
+        - 'note.status == "em-andamento"'
+    order:
+      - file.name
+      - note.tipo
+      - note.etapa-atual
+      - note.atualizado
+    sort:
+      - property: note.atualizado
+        direction: DESC
+
+  - type: table
+    name: Planos definidos
+    filters:
+      and:
+        - 'note.status == "plano"'
+    order:
+      - file.name
+      - file.folder
+      - note.tipo
+      - note.atualizado
+    sort:
+      - property: file.name
+        direction: ASC
+
+  - type: table
+    name: Escopos abertos
+    filters:
+      and:
+        - 'note.status == "escopo"'
+    order:
+      - file.name
+      - file.folder
+      - note.atualizado
+    sort:
+      - property: file.folder
+        direction: ASC
+
+  - type: table
+    name: Prontas
+    filters:
+      and:
+        - 'note.status == "pronto"'
+    order:
+      - file.name
+      - file.folder
+      - note.verificacao
+      - note.atualizado
+    sort:
+      - property: file.folder
+        direction: ASC
+
+  - type: table
+    name: Precisam de atenção
+    filters:
+      and:
+        - 'note.verificacao == "nenhuma" || note.verificacao == "manual"'
+    order:
+      - file.name
+      - note.verificacao
+      - note.atualizado
+    sort:
+      - property: note.atualizado
+        direction: ASC

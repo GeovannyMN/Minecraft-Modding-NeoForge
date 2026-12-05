@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "vohasar_planks",
+  "ingredients": [
+    {
+      "item": "vohasarpro:stripped_vohasar_log"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "vohasarpro:vohasar_planks"
+  }
+}

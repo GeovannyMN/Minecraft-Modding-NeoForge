@@ -1,0 +1,76 @@
+{
+  "parent": "vohasarpro:conquistas/root",
+  "display": {
+    "icon": {
+      "id": "vohasarpro:baked_cassava"
+    },
+    "title": {
+      "translate": "advancements.vohasarpro.sabor_brasileiro.title"
+    },
+    "description": {
+      "translate": "advancements.vohasarpro.sabor_brasileiro.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "guarana": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "vohasarpro:guarana"
+        }
+      }
+    },
+    "chocolated_milk": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "vohasarpro:chocolated_milk"
+        }
+      }
+    },
+    "acai": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "vohasarpro:acai"
+        }
+      }
+    },
+    "sweet_potato": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "vohasarpro:sweet_potato"
+        }
+      }
+    },
+    "cassava": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "vohasarpro:cassava"
+        }
+      }
+    },
+    "baked_sweet_potato": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "vohasarpro:baked_sweet_potato"
+        }
+      }
+    },
+    "baked_cassava": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "vohasarpro:baked_cassava"
+        }
+      }
+    }
+  }
+}

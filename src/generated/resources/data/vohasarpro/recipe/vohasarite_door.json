@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "vohasarite",
+  "key": {
+    "#": {
+      "item": "vohasarpro:vohasarite"
+    }
+  },
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "vohasarpro:vohasarite_door"
+  }
+}

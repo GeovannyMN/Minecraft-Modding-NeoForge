@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "vohasarite",
+  "ingredients": [
+    {
+      "item": "vohasarpro:vohasarite"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "vohasarpro:vohasarite_button"
+  }
+}

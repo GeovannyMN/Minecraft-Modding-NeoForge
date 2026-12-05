@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vohasarpro:raw_vohasarite_block"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "vohasarpro:raw_vohasarite"
+  }
+}

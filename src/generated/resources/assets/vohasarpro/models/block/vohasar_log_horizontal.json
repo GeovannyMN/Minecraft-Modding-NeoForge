@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "vohasarpro:block/vohasar_log_top",
+    "side": "vohasarpro:block/vohasar_log"
+  }
+}

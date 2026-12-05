@@ -5,10 +5,12 @@ import net.galak.vohasar.block.ModBlocks;
 import net.galak.vohasar.block.custom.VohasarLampBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -28,6 +30,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockWithItem(ModBlocks.VOHASARITE_NETHER_ORE);
 
         blockWithItem(ModBlocks.MAGICAL_BLOCK);
+
+        // axisBlock(block) procuraria <nome>_side/<nome>_top; nossas texturas de lado não têm o sufixo.
+        axisBlock(ModBlocks.VOHASAR_LOG.get(), modLoc("block/vohasar_log"), modLoc("block/vohasar_log_top"));
+        axisBlock(ModBlocks.STRIPPED_VOHASAR_LOG.get(), modLoc("block/stripped_vohasar_log"),
+                modLoc("block/stripped_vohasar_log_top"));
+        blockItem(ModBlocks.VOHASAR_LOG);
+        blockItem(ModBlocks.STRIPPED_VOHASAR_LOG);
+
+        blockWithItem(ModBlocks.VOHASAR_PLANKS);
+
+        leavesBlock(ModBlocks.VOHASAR_LEAVES);
+        saplingBlock(ModBlocks.VOHASAR_SAPLING);
 
         stairsBlock(ModBlocks.VOHASARITE_STAIR.get(), blockTexture(ModBlocks.VOHASARITE_BLOCK.get()));
         slabBlock(ModBlocks.VOHASARITE_SLAB.get(), blockTexture(ModBlocks.VOHASARITE_BLOCK.get()), blockTexture(ModBlocks.VOHASARITE_BLOCK.get()));
@@ -50,6 +64,35 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockItem(ModBlocks.VOHASARITE_TRAPDOOR, "_bottom");
 
         customLamp(ModBlocks.VOHASARITE_LAMP.get(), "vohasarite");
+
+        rootCrop(ModBlocks.SWEET_POTATOES, "sweet_potato");
+        rootCrop(ModBlocks.CASSAVAS, "cassava");
+    }
+
+    /**
+     * Vanilla crops: eight ages shown with four sprites, ages 0-1, 2-3, 4-6 and 7. This is the exact
+     * mapping carrots and potatoes use in 1.21, so both new crops follow it.
+     */
+    private void rootCrop(DeferredBlock<? extends CropBlock> crop, String texturePrefix) {
+        String modelBase = crop.getId().getPath();
+        VariantBlockStateBuilder builder = getVariantBuilder(crop.get());
+
+        for (int age = 0; age <= CropBlock.MAX_AGE; age++) {
+            int stage = cropStage(age);
+            ModelFile model = models().crop(modelBase + "_stage" + stage,
+                    modLoc("block/" + texturePrefix + "_stage" + stage)).renderType("cutout");
+            builder.partialState().with(CropBlock.AGE, age).modelForState().modelFile(model).addModel();
+        }
+    }
+
+    private static int cropStage(int age) {
+        if (age <= 1) {
+            return 0;
+        }
+        if (age <= 3) {
+            return 1;
+        }
+        return age <= 6 ? 2 : 3;
     }
 
     private void customLamp(Block block,String appendix) {
@@ -71,6 +114,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ));
     }
 
+
+    private void saplingBlock(DeferredBlock<?> deferredBlock) {
+        simpleBlockWithItem(deferredBlock.get(),
+                models().cross(deferredBlock.getId().getPath(), blockTexture(deferredBlock.get()))
+                        .renderType("cutout"));
+    }
+
+    private void leavesBlock(DeferredBlock<?> deferredBlock) {
+        simpleBlockWithItem(deferredBlock.get(),
+                models().cubeAll(deferredBlock.getId().getPath(), blockTexture(deferredBlock.get()))
+                        .renderType("cutout_mipped"));
+    }
 
     private void blockWithItem(DeferredBlock<?> deferredBlock){
         simpleBlockWithItem(deferredBlock.get(), cubeAll(deferredBlock.get()));

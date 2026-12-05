@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:vohasarite_from_smelting_vohasarite_end_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vohasarite_end_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vohasarpro:vohasarite_end_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vohasarite_end_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:vohasarite_from_smelting_vohasarite_end_ore"
+    ]
+  }
+}

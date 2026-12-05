@@ -1,12 +1,20 @@
 package net.galak.vohasar;
 
+import net.galak.vohasar.client.model.QuadrupedVohasarModel;
+import net.galak.vohasar.client.render.CapivaraRenderer;
+import net.galak.vohasar.entity.ModEntities;
+import net.galak.vohasar.item.ModItems;
+import net.galak.vohasar.item.custom.BlinkWandItem;
+import net.galak.vohasar.item.custom.ChiselItem;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -23,8 +31,25 @@ public class VohasarClient {
     }
 
     @SubscribeEvent
-    static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
+    static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(QuadrupedVohasarModel.LAYER_LOCATION,
+                QuadrupedVohasarModel::createBodyLayer);
+    }
 
+    @SubscribeEvent
+    static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.CAPIVARA.get(), CapivaraRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void onClientSetup(FMLClientSetupEvent event) {
+        // Swaps the chisel sprite for the worn one once its durability runs low.
+        event.enqueueWork(() -> ItemProperties.register(ModItems.CHISEL.get(), ChiselItem.WORN_MODEL_PREDICATE,
+                (stack, level, entity, seed) -> ChiselItem.isWorn(stack) ? 1.0F : 0.0F));
+        // Flips the wand between its two dash sprites while the dash runs.
+        event.enqueueWork(() -> ItemProperties.register(ModItems.BLINK_WAND.get(),
+                BlinkWandItem.DASH_FRAME_PREDICATE,
+                (stack, level, entity, seed) -> BlinkWandItem.dashFrame(stack,
+                        level == null ? 0L : level.getGameTime())));
     }
 }

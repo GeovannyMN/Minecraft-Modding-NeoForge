@@ -1,0 +1,26 @@
+// 1.21.1	2026-11-29T11:42:47.8618938	Tags for minecraft:item mod id vohasarpro
+6c5b282c8eb42624c032ce315183080810a1e2c5 data/c/tags/item/tools/melee_weapon.json
+ead2e21fb9397c37e913b5cef6304fdb304d904c data/c/tags/item/tools/mining_tool.json
+80a30e7eaf1a7b289795e1c63e9669a1a2f307f0 data/minecraft/tags/item/axes.json
+a299834f8e043b1fef2b0a67f45bd41ba45e763d data/minecraft/tags/item/chicken_food.json
+ead2e21fb9397c37e913b5cef6304fdb304d904c data/minecraft/tags/item/cluster_max_harvestables.json
+a299834f8e043b1fef2b0a67f45bd41ba45e763d data/minecraft/tags/item/cow_food.json
+dd4a946a1dbe3fcfbde65bcf6562e12f7f1244cb data/minecraft/tags/item/enchantable/armor.json
+f4d8c163dd6c8a0951ba1e66a45018864b05e123 data/minecraft/tags/item/enchantable/chest_armor.json
+9871dd6a179c3b4b81a081fa94b3daf4b76f6ba7 data/minecraft/tags/item/enchantable/foot_armor.json
+19b62fffacdfb7b8cd9fc0ba04e36390a899d21b data/minecraft/tags/item/enchantable/head_armor.json
+d5f6f3760bc1d22a882af418a63ab3d0b8c5a603 data/minecraft/tags/item/enchantable/leg_armor.json
+702decae8fe17ab16105d4e032d42b18cae83f65 data/minecraft/tags/item/hoes.json
+bafa88fa73879c5af4350edf71881fdbc29eede9 data/minecraft/tags/item/leaves.json
+19020f5e2c4d7c8ae52e92dab4ff71e149fb2b37 data/minecraft/tags/item/logs.json
+19020f5e2c4d7c8ae52e92dab4ff71e149fb2b37 data/minecraft/tags/item/logs_that_burn.json
+ead2e21fb9397c37e913b5cef6304fdb304d904c data/minecraft/tags/item/pickaxes.json
+a299834f8e043b1fef2b0a67f45bd41ba45e763d data/minecraft/tags/item/pig_food.json
+44cae771495f9e564206c50776800da800653f30 data/minecraft/tags/item/planks.json
+a299834f8e043b1fef2b0a67f45bd41ba45e763d data/minecraft/tags/item/rabbit_food.json
+8d0d7cc36c2e2559fe35dbf55cc854e28d9f00d0 data/minecraft/tags/item/saplings.json
+fd34af1b1efd2d4e6c2a7cd228e5d20160f6124b data/minecraft/tags/item/shovels.json
+893c2424e25a9893ee3907e22612ef6a6a3593f5 data/minecraft/tags/item/swords.json
+dd4a946a1dbe3fcfbde65bcf6562e12f7f1244cb data/minecraft/tags/item/trimmable_armor.json
+a299834f8e043b1fef2b0a67f45bd41ba45e763d data/minecraft/tags/item/villager_plantable_seeds.json
+f1f2f8fbeb4454f4ecad9865d795d369686e7764 data/vohasarpro/tags/item/vohasarite_items.json

@@ -2,7 +2,7 @@ package net.galak.vohasar.enchantment;
 
 import com.mojang.serialization.MapCodec;
 import net.galak.vohasar.Vohasar;
-import net.galak.vohasar.enchantment.custom.CustomEnchantmentEffect;
+import net.galak.vohasar.enchantment.custom.TupasWrathEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.neoforged.bus.api.IEventBus;
@@ -14,8 +14,8 @@ public class ModEnchantmentEffects {
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_ENCHANTMENT_EFFECTS =
             DeferredRegister.create(Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE, Vohasar.MOD_ID);
 
-    public static final Supplier<MapCodec<? extends EnchantmentEntityEffect>> CUSTOM =
-            ENTITY_ENCHANTMENT_EFFECTS.register("custom", () -> CustomEnchantmentEffect.CODEC);
+    public static final Supplier<MapCodec<? extends EnchantmentEntityEffect>> TUPAS_WRATH =
+            ENTITY_ENCHANTMENT_EFFECTS.register("tupas_wrath", () -> TupasWrathEffect.CODEC);
 
     public static void register(IEventBus eventBus) {
         ENTITY_ENCHANTMENT_EFFECTS.register(eventBus);

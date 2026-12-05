@@ -9,18 +9,14 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 
-public record CustomEnchantmentEffect () implements EnchantmentEntityEffect {
-    public static final MapCodec<CustomEnchantmentEffect> CODEC = MapCodec.unit(CustomEnchantmentEffect::new);
+/** Effect of Tupã's Wrath: calls a lightning bolt down on the target, one per enchantment level. */
+public record TupasWrathEffect() implements EnchantmentEntityEffect {
+    public static final MapCodec<TupasWrathEffect> CODEC = MapCodec.unit(TupasWrathEffect::new);
 
     @Override
     public void apply(ServerLevel serverLevel, int enchantLevel, EnchantedItemInUse enchantedItemInUse, Entity entity, Vec3 vec3) {
-        if (enchantLevel == 1)
-        {
+        for (int i = 0; i < enchantLevel; i++) {
             EntityType.LIGHTNING_BOLT.spawn(serverLevel, entity.getOnPos(), MobSpawnType.TRIGGERED);
-        }else{
-            for (int i = 0; i < enchantLevel; i++) {
-                EntityType.LIGHTNING_BOLT.spawn(serverLevel, entity.getOnPos(), MobSpawnType.TRIGGERED);
-            }
         }
     }
 

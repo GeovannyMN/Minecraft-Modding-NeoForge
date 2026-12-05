@@ -1,25 +1,28 @@
+# Vohasar
 
-Installation information
-=======
+Mod NeoForge 1.21.1 de temática brasileira: comidas e culturas nativas, o metal vohasarite (tier acima de netherite), a Blink Wand, encantamentos inspirados em Tupã, uma aba de conquistas própria e a capivara como primeiro mob.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+| | |
+|---|---|
+| Id | `vohasarpro` |
+| Versão | 0.0.1 |
+| Minecraft / NeoForge | 1.21.1 / 21.1.211 |
+| Autor | Galak |
+| Licença | MIT |
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Documentação
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+Design, planos, escopo e o mapa de implementação (onde cada mecânica está no código e como verificá-la) vivem na vault Obsidian em [`Vohassar Mod/`](Vohassar%20Mod/00-inicio.md), que é a **fonte da verdade** do projeto. Comece por [`00-inicio.md`](Vohassar%20Mod/00-inicio.md).
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+- [`Comidas`](Vohassar%20Mod/Comidas/00-comidas.md) · [`Mobs`](Vohassar%20Mod/Mobs/00-mobs.md) · [`Itens`](Vohassar%20Mod/Itens/00-itens.md) · [`Equipamento`](Vohassar%20Mod/Equipamento/00-equipamento.md) · [`Mundo`](Vohassar%20Mod/Mundo/00-mundo.md) · [`Encantamentos`](Vohassar%20Mod/Encantamentos/00-encantamentos.md) · [`Conquistas`](Vohassar%20Mod/Conquistas/00-conquistas.md) · [`Client`](Vohassar%20Mod/Client/00-client.md) · [`Técnico`](Vohassar%20Mod/Tecnico/00-tecnico.md)
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Desenvolvimento
+
+```
+./gradlew build              # compila, roda os testes e gera o jar
+./gradlew runClient          # cliente de desenvolvimento
+./gradlew runData            # datagen (nunca junto com runGameTestServer)
+./gradlew runGameTestServer  # gametests
+```
+
+`src/generated/resources/` é saída de datagen e não deve ser editado à mão. Regras para agentes e para escrever notas estão em [`AGENTS.md`](AGENTS.md); a validação da vault roda com `node tools/vault-check.mjs`.

@@ -1,11 +1,9 @@
 package net.galak.vohasar.block.custom;
 
-import net.galak.vohasar.item.ModItems;
 import net.galak.vohasar.particle.ModParticles;
 import net.galak.vohasar.util.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -45,10 +43,6 @@ public class MagicalBlock extends Block {
         {
             if(isValidItem(itemEntity.getItem())){
                 itemEntity.setItem(new ItemStack(Items.NETHERITE_SCRAP, itemEntity.getItem().getCount()));
-            }
-
-            if(isValidItem(itemEntity.getItem())){
-                itemEntity.setItem(new ItemStack(Items.AZALEA, itemEntity.getItem().getCount()));
             }
         }
 

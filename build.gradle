@@ -111,7 +111,11 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+// Regression test suite: JUnit 5 for plain unit tests (no game bootstrap required).
 dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.3"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -177,6 +181,45 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// The NeoForge artifacts are attached to the main source set by the moddev plugin, so the
+// test source set needs them explicitly to be able to reference Minecraft classes.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    // Unit tests must not depend on a running game, but they do touch Minecraft
+    // static registries, so keep the JVM args deterministic.
+    systemProperty 'java.awt.headless', 'true'
+}
+
+// The static checks of the achievements tab alone. Kept out of `test` so that unrelated,
+// already-failing checks cannot hide it.
+def achievementAssetsTest = tasks.register('achievementAssetsTest', Test) {
+    group = 'verification'
+    description = 'Static checks of the achievements tab (see docs/conquistas.md).'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    systemProperty 'java.awt.headless', 'true'
+    filter {
+        includeTestsMatching 'net.galak.vohasar.regression.AchievementTabAssetsTest'
+    }
+}
+
+// One target for everything that guards the achievements tab: the static asset checks first,
+// then the game tests.
+tasks.register('checkAchievements') {
+    group = 'verification'
+    description = 'Everything that guards the achievements tab: static asset checks and the game tests.'
+    dependsOn achievementAssetsTest
+    dependsOn tasks.named('runGameTestServer')
+}
+
+tasks.named('runGameTestServer') {
+    mustRunAfter achievementAssetsTest
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.

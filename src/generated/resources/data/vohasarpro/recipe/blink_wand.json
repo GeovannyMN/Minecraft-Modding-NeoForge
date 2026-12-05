@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "P": {
+      "item": "minecraft:feather"
+    }
+  },
+  "pattern": [
+    "EP ",
+    "PB ",
+    "  B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vohasarpro:blink_wand"
+  }
+}

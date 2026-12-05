@@ -2,10 +2,27 @@
   "item.vohasarpro.vohasarite": "Vohasarita",
   "item.vohasarpro.raw_vohasarite": "Vohasarita Crua",
   "item.vohasarpro.chisel": "Chisel/Formão",
+  "item.vohasarpro.blink_wand": "Varinha de Impulso",
+  "entity.vohasarpro.capivara": "Capivara",
+  "item.vohasarpro.capivara_spawn_egg": "Ovo de Capivara",
   "item.vohasarpro.guarana": "Guaraná",
   "item.vohasarpro.chocolated_milk": "Leite Achocolatado",
+  "item.vohasarpro.acai": "Açaí",
+  "item.vohasarpro.sweet_potato": "Batata-doce",
+  "item.vohasarpro.cassava": "Mandioca",
+  "item.vohasarpro.baked_sweet_potato": "Batata-doce Assada",
+  "item.vohasarpro.baked_cassava": "Mandioca Assada",
   "item.vohasarpro.vohasar_charcoal": "Carvão Vegetal de Vohasar",
   "item.vohasarpro.vohasar_ashes": "Cinzas de Vohasar",
+  "item.vohasarpro.vohassaryte_helmet": "Capacete de Vohassaryte",
+  "item.vohasarpro.vohassaryte_chestplate": "Peitoral de Vohassaryte",
+  "item.vohasarpro.vohassaryte_leggings": "Calças de Vohassaryte",
+  "item.vohasarpro.vohassaryte_boots": "Botas de Vohassaryte",
+  "item.vohasarpro.vohassaryte_pickaxe": "Picareta de Vohassaryte",
+  "item.vohasarpro.vohassaryte_axe": "Machado de Vohassaryte",
+  "item.vohasarpro.vohassaryte_shovel": "Pá de Vohassaryte",
+  "item.vohasarpro.vohassaryte_sword": "Espada de Vohassaryte",
+  "item.vohasarpro.vohassaryte_hoe": "Enxada de Vohassaryte",
 
   "block.vohasarpro.vohasarite_block": "Bloco de Vohasarita",
   "block.vohasarpro.raw_vohasarite_block": "Bloco de Vohasarita Crua",
@@ -27,12 +44,36 @@
 
   "block.vohasarpro.vohasarite_lamp": "Lâmpada de Vohasarita",
 
+  "block.vohasarpro.vohasar_log": "Tronco de Vohasar",
+  "block.vohasarpro.stripped_vohasar_log": "Tronco de Vohasar Descascado",
+  "block.vohasarpro.vohasar_planks": "Tábuas de Vohasar",
+  "block.vohasarpro.vohasar_leaves": "Folhas de Vohasar",
+  "block.vohasarpro.vohasar_sapling": "Muda de Vohasar",
+  "block.vohasarpro.sweet_potatoes": "Plantação de Batata-doce",
+  "block.vohasarpro.cassavas": "Plantação de Mandioca",
+
   "creativetab.vohasarpro.vohasar_items": "Itens de Vohasar",
   "creativetab.vohasarpro.vohasar_blocks": "Blocos de Vohasar",
 
-  "enchantment.vohasarpro.custom": "Encantamento Customizado",
+  "enchantment.vohasarpro.tupas_wrath": "Ira de Tupã",
+  "enchantment.vohasarpro.swift_step": "Passo Veloz",
 
   "tooltip.vohasarpro.magical_block.tooltip": "Um bloco realmente §9MÁGICO§r",
-  "tooltip.vohasarpro.chisel": "Um item para §6MUDAR§r outros! Pressione §eShift§r para ver mais informação",
-  "tooltip.vohasarpro.chisel.shift_down": "Pode §6MUDAR§r blocos em sua versões de tijolos"
+  "tooltip.vohasarpro.chisel": "§eClique direito§r em um bloco compatível para talhá-lo, gastando §b1 de durabilidade§r (§b%s§r usos). Segure §eShift§r para ver a lista",
+  "tooltip.vohasarpro.chisel.shift_down": "Pedra → Tijolos de Pedra · Pedregulho Musgoso → Tijolos de Pedra Musgoso · Rocha-matriz → Tijolos de Rocha-matriz · Netherrack → Tijolos do Nether · Bloco de Ferro → Bloco de Vohasarita",
+  "tooltip.vohasarpro.blink_wand": "§aClique direito§r para avançar na direção em que olha, escalado pela sua velocidade de movimento",
+  "tooltip.vohasarpro.blink_wand.distance": "Avança §b%s blocos§r na velocidade de movimento base",
+  "tooltip.vohasarpro.blink_wand.fall_immunity": "Protege a queda iniciada pelo impulso: o pouso não causa dano",
+  "tooltip.vohasarpro.blink_wand.recharge": "Recarrega uma carga a cada §b%s segundos§r",
+  "tooltip.vohasarpro.blink_wand.charges": "Cargas: §d%s§r/%s",
+  "tooltip.vohasarpro.blink_wand.durability_cost": "Custa §b%s de durabilidade§r por uso",
+
+  "advancements.vohasarpro.conquistas.root.title": "Vohasar",
+  "advancements.vohasarpro.conquistas.root.description": "Todas as conquistas deste mod",
+
+  "advancements.vohasarpro.sabor_brasileiro.title": "Sabor brasileiro",
+  "advancements.vohasarpro.sabor_brasileiro.description": "Coma todas as variedades de comida do mod: guaraná, leite achocolatado, açaí, batata-doce, mandioca e as duas versões assadas",
+
+  "advancements.vohasarpro.voahassando_alto.title": "Voahassando Alto",
+  "advancements.vohasarpro.voahassando_alto.description": "Use a Varinha de Impulso e alcance pelo menos 100 blocos de altura"
 }

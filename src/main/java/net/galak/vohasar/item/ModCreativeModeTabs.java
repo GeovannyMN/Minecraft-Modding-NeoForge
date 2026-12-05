@@ -25,11 +25,32 @@ public class ModCreativeModeTabs {
                             (itemDisplayParameters, output) -> {
                                 output.accept(ModItems.VOHASARITE);
                                 output.accept(ModItems.RAW_VOHASARITE);
-                                output.accept(ModItems.CHISEL);
-                                output.accept(ModItems.GUARANA);
-                                output.accept(ModItems.CHOCOLATED_MILK);
                                 output.accept(ModItems.VOHASAR_CHARCOAL);
                                 output.accept(ModItems.VOHASAR_ASHES);
+
+                                output.accept(ModItems.CHISEL);
+                                output.accept(ModItems.BLINK_WAND);
+
+                                output.accept(ModItems.CAPIVARA_SPAWN_EGG);
+
+                                output.accept(ModItems.VOHASSARYTE_PICKAXE);
+                                output.accept(ModItems.VOHASSARYTE_AXE);
+                                output.accept(ModItems.VOHASSARYTE_SHOVEL);
+                                output.accept(ModItems.VOHASSARYTE_HOE);
+                                output.accept(ModItems.VOHASSARYTE_SWORD);
+
+                                output.accept(ModItems.VOHASSARYTE_HELMET);
+                                output.accept(ModItems.VOHASSARYTE_CHESTPLATE);
+                                output.accept(ModItems.VOHASSARYTE_LEGGINGS);
+                                output.accept(ModItems.VOHASSARYTE_BOOTS);
+
+                                output.accept(ModItems.SWEET_POTATO);
+                                output.accept(ModItems.BAKED_SWEET_POTATO);
+                                output.accept(ModItems.CASSAVA);
+                                output.accept(ModItems.BAKED_CASSAVA);
+                                output.accept(ModItems.ACAI);
+                                output.accept(ModItems.GUARANA);
+                                output.accept(ModItems.CHOCOLATED_MILK);
                             }
                     )
                     .build());
@@ -41,24 +62,33 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.vohasarpro.vohasar_blocks"))
                     .displayItems(
                             (itemDisplayParameters, output) -> {
-                                output.accept(ModBlocks.VOHASARITE_BLOCK);
-                                output.accept(ModBlocks.RAW_VOHASARITE_BLOCK);
                                 output.accept(ModBlocks.VOHASARITE_ORE);
                                 output.accept(ModBlocks.VOHASARITE_DEEPSLATE_ORE);
                                 output.accept(ModBlocks.VOHASARITE_NETHER_ORE);
                                 output.accept(ModBlocks.VOHASARITE_END_ORE);
-                                output.accept(ModBlocks.MAGICAL_BLOCK);
+                                output.accept(ModBlocks.RAW_VOHASARITE_BLOCK);
+                                output.accept(ModBlocks.VOHASARITE_BLOCK);
 
                                 output.accept(ModBlocks.VOHASARITE_STAIR);
                                 output.accept(ModBlocks.VOHASARITE_SLAB);
-                                output.accept(ModBlocks.VOHASARITE_PRESSURE_PLATE);
-                                output.accept(ModBlocks.VOHASARITE_BUTTON);
+                                output.accept(ModBlocks.VOHASARITE_WALL);
                                 output.accept(ModBlocks.VOHASARITE_FENCE);
                                 output.accept(ModBlocks.VOHASARITE_FENCE_GATE);
-                                output.accept(ModBlocks.VOHASARITE_WALL);
                                 output.accept(ModBlocks.VOHASARITE_DOOR);
                                 output.accept(ModBlocks.VOHASARITE_TRAPDOOR);
+                                output.accept(ModBlocks.VOHASARITE_PRESSURE_PLATE);
+                                output.accept(ModBlocks.VOHASARITE_BUTTON);
 
+                                output.accept(ModBlocks.VOHASAR_LOG);
+                                output.accept(ModBlocks.STRIPPED_VOHASAR_LOG);
+                                output.accept(ModBlocks.VOHASAR_PLANKS);
+                                output.accept(ModBlocks.VOHASAR_LEAVES);
+                                output.accept(ModBlocks.VOHASAR_SAPLING);
+
+                                output.accept(ModBlocks.SWEET_POTATOES);
+                                output.accept(ModBlocks.CASSAVAS);
+
+                                output.accept(ModBlocks.MAGICAL_BLOCK);
                                 output.accept(ModBlocks.VOHASARITE_LAMP);
 
                             }

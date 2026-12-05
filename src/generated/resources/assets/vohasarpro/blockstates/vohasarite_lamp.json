@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "changed=false": {
+      "model": "vohasarpro:block/vohasarite_lamp_off"
+    },
+    "changed=true": {
+      "model": "vohasarpro:block/vohasarite_lamp_on"
+    }
+  }
+}

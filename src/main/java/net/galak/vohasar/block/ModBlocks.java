@@ -2,10 +2,18 @@ package net.galak.vohasar.block;
 
 
 import net.galak.vohasar.Vohasar;
+import net.galak.vohasar.block.custom.CassavaCropBlock;
 import net.galak.vohasar.block.custom.MagicalBlock;
+import net.galak.vohasar.block.custom.SweetPotatoCropBlock;
 import net.galak.vohasar.block.custom.VohasarLampBlock;
+import net.galak.vohasar.block.custom.VohasarLeavesBlock;
+import net.galak.vohasar.block.custom.VohasarLogBlock;
 import net.galak.vohasar.item.ModItems;
+import net.galak.vohasar.worldgen.ModConfiguredFeatures;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -16,6 +24,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public class ModBlocks {
@@ -131,6 +140,59 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops().lightLevel(
                             state -> state.getValue(VohasarLampBlock.CHANGED) ? 13 : 0)
             ));
+
+    public static final DeferredBlock<VohasarLogBlock> VOHASAR_LOG = registerBlock("vohasar_log",
+            () -> new VohasarLogBlock(BlockBehaviour.Properties.of()
+                    .strength(2f).requiresCorrectToolForDrops()
+                    .sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_VOHASAR_LOG = registerBlock("stripped_vohasar_log",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                    .strength(2f).requiresCorrectToolForDrops()
+                    .sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<Block> VOHASAR_PLANKS = registerBlock("vohasar_planks",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(2f, 3f)
+                    .sound(SoundType.WOOD)));
+
+    // Sem randomTicks: a folha só cai quando perde o apoio, no tick agendado por um vizinho (ver VohasarLeavesBlock).
+    public static final DeferredBlock<VohasarLeavesBlock> VOHASAR_LEAVES = registerBlock("vohasar_leaves",
+            () -> new VohasarLeavesBlock(BlockBehaviour.Properties.of()
+                    .strength(0.2f)
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)));
+
+    public static final DeferredBlock<SaplingBlock> VOHASAR_SAPLING = registerBlock("vohasar_sapling",
+            () -> new SaplingBlock(new TreeGrower("vohasar", Optional.empty(),
+                    Optional.of(ModConfiguredFeatures.VOHASAR_PALM), Optional.empty()),
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.PLANT)
+                            .noCollission()
+                            .randomTicks()
+                            .instabreak()
+                            .sound(SoundType.GRASS)
+                            .pushReaction(PushReaction.DESTROY)));
+
+    // Culturas: mesmas 8 idades (0-7) e mesmas propriedades de bloco das cenouras e batatas vanilla.
+    public static final DeferredBlock<SweetPotatoCropBlock> SWEET_POTATOES = registerBlock("sweet_potatoes",
+            () -> new SweetPotatoCropBlock(cropProperties()));
+
+    public static final DeferredBlock<CassavaCropBlock> CASSAVAS = registerBlock("cassavas",
+            () -> new CassavaCropBlock(cropProperties()));
+
+    private static BlockBehaviour.Properties cropProperties()
+    {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .noCollission()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.CROP)
+                .pushReaction(PushReaction.DESTROY);
+    }
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block)
     {
