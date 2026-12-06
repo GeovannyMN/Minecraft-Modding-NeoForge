@@ -53,31 +53,33 @@ public class HumanoidVohasarModel<T extends LivingEntity> extends HierarchicalMo
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // The rig is 30 pixels tall: head 0-8, body 8-20, legs 20-30.
+        // The renderer lifts the model by 1.501 blocks, so y=24 is the ground in model units: the
+        // legs must end there or the mob walks sunk into the block (6 pixels, in the first rig).
+        // Head -6..2, body 2..14, legs 14..24.
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8),
-                PartPose.offset(0.0F, 8.0F, 0.0F));
+                PartPose.offset(0.0F, 2.0F, 0.0F));
         head.addOrReplaceChild("crest", CubeListBuilder.create()
                         .texOffs(0, 32).addBox(-1.0F, -4.0F, -5.0F, 2, 4, 8),
                 PartPose.offset(0.0F, -6.0F, 1.0F));
 
         root.addOrReplaceChild("body", CubeListBuilder.create()
                         .texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4),
-                PartPose.offset(0.0F, 8.0F, 0.0F));
+                PartPose.offset(0.0F, 2.0F, 0.0F));
 
         // Arms pivot at the shoulder and legs at the hip, so walking swings the far end.
         root.addOrReplaceChild("right_arm", CubeListBuilder.create()
                         .texOffs(40, 16).addBox(-2.0F, 0.0F, -2.0F, 4, 10, 4),
-                PartPose.offset(-6.0F, 9.0F, 0.0F));
+                PartPose.offset(-6.0F, 3.0F, 0.0F));
         root.addOrReplaceChild("left_arm", CubeListBuilder.create()
                         .texOffs(40, 16).addBox(-2.0F, 0.0F, -2.0F, 4, 10, 4),
-                PartPose.offset(6.0F, 9.0F, 0.0F));
+                PartPose.offset(6.0F, 3.0F, 0.0F));
         root.addOrReplaceChild("right_leg", CubeListBuilder.create()
                         .texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4, 10, 4),
-                PartPose.offset(-2.0F, 20.0F, 0.0F));
+                PartPose.offset(-2.0F, 14.0F, 0.0F));
         root.addOrReplaceChild("left_leg", CubeListBuilder.create()
                         .texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4, 10, 4),
-                PartPose.offset(2.0F, 20.0F, 0.0F));
+                PartPose.offset(2.0F, 14.0F, 0.0F));
 
         return LayerDefinition.create(mesh, 64, 64);
     }

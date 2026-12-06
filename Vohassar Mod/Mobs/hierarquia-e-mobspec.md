@@ -44,8 +44,8 @@ Animação fica fora da interface: `AnimationDefinition` é `@OnlyIn(Dist.CLIENT
 ## Como verificar
 
 1. `./gradlew runGameTestServer` — `EntityGameTests` valida atributos registrados por spec.
-2. No jogo: `/summon vohasarpro:capivara` e `/summon vohasarpro:tupa_raiv`, conferindo vida, hitbox e categoria iguais ao `SPEC`.
+2. No jogo: `/summon vohasarpro:capivara`, `/summon vohasarpro:tupa_raiv` e `/summon vohasarpro:curupira`, conferindo vida, hitbox e categoria iguais ao `SPEC`.
 
 ## Pendências
 
-Os ramos animal (capivara) e hostil (Tupã-Raiv) já têm mob concreto; `AbstractVohasarWaterAnimal` continua sem mob.
+Os ramos animal (capivara) e hostil (Tupã-Raiv, Curupira) já têm mob concreto; `AbstractVohasarWaterAnimal` continua sem mob.

@@ -2,10 +2,10 @@
 tipo: plano
 status: em-andamento
 atualizado: 2026-12-06
-etapa-atual: "fases 0 a 2 concluídas; fase 3 (Curupira) é a próxima"
+etapa-atual: "fases 0 a 3 concluídas; fase 4 (Arara) é a próxima"
 ---
 
-> [!INFO] Escopo da área de mobs: 6 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]] e o Tupã-Raiv em `TupaRaivMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
+> [!INFO] Escopo da área de mobs: 5 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]], e Tupã-Raiv e Curupira em `TupaRaivMob`/`CurupiraMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
 
 # Vohasar — Plano Unificado de Mobs (Hostis + Passivos)
 
@@ -27,7 +27,7 @@ Escopo consolidado: **8 mobs** — 4 hostis (Tupã-Raiv, Curupira, Mapinguari, G
 | **Pacotes e arquivos** | espalhado na prosa | espalhado na prosa | **§8, mapa único de classes e providers** |
 | Fases | 5 ondas hostis | 5 ondas passivas | `## Etapas`, uma sequência de **10 etapas** (fase 0 a 9) |
 | Riscos | 5 itens | 7 itens | §10, 12 itens sem repetição |
-| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **76 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
+| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **78 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
 | Total de animações do plano hostil | linha "17 usos" | — | **corrigido**: a soma real é 23 usos / 14 definições / ~150 keyframes |
 
 Divergência real entre os dois planos, agora resolvida explicitamente: o hostil deixava **spawn natural fora do escopo** e o passivo já o definia por *biome modifier*. Decisão única em §7.2: ovos de spawn para os 8 desde a fase 0; spawn natural por biome modifier para os passivos no seu próprio ciclo; hostis só na fase 9.
@@ -120,14 +120,14 @@ Dois usos de polimorfismo que valem destacar porque removem duplicata de código
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Capivara | 1 | passivo | herbívoro de rebanho | 16 | 0 | 0 | 0 | 250 | 16 | 2 | `CREATURE` |
 | Tupã-Raiv | 2 | hostil | soldado rápido | 24 | 5 | 4 | 0 | 330 | 32 | 5 | `MONSTER` |
-| Curupira | 3 | hostil | soldado ágil (hit-and-run) | 30 | 4 | 2 | 0 | 350 | 24 | 8 | `MONSTER` |
+| Curupira | 3 | hostil | soldado ágil (hit-and-run) | 90 | 4 | 2 | 0 | 350 | 24 | 8 | `MONSTER` |
 | Arara | 4 | passivo | ave que voa e empoleira | 8 | 0 | 0 | 0 | 300 | 24 | 2 | `CREATURE` |
 | Boto | 5 | passivo | aquático curioso | 14 | 0 | 0 | 0 | 250 | 16 | 2 | `WATER_CREATURE` |
 | Mapinguari | 6 | hostil | tanque lento | 80 | 10 | 20 | 8 | 210 | 24 | 12 | `MONSTER` |
 | Guardião | 7 | hostil | mini-boss | 200 | 14 | 20 | 8 | 250 | 40 | 50 | `MONSTER` |
 | Mico-leão-dourado | 9 (opcional) | passivo | arborícola | 10 | 0 | 0 | 0 | 300 | 16 | 1 | `CREATURE` |
 
-Leitura: os passivos são todos dano 0 / armadura 0 — isso não é omissão de tabela, é o contrato do ramo (§2.4). No lado hostil, Tupã-Raiv é o mais rápido e alcança de longe (follow 32); Curupira bate e recua com a maior velocidade; Mapinguari é vida + armadura com velocidade baixa; Guardião fecha a onda com vida e XP altos. Dano e armadura conversam com a linha vohassaryte sem estourar a escala: nenhum mob comum passa de 4 de armadura, e só o tanque e o mini-boss chegam a 20 (ver regra de tier, §10). A coluna XP é **valor fixo por mob**: as três bases sobrescrevem `getBaseExperienceReward()` devolvendo `spec().xp()` (§2.2), o que anula o `1 + random.nextInt(3)` de `Animal`/`WaterAnimal`.
+Leitura: os passivos são todos dano 0 / armadura 0 — isso não é omissão de tabela, é o contrato do ramo (§2.4). No lado hostil, Tupã-Raiv é o mais rápido e alcança de longe (follow 32); Curupira bate e recua com a maior velocidade e 90 de vida (ajuste da fase 3), mas sem armadura; Mapinguari é vida + armadura com velocidade baixa; Guardião fecha a onda com vida e XP altos. Dano e armadura conversam com a linha vohassaryte sem estourar a escala: nenhum mob comum passa de 4 de armadura, e só o tanque e o mini-boss chegam a 20 (ver regra de tier, §10). A coluna XP é **valor fixo por mob**: as três bases sobrescrevem `getBaseExperienceReward()` devolvendo `spec().xp()` (§2.2), o que anula o `1 + random.nextInt(3)` de `Animal`/`WaterAnimal`.
 
 ## 4. Mecânicas por mob (comportamento, não stats)
 
@@ -296,7 +296,8 @@ Os caminhos abreviados com `.../` continuam sob `src/main/java/net/galak/vohasar
 
 | Classe | Caminho | Usada por |
 |---|---|---|
-| `HitAndRunMeleeGoal` (`extends MeleeAttackGoal`) | `.../entity/ai/HitAndRunMeleeGoal.java` | Curupira (§2.4) |
+| `HitAndRunMeleeGoal` (`extends MeleeAttackGoal`) | `.../entity/ai/HitAndRunMeleeGoal.java` | Curupira: recuo de 20 ticks depois do golpe (§2.4) |
+| `PacedMeleeAttackGoal` (`extends MeleeAttackGoal`) | `.../entity/ai/PacedMeleeAttackGoal.java` | Tupã-Raiv: intervalo de 40 ticks em vez dos 20 do vanilla |
 | `RestWhenAloneGoal` | `.../entity/ai/RestWhenAloneGoal.java` | capivara: sentar sem jogador por perto (§4.2) |
 | `PerchOnLogGoal` | `.../entity/ai/PerchOnLogGoal.java` | arara: pousar em `vohasar_log`/`vohasar_leaves` |
 | `SurfaceForAirGoal` | `.../entity/ai/SurfaceForAirGoal.java` | boto: subir para respirar |
@@ -309,6 +310,8 @@ Goals que o vanilla já resolve (seguir pai, reproduzir, panic, atacar corpo a c
 |---|---|---|
 | `AnimationSet` (record, `@OnlyIn(Dist.CLIENT)`) | `.../client/model/AnimationSet.java` | `AnimationDefinition` por estado (idle/walk/attack + extras), resolvido pelo renderer |
 | `HumanoidVohasarModel` | `.../client/model/HumanoidVohasarModel.java` | rig de Tupã-Raiv, Curupira e Guardião |
+| `HumanoidAnimations` | `.../client/model/HumanoidAnimations.java` | idle/walk/attack do rig humanoide, escritos uma vez |
+| `HumanoidVohasarRenderer` | `.../client/render/HumanoidVohasarRenderer.java` | base abstrata dos renderers humanoides: rig e animações no construtor, textura e sombra no mob |
 | `QuadrupedVohasarModel` | `.../client/model/QuadrupedVohasarModel.java` | rig de capivara e mico |
 | `MapinguariModel`, `AraraModel`, `BotoModel` | `.../client/model/{MapinguariModel,AraraModel,BotoModel}.java` | rigs próprios |
 | `TupaRaivRenderer`, `CurupiraRenderer`, `MapinguariRenderer`, `GuardiaoRenderer`, `CapivaraRenderer`, `AraraRenderer`, `BotoRenderer`, `MicoLeaoDouradoRenderer` | `.../client/render/<Mob>Renderer.java` | um por mob, registrados em `VohasarClient` |
@@ -389,7 +392,7 @@ A ordem antiga era "todos os hostis, depois todos os passivos". A nova é **base
 - [x] **0. Base** — `VohasarMob`, `MobSpec`/`AttributeProfile`, as três bases abstratas, `ModEntities` derivado da lista, `ModEntityLootTableProvider`/`ModEntityTagProvider`, `EntityGameTests` parametrizado. Nenhum mob concreto ainda. — **feito (§13)**
 - [x] **1. Capivara completa** — valida o ramo passivo: rebanho/senta, reprodução, **oferta e retorno da troca escolhidos**, loot vazio, spawn, testes. — **feito (§13)**
 - [x] **2. Tupã-Raiv completo** — valida o ramo hostil e o rig humanoide: registro, atributos, IA, efeito elétrico, loot, datagen, testes. — **feito (§13.5)**
-- [ ] **3. Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`.
+- [x] **3. Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`. — **feito (§13.6)**
 - [ ] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná.
 - [ ] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração.
 - [ ] **6. Mapinguari** — tanque, rig próprio, letargia.
@@ -436,7 +439,7 @@ Conteúdo criativo (nomes finais, pelagens, sons, qual item é a oferta e qual �
 
 Documentos irmãos na vault: [[Comidas/00-comidas|Comidas]] — as comidas que alimentam capivara, arara e mico — e [[Conquistas/como-adicionar-conquista|como adicionar conquista]].
 
-## 13. Progresso de implementação — fases 0 a 2
+## 13. Progresso de implementação — fases 0 a 3
 
 Registro do que foi realmente construído, conferido contra este plano. Estado em 4/12/2026: fases 0 e 1 concluídas e verificadas; **nada commitado** (as mudanças estão no working tree).
 
@@ -502,17 +505,42 @@ Consequência para a fase 2: o ramo passivo provou a hierarquia, o XP fixo e o d
 
 ### 13.5 Fase 2 — Tupã-Raiv (hostil)
 
+Nota da mecânica: [[Mobs/tupa-raiv|tupa-raiv]].
+
 | Item do plano | Onde está | Conferência |
 |---|---|---|
 | Registro, ovo de spawn e aba | `ModEntities.TUPA_RAIV`, `ModItems.TUPA_RAIV_SPAWN_EGG`, `ModCreativeModeTabs` | `registryIdsAreStable` passou a listar `tupa_raiv_spawn_egg` |
 | Stats da §3: 24 vida / 5 dano / 4 armadura / 0 dureza / 330‰ / follow 32 / XP 5 / `MONSTER` | `TupaRaivMob.SPEC` | `every_mob_spawns_with_declared_attributes` |
-| IA do ramo hostil: `MeleeAttackGoal` + alvo jogador | `TupaRaivMob.addCombatGoals`, `AbstractVohasarMonster.registerGoals` | `hostile_mob_attacks_and_drops` |
+| IA do ramo hostil: `PacedMeleeAttackGoal` (40 ticks, sobre o `MeleeAttackGoal`) + alvo jogador | `TupaRaivMob.addCombatGoals`, `AbstractVohasarMonster.registerGoals` | `hostile_mobs_attack_and_drop` |
 | Descarga elétrica: dano extra + Lentidão I por 2 s (§4.1) | `AbstractVohasarMonster.nextHitEffect` + `TupaRaivMob.nextHitEffect` | `tupa_raiv_hit_applies_shock` |
-| Loot 0–2 vohasarite (decisão da §11 fechada em 0–2) | `ModEntityLootTableProvider` | `hostile_mob_attacks_and_drops`; `runData` gerou `loot_table/entities/tupa_raiv.json` |
+| Loot 0–2 vohasarite (decisão da §11 fechada em 0–2) | `ModEntityLootTableProvider` | `hostile_mobs_attack_and_drop`; `runData` gerou `loot_table/entities/tupa_raiv.json` |
 | Tag por ramo | `ModEntityTagProvider` | `tags/entity_type/hostile_mobs.json` |
 | Spawn placement do ramo hostil | `ModEntities.registerSpawnPlacements` | spawn natural por biome modifier segue fora de escopo (fase 9) |
 | Rig humanoide, estados idle/walk/attack e textura | `client/model/HumanoidVohasarModel`, `client/render/TupaRaivRenderer`, `textures/entity/tupa_raiv.png` (64×64) | textura pintada nos mesmos `texOffs` do modelo; **não visto em jogo** |
 
 Mudança de implementação: a descarga cai no mesmo tick do golpe e o alvo descartaria o segundo dano pela janela de invulnerabilidade; `nextHitEffect` zera `invulnerableTime` antes do dano extra, com o motivo comentado no código.
 
-Verificação: `./gradlew compileJava` OK, `./gradlew runData` OK (loot table, tag hostil e modelo do ovo) e `./gradlew runGameTestServer` com **76 testes, todos passaram** — os 74 anteriores mais `hostile_mob_attacks_and_drops` e `tupa_raiv_hit_applies_shock`. `runClient` não foi executado, então modelo, animações e textura do Tupã-Raiv não foram vistos em jogo.
+Verificação: `./gradlew compileJava` OK, `./gradlew runData` OK (loot table, tag hostil e modelo do ovo) e `./gradlew runGameTestServer` com **76 testes, todos passaram** — os 74 anteriores mais `hostile_mobs_attack_and_drop` e `tupa_raiv_hit_applies_shock`. `runClient` não foi executado, então modelo, animações e textura do Tupã-Raiv não foram vistos em jogo.
+
+Ajustes de balanceamento e de rig depois da fase: o ataque do Tupã-Raiv passou a **40 ticks** (metade da cadência vanilla de 20) via `PacedMeleeAttackGoal`, porque cercado por vários ele quase não dava brecha; o som da descarga caiu de 0,4 para **0,16** de volume (40% do anterior), porque o trovão abafava o resto; e o rig humanoide foi levantado 6 px — as pernas terminam em y=24, o chão em unidades de modelo —, porque o modelo andava enterrado no bloco. A causa não era o centro de spawn: o renderer já levanta o modelo em 1,501 bloco.
+
+### 13.6 Fase 3 — Curupira (hit-and-run)
+
+Nota da mecânica: [[Mobs/curupira|curupira]].
+
+| Item do plano | Onde está | Conferência |
+|---|---|---|
+| Stats da §3: 90 vida / 4 dano / 2 armadura / 0 dureza / 350‰ / follow 24 / XP 8 / `MONSTER` | `CurupiraMob.SPEC` | `every_mob_spawns_with_declared_attributes` |
+| `HitAndRunMeleeGoal extends MeleeAttackGoal` (§2.4) | `entity/ai/HitAndRunMeleeGoal` | `curupira_blinds_on_hit` |
+| Recuo de 20 ticks depois do golpe, destino calculado uma vez | `HitAndRunMeleeGoal.resetAttackCooldown`/`retreat` | sem teste de movimento; verificação em jogo pendente |
+| Efeito de acerto da §4.1 | `CurupiraMob.nextHitEffect` | `curupira_blinds_on_hit` |
+| Registro, ovo de spawn e aba | `ModEntities.CURUPIRA`, `ModItems.CURUPIRA_SPAWN_EGG` | `registryIdsAreStable` com `curupira_spawn_egg` |
+| Loot 0–2 vohasarite | `ModEntityLootTableProvider.hostileDrop()`, agora comum aos dois hostis | `hostile_mobs_attack_and_drop` || Tag por ramo | `ModEntityTagProvider` | `hostile_mobs.json` lista Tupã-Raiv e Curupira |
+| Rig, animações e renderer compartilhados | `HumanoidVohasarModel`, `HumanoidAnimations`, `HumanoidVohasarRenderer`, `CurupiraRenderer` | `runClient` não rodado |
+| Textura | `textures/entity/curupira.png` 64×64 | gerada nos mesmos `texOffs` do rig |
+
+Ajustes pedidos depois da fase: a vida do Curupira subiu de 30 para **90** (três vezes o valor anterior), porque num combate de hit-and-run ele morria antes de o recuo render.
+
+Decisão tomada na fase: a §4.1 deixava “fogo breve ou cegueira curta”; ficou **cegueira de 60 ticks**, sem dano extra, porque o Curupira vence recuando e o fogo somaria dano a um soldado que já é mais rápido que o Tupã-Raiv.
+
+Verificação: `./gradlew runData` OK (loot table, tag e modelo do ovo) e `./gradlew runGameTestServer` com **77 testes, todos passaram** — o teste do ramo hostil passou a iterar os dois mobs. `runClient` não foi executado: recuo, rig, animações e textura do Curupira não foram vistos em jogo.

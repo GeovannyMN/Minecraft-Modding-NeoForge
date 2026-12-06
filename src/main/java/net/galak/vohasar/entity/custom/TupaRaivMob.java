@@ -2,6 +2,7 @@ package net.galak.vohasar.entity.custom;
 
 import net.galak.vohasar.entity.AttributeProfile;
 import net.galak.vohasar.entity.MobSpec;
+import net.galak.vohasar.entity.ai.PacedMeleeAttackGoal;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -11,7 +12,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
@@ -34,6 +34,10 @@ public class TupaRaivMob extends AbstractVohasarMonster {
     public static final float SHOCK_DAMAGE = 2.0F;
     /** Duration of the Slowness I the discharge applies (two seconds). */
     private static final int SHOCK_SLOWNESS_TICKS = 40;
+    /** Half the vanilla cadence: 40 ticks between hits instead of 20. */
+    private static final int ATTACK_INTERVAL_TICKS = 40;
+    /** 40% of the 0.4 the discharge first used: the thunderclap drowned out everything else. */
+    private static final float SHOCK_SOUND_VOLUME = 0.16F;
 
     public TupaRaivMob(EntityType<? extends TupaRaivMob> entityType, Level level) {
         super(entityType, level);
@@ -53,7 +57,7 @@ public class TupaRaivMob extends AbstractVohasarMonster {
 
     @Override
     protected void addCombatGoals(GoalSelector goalSelector) {
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
+        goalSelector.addGoal(2, new PacedMeleeAttackGoal(this, 1.0, ATTACK_INTERVAL_TICKS));
     }
 
     /**
@@ -68,6 +72,6 @@ public class TupaRaivMob extends AbstractVohasarMonster {
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
                 SHOCK_SLOWNESS_TICKS, 0), this);
         this.level().playSound(null, target.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT,
-                SoundSource.HOSTILE, 0.4F, 1.4F);
+                SoundSource.HOSTILE, SHOCK_SOUND_VOLUME, 1.4F);
     }
 }

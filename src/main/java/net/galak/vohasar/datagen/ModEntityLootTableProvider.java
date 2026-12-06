@@ -33,10 +33,16 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
         // The capybara trades instead of dropping (§4.3); the empty table still counts as declared.
         this.add(ModEntities.CAPIVARA.get(), LootTable.lootTable());
         // Hostile drop closed in phase 2 (§11): zero to two vohasarite per kill.
-        this.add(ModEntities.TUPA_RAIV.get(), LootTable.lootTable()
+        this.add(ModEntities.TUPA_RAIV.get(), hostileDrop());
+        this.add(ModEntities.CURUPIRA.get(), hostileDrop());
+    }
+
+    /** A builder per call: each {@code add} builds its own table. */
+    private static LootTable.Builder hostileDrop() {
+        return LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(UniformGenerator.between(0.0F, 2.0F))
-                        .add(LootItem.lootTableItem(ModItems.VOHASARITE.get()))));
+                        .add(LootItem.lootTableItem(ModItems.VOHASARITE.get())));
     }
 
     @Override

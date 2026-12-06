@@ -6,8 +6,12 @@ import net.galak.vohasar.Vohasar;
 import net.galak.vohasar.entity.AttributeProfile;
 import net.galak.vohasar.entity.MobSpec;
 import net.galak.vohasar.entity.ModEntities;
+import net.galak.vohasar.entity.ai.HitAndRunMeleeGoal;
+import net.galak.vohasar.entity.ai.PacedMeleeAttackGoal;
 import net.galak.vohasar.entity.ai.RestWhenAloneGoal;
 import net.galak.vohasar.entity.custom.AbstractVohasarAnimal;
+import net.galak.vohasar.entity.custom.AbstractVohasarMonster;
+import net.galak.vohasar.entity.custom.CurupiraMob;
 import net.galak.vohasar.entity.custom.AbstractVohasarWaterAnimal;
 import net.galak.vohasar.entity.custom.CapivaraMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
@@ -160,42 +164,54 @@ public class EntityGameTests {
         helper.succeed();
     }
 
-    /** Hostile branch (§7.4): the mob chases, hits and resolves its declared loot. */
+    /** Hostile branch (§7.4): every hostile mob chases, targets players and resolves its loot. */
     @GameTest(template = "empty")
-    public static void hostile_mob_attacks_and_drops(GameTestHelper helper) {
-        TupaRaivMob tupa = helper.spawn(ModEntities.TUPA_RAIV.get(), 1, 1, 1);
+    public static void hostile_mobs_attack_and_drop(GameTestHelper helper) {
+        int checked = 0;
+        for (ModEntities.Entry<?> entry : ModEntities.all()) {
+            Mob mob = (Mob) entry.type().get().create(helper.getLevel());
+            helper.assertTrue(mob != null, id(entry) + " did not create a mob");
 
-        helper.assertTrue(tupa.getAttributeValue(Attributes.ATTACK_DAMAGE)
-                        == TupaRaivMob.SPEC.attributes().attackDamage(),
-                "the tupa_raiv attack damage does not match the spec");
-        helper.assertTrue(tupa.goalSelector.getAvailableGoals().stream()
-                        .anyMatch(goal -> goal.getGoal() instanceof MeleeAttackGoal),
-                "the hostile branch must chase with MeleeAttackGoal");
-        helper.assertTrue(tupa.targetSelector.getAvailableGoals().stream()
-                        .anyMatch(goal -> goal.getGoal() instanceof NearestAttackableTargetGoal),
-                "the hostile branch must target players");
-
-        LootTable table = helper.getLevel().getServer().reloadableRegistries()
-                .getLootTable(ModEntities.TUPA_RAIV.get().getDefaultLootTable());
-        LootParams params = new LootParams.Builder(helper.getLevel())
-                .withParameter(LootContextParams.THIS_ENTITY, tupa)
-                .withParameter(LootContextParams.ORIGIN, tupa.position())
-                .withParameter(LootContextParams.DAMAGE_SOURCE,
-                        helper.getLevel().damageSources().generic())
-                .create(LootContextParamSets.ENTITY);
-
-        int dropped = 0;
-        for (int i = 0; i < 32; i++) {
-            List<ItemStack> items = table.getRandomItems(params);
-            helper.assertTrue(items.size() <= 2,
-                    "the tupa_raiv must drop at most 2 items, got " + items.size());
-            for (ItemStack stack : items) {
-                helper.assertTrue(stack.is(ModItems.VOHASARITE.get()),
-                        "unexpected tupa_raiv drop: " + stack);
-                dropped += stack.getCount();
+            if (!(mob instanceof AbstractVohasarMonster)) {
+                mob.discard();
+                continue;
             }
+            checked++;
+
+            helper.assertTrue(mob.getAttributeValue(Attributes.ATTACK_DAMAGE)
+                            == entry.spec().attributes().attackDamage(),
+                    id(entry) + " attack damage does not match the spec");
+            helper.assertTrue(mob.goalSelector.getAvailableGoals().stream()
+                            .anyMatch(goal -> goal.getGoal() instanceof MeleeAttackGoal),
+                    id(entry) + " must chase with MeleeAttackGoal");
+            helper.assertTrue(mob.targetSelector.getAvailableGoals().stream()
+                            .anyMatch(goal -> goal.getGoal() instanceof NearestAttackableTargetGoal),
+                    id(entry) + " must target players");
+
+            LootTable table = helper.getLevel().getServer().reloadableRegistries()
+                    .getLootTable(entry.type().get().getDefaultLootTable());
+            LootParams params = new LootParams.Builder(helper.getLevel())
+                    .withParameter(LootContextParams.THIS_ENTITY, mob)
+                    .withParameter(LootContextParams.ORIGIN, mob.position())
+                    .withParameter(LootContextParams.DAMAGE_SOURCE,
+                            helper.getLevel().damageSources().generic())
+                    .create(LootContextParamSets.ENTITY);
+
+            int dropped = 0;
+            for (int i = 0; i < 32; i++) {
+                List<ItemStack> items = table.getRandomItems(params);
+                helper.assertTrue(items.size() <= 2,
+                        id(entry) + " must drop at most 2 items, got " + items.size());
+                for (ItemStack stack : items) {
+                    helper.assertTrue(stack.is(ModItems.VOHASARITE.get()),
+                            id(entry) + " dropped " + stack);
+                    dropped += stack.getCount();
+                }
+            }
+            helper.assertTrue(dropped > 0, id(entry) + " loot table must not be empty");
+            mob.discard();
         }
-        helper.assertTrue(dropped > 0, "the tupa_raiv loot table must not be empty");
+        helper.assertTrue(checked > 0, "no hostile mob to test");
         helper.succeed();
     }
 
@@ -215,6 +231,39 @@ public class EntityGameTests {
                 "a hit must deal the melee damage plus the shock, dealt " + dealt);
         helper.assertTrue(target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
                 "the shock must apply Slowness");
+        helper.succeed();
+    }
+
+    /** Curupira (§4.1): the hit-and-run goal and the blindness of the blow. */
+    @GameTest(template = "empty")
+    public static void curupira_blinds_on_hit(GameTestHelper helper) {
+        CurupiraMob curupira = helper.spawn(ModEntities.CURUPIRA.get(), 1, 1, 1);
+        helper.assertTrue(curupira.goalSelector.getAvailableGoals().stream()
+                        .anyMatch(goal -> goal.getGoal() instanceof HitAndRunMeleeGoal),
+                "the curupira must wire HitAndRunMeleeGoal");
+
+        Cow target = helper.spawn(EntityType.COW, 2, 1, 1);
+        helper.assertTrue(curupira.doHurtTarget(target), "the melee hit must land");
+        helper.assertTrue(target.hasEffect(MobEffects.BLINDNESS),
+                "the curupira blow must blind");
+        helper.succeed();
+    }
+
+    /** Balance: the Tupã-Raiv hits at half the vanilla cadence (40 ticks instead of 20). */
+    @GameTest(template = "empty")
+    public static void tupa_raiv_attacks_at_half_cadence(GameTestHelper helper) {
+        TupaRaivMob tupa = helper.spawn(ModEntities.TUPA_RAIV.get(), 1, 1, 1);
+        PacedMeleeAttackGoal goal = tupa.goalSelector.getAvailableGoals().stream()
+                .map(wrapped -> wrapped.getGoal())
+                .filter(PacedMeleeAttackGoal.class::isInstance)
+                .map(PacedMeleeAttackGoal.class::cast)
+                .findFirst()
+                .orElse(null);
+
+        helper.assertTrue(goal != null, "the tupa_raiv must use PacedMeleeAttackGoal");
+        helper.assertTrue(goal.attackIntervalTicks() == 40,
+                "the tupa_raiv attack interval must be 40 ticks, got "
+                        + goal.attackIntervalTicks());
         helper.succeed();
     }
 

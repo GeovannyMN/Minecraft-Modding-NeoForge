@@ -3,6 +3,7 @@ package net.galak.vohasar;
 import net.galak.vohasar.client.model.HumanoidVohasarModel;
 import net.galak.vohasar.client.model.QuadrupedVohasarModel;
 import net.galak.vohasar.client.render.CapivaraRenderer;
+import net.galak.vohasar.client.render.CurupiraRenderer;
 import net.galak.vohasar.client.render.TupaRaivRenderer;
 import net.galak.vohasar.entity.ModEntities;
 import net.galak.vohasar.item.ModItems;
@@ -44,6 +45,7 @@ public class VohasarClient {
     static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.CAPIVARA.get(), CapivaraRenderer::new);
         event.registerEntityRenderer(ModEntities.TUPA_RAIV.get(), TupaRaivRenderer::new);
+        event.registerEntityRenderer(ModEntities.CURUPIRA.get(), CurupiraRenderer::new);
     }
 
     @SubscribeEvent

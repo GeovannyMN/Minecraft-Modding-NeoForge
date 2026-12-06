@@ -24,7 +24,9 @@ public class ModEntityTagProvider extends EntityTypeTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        this.tag(ModTags.EntityTypes.HOSTILE_MOBS).add(ModEntities.TUPA_RAIV.get());
+        this.tag(ModTags.EntityTypes.HOSTILE_MOBS)
+                .add(ModEntities.TUPA_RAIV.get())
+                .add(ModEntities.CURUPIRA.get());
         this.tag(ModTags.EntityTypes.PASSIVE_MOBS).add(ModEntities.CAPIVARA.get());
     }
 }

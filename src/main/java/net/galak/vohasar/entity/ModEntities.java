@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.galak.vohasar.Vohasar;
 import net.galak.vohasar.entity.custom.CapivaraMob;
+import net.galak.vohasar.entity.custom.CurupiraMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -41,6 +42,9 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<TupaRaivMob>> TUPA_RAIV =
             define("tupa_raiv", TupaRaivMob::new, TupaRaivMob.SPEC);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CurupiraMob>> CURUPIRA =
+            define("curupira", CurupiraMob::new, CurupiraMob.SPEC);
 
     private ModEntities() {
     }
