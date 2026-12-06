@@ -56,7 +56,7 @@ function frontmatter(text, file) {
   }
   const raw = text.slice(4, end);
   const data = {};
-  for (const line of raw.split(/\r?\n/)) {
+  for (const line of raw.split("\n")) {
     const match = /^([a-z-]+):\s*(.*)$/.exec(line.trim());
     if (match) data[match[1]] = match[2].replace(/^["']|["']$/g, "").trim();
   }
@@ -76,8 +76,8 @@ let checked = 0;
 for (const file of files) {
   const rel = relative(repoRoot, file).split(sep).join("/");
   const name = basename(file);
-  // Normaliza CRLF: core.autocrlf=true converte os .md no checkout do Windows.
-  const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  // Normaliza CRLF/CR (core.autocrlf=true converte os .md no checkout do Windows).
+  const text = readFileSync(file, "utf8").replace(/\r\n?/g, "\n");
 
   if (name === dashboard) {
     checked++;
