@@ -239,18 +239,22 @@ Nova classe `EntityGameTests` — `ModGameTests` já tem 1820 linhas e não deve
 | `capybaraBarterRollIsWithinRange` | capivara | 1000 rolagens com `RandomSource` semeado em 270–330 |
 | `capybaraSitsWithoutPlayer` | capivara | `Pose.SITTING` e levantar ao levar dano |
 | `parrotPerchesOnModWood` | arara | poleiro em `vohasar_log`/`vohasar_leaves` |
+| `araraFliesToAirTarget` | arara | navegação aérea e subida até um alvo no ar |
 | `dolphinBreathesAtSurface` | boto | ar limitado e superfície |
 
 Consequência prática: ao adicionar um mob concreto, os testes marcados "todos (por spec)" já o cobrem, porque iteram a lista de specs. Cobertura de loot **não** vira teste: o override de `getKnownEntityTypes()` faz o `runData` falhar para mob conhecido sem tabela (§7.3). Só um hook novo sobrescrito (um efeito de acerto inédito, uma mecânica exclusiva) pede teste próprio.
 
+**Geometria não pode ser gametest.** `LayerDefinition` e os builders de modelo são `@OnlyIn(Dist.CLIENT)`, e o servidor de gametest recusa carregá-los — `Attempted to load class net/minecraft/client/model/HierarchicalModel for invalid dist DEDICATED_SERVER`. Por isso z-fighting vive em `src/test/java/net/galak/vohasar/regression/ModelGeometryTest.java`, que é JUnit como o `GeneratedAssetsTest`: ele lê a geometria pura de cada rig (pivôs dos pais acumulados, origem e tamanho de cada caixa) e reprova **duas faces coplanares viradas para o mesmo lado**, que é exatamente o que pisca em jogo. Plano compartilhado com normais opostas (uma caixa terminando onde a outra começa, encostadas de costas) passa; caixa meio pixel **dentro** da vizinha passa e é a correção padrão. O mesmo arquivo lista `textures/entity/*.png` e falha se uma textura não tiver rig cadastrado, então um mob novo não pode ser declarado pronto com costura não verificada.
+
 ### 7.5 Comandos
 
 ```
+./gradlew test
 ./gradlew runData
 ./gradlew runGameTestServer
 ```
 
-Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **82 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
+`./gradlew test` roda `GeneratedAssetsTest` (gerados) e `ModelGeometryTest` (rigs e cobertura de textura) e é o portão antes de declarar um mob ou textura pronta. Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **83 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
 
 ## 8. Pacotes e caminhos de arquivo
 
@@ -342,6 +346,7 @@ O registro dos renderers entra em `Vohasar.ClientModEvents` (`src/main/java/net/
 | Classe | Caminho | Papel |
 |---|---|---|
 | `EntityGameTests` | `src/main/java/net/galak/vohasar/gametest/EntityGameTests.java` | os gametests da §7.4, fora de `ModGameTests` (1820 linhas) |
+| `ModelGeometryTest` | `src/test/java/net/galak/vohasar/regression/ModelGeometryTest.java` | z-fighting por rig e cobertura de cada textura de entidade (§7.4) |
 
 ### 8.9 Recursos e saída gerada
 
@@ -568,5 +573,7 @@ Decisões tomadas na fase: a arara **não** estende `ShoulderRidingEntity` (é c
 Verificação: `./gradlew runData` OK (loot table, tag de passivos, modelo do ovo e o biome modifier `spawn_arara`) e `./gradlew runGameTestServer` com **82 testes, todos passaram** — os 78 anteriores mais `arara_is_tamed_with_guarana`, `arara_perches_on_mod_wood`, `arara_drops_feathers` e `every_mob_declares_flying_speed`. `runClient` não foi executado: voo, poleiro, rig, animações e textura da arara não foram vistos em jogo.
 
 Ajuste depois da fase: o poleiro quase nunca começava — exigia `onGround()` de uma ave que passa o tempo no ar, e o sorteio de 24 posições num volume de ~4000 blocos praticamente nunca achava o tronco. O goal passou a poder começar voando e a busca virou varredura determinística do bloco de vohasar mais próximo; `arara_perches_on_mod_wood` agora coloca o bloco e falha se a busca não o encontrar.
+
+Correção depois da fase: a arara **não voava** — só andava, e por isso nunca chegava ao topo de um tronco. O `FlyingMoveControl` estava lá, mas `createNavigation()` continuava devolvendo o `GroundPathNavigation` de `PathfinderMob`: caminho de solo não sobe nem aceita o alvo aéreo de `WaterAvoidingRandomFlyingGoal`, então `moveTo` voltava vazio e `PerchOnLogGoal` terminava no primeiro tick. A navegação passou a ser `FlyingPathNavigation` (a configuração do `Parrot` vanilla), o `WaterAvoidingRandomStrollGoal` da base é removido para a ave não preferir andar, e `arara_flies_to_an_air_target` confere a subida até um alvo 15 blocos acima. A ave também estava grande: a hitbox caiu de 0,5 × 0,9 para **0,4 × 0,7** e o `AraraRenderer` escala o rig de 17 unidades por `0,7 × 16 / 17`, para o desenho medir os mesmos 0,7 blocos.
 
 Correção depois da fase: colocar o ovo da arara derrubava o jogo com `IllegalArgumentException: Can't find attribute minecraft:generic.flying_speed`. A causa era o `AttributeProfile.toSupplier()`, que monta uma lista fechada de atributos e não incluía `FLYING_SPEED` — `Mob.createMobAttributes()` não o traz (o vanilla o adiciona por mob voador) e o `FlyingMoveControl` o lê no ar. O atributo passou a ser registrado com a mesma velocidade do `SPEC`, e `every_mob_declares_flying_speed` passou a cobrir a classe inteira do erro para qualquer mob novo.

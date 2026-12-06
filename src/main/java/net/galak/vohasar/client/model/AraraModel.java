@@ -55,7 +55,9 @@ public class AraraModel<T extends AraraMob> extends HierarchicalModel<T> {
         // face of the head occupy the same depth and flicker, and the whole beak sat inside the head.
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(32, 0).addBox(-3.0F, -4.0F, -6.0F, 6, 6, 6),
-                PartPose.offset(0.0F, 12.0F, -4.0F));
+                // Base em y = 13, o topo do corpo: a cabeça tem a mesma largura do corpo e, um pixel
+                // mais baixa, as laterais x = +-3 se sobrepunham e piscavam.
+                PartPose.offset(0.0F, 11.0F, -4.0F));
         head.addOrReplaceChild("beak", CubeListBuilder.create()
                         .texOffs(0, 16).addBox(-1.0F, -1.0F, 0.0F, 2, 2, 3),
                 PartPose.offset(0.0F, 0.0F, -8.0F));

@@ -19,6 +19,8 @@ public class PerchOnLogGoal extends Goal {
     private static final int SEARCH_INTERVAL = 40;
     /** Vertical reach of the search, in blocks above and below the bird. */
     private static final int SEARCH_HEIGHT = 4;
+    /** Squared distance to the top of the trunk that counts as landed (half a block). */
+    private static final double LANDED_RADIUS_SQR = 0.25;
 
     private final AraraMob arara;
     private final double searchRadius;
@@ -83,7 +85,11 @@ public class PerchOnLogGoal extends Goal {
             this.perchTicks++;
             return;
         }
-        if (this.arara.blockPosition().closerThan(this.perchPos.above(), 1.6)) {
+        // Measured against the real position, not the block position: block coordinates are integers,
+        // so a block-distance check accepted a bird hovering a block beside the trunk and left it
+        // perched in the air. The move control stops within a millimetre of the target.
+        if (this.arara.position().distanceToSqr(this.perchPos.getX() + 0.5,
+                this.perchPos.getY() + 1.0, this.perchPos.getZ() + 0.5) < LANDED_RADIUS_SQR) {
             this.arara.setPerched(true);
         }
     }

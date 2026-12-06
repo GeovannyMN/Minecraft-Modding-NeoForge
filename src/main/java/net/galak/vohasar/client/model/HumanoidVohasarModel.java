@@ -61,7 +61,8 @@ public class HumanoidVohasarModel<T extends LivingEntity> extends HierarchicalMo
                 PartPose.offset(0.0F, 2.0F, 0.0F));
         head.addOrReplaceChild("crest", CubeListBuilder.create()
                         .texOffs(0, 32).addBox(-1.0F, -4.0F, -5.0F, 2, 4, 8),
-                PartPose.offset(0.0F, -6.0F, 1.0F));
+                // z 0,5 em vez de 1: a crista ia de -4 a 4, as duas faces da cabeça, e piscava.
+                PartPose.offset(0.0F, -6.0F, 0.5F));
 
         root.addOrReplaceChild("body", CubeListBuilder.create()
                         .texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4),

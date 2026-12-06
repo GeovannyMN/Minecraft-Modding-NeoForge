@@ -32,6 +32,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -239,6 +240,30 @@ public class EntityGameTests {
         arara.setPerched(false);
         helper.assertTrue(!arara.isPerched(), "taking off must clear the perch");
         helper.succeed();
+    }
+
+    /**
+     * Arara (§4.2): the bird must fly. This guards the failure that made it only walk: with the ground
+     * navigation {@code PathfinderMob} hands out, {@code moveTo} refused any airborne target, so the
+     * perch goal ended on its first tick and the flying stroll never left the floor. The goals are
+     * cleared so nothing else picks a target during the check.
+     */
+    @GameTest(template = "empty")
+    public static void arara_flies_to_an_air_target(GameTestHelper helper) {
+        AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 3, 1);
+        helper.assertTrue(arara.getNavigation() instanceof FlyingPathNavigation,
+                "the arara must navigate in the air, not on the ground");
+
+        arara.goalSelector.removeAllGoals(goal -> true);
+        double startY = arara.getY();
+        helper.assertTrue(arara.getNavigation().moveTo(arara.getX(), startY + 15.0, arara.getZ(), 1.0),
+                "a target above the bird must be reachable");
+
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(arara.getY() > startY + 1.0,
+                    "the arara must climb, y went from " + startY + " to " + arara.getY());
+            helper.succeed();
+        });
     }
 
     /** Arara (§5): one to three feathers per bird. */

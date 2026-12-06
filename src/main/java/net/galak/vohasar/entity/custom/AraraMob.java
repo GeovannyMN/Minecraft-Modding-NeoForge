@@ -19,6 +19,9 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -32,7 +35,8 @@ public class AraraMob extends AbstractVohasarShoulderAnimal {
     public static final MobSpec SPEC = new MobSpec(
             new AttributeProfile(8, 0, 0, 0, 24, 300, 0, 0),
             2,
-            0.5F, 0.9F,
+            // 0.7 blocks tall, the same height the renderer scales the rig to (AraraRenderer).
+            0.4F, 0.7F,
             MobCategory.CREATURE,
             0x2E6BB8, 0xF0C419);
 
@@ -40,8 +44,22 @@ public class AraraMob extends AbstractVohasarShoulderAnimal {
 
     public AraraMob(EntityType<? extends AraraMob> entityType, Level level) {
         super(entityType, level);
-        // Flight comes from the move control; the path navigation stays the vanilla one.
         this.moveControl = new FlyingMoveControl(this, 10, false);
+    }
+
+    /**
+     * Flight needs the air navigation, not only the move control: {@code PathfinderMob} hands out a
+     * {@code GroundPathNavigation}, and a ground path can neither climb to the top of a trunk nor
+     * accept the airborne targets of {@code WaterAvoidingRandomFlyingGoal}. Every {@code moveTo} came
+     * back empty, so the bird only walked and {@link PerchOnLogGoal} ended on its first tick. Only
+     * {@code setCanFloat} changes anything here: the parrot's door setters are ground-navigation
+     * concerns and the flying node evaluator ignores them.
+     */
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
+        navigation.setCanFloat(true);
+        return navigation;
     }
 
     @Override
@@ -65,10 +83,13 @@ public class AraraMob extends AbstractVohasarShoulderAnimal {
 
     @Override
     protected void addExtraGoals(GoalSelector goalSelector) {
+        // The base adds a ground stroll at priority 5. Kept, it would win over a later flying goal and
+        // the bird would keep walking, so the arara wanders in the air only.
+        goalSelector.removeAllGoals(goal -> goal instanceof WaterAvoidingRandomStrollGoal);
         // The 4.0 is the take-off distance: a sprinting player closer than that ends the perch.
         goalSelector.addGoal(2, new PerchOnLogGoal(this, 10.0, 4.0));
         goalSelector.addGoal(4, new FollowTamedOwnerGoal(this, 1.0, 10.0, 3.0));
-        goalSelector.addGoal(6, new WaterAvoidingRandomFlyingGoal(this, 1.0));
+        goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, 1.0));
     }
 
     @Override
