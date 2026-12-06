@@ -5,7 +5,7 @@ atualizado: 2026-12-06
 etapa-atual: "fases 0 e 1 concluídas; fase 2 (Tupã-Raiv) é a próxima"
 ---
 
-> [!INFO] Escopo da área de mobs: 7 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]]. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases são a checklist de `## Etapas` e o histórico de execução está em §13.
+> [!INFO] Escopo da área de mobs: 7 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]]. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
 
 # Vohasar — Plano Unificado de Mobs (Hostis + Passivos)
 
@@ -482,7 +482,7 @@ Verificação executada nesta ordem: `./gradlew compileJava` (OK), `./gradlew ru
 - **Seguir o líder do rebanho**: a §4.2 pede "segue o líder a curta distância", mas a base só traz `FollowParentGoal` (filhote → adulto) e `TemptGoal` (jogador). Falta um goal de rebanho; o grupo de 3–5 hoje é só o spawn.
 - **`eat` e reação à troca** (§6): ainda faltam — `eat` precisa de um goal de pastar que o dispare, e a reação à troca de um gancho em `barter(...)`; `idle`, `walk` e `sit` já estão keyframed.
 - **Verificação visual**: `runClient` nunca rodado — capivara adulta, filhote encolhido, sentar e troca não foram vistos em jogo.
-- **Sons e pelagens próprios** (fase 9 de `## Etapas`): fora do escopo das fases 0–1.
+- **Sons e pelagens próprios** (fase 9): fora do escopo das fases 0–1.
 - **Commit**: nada commitado; `docs/`, `src/generated/`, `client/` e os arquivos novos de entidade estão no working tree.
 
 ### 13.4 Arquivos da fase 1
