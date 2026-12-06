@@ -266,6 +266,27 @@ public class EntityGameTests {
         });
     }
 
+    /**
+     * Arara (§4.2): the bird survives the drop that ends a flight. With no goals the move control has
+     * no path, so the arara simply falls; the parrot's empty {@code checkFallDamage} must keep the
+     * landing from hurting it. A 15-block drop is well past the safe 3 blocks and would kill it.
+     */
+    @GameTest(template = "empty")
+    public static void arara_ignores_fall_damage(GameTestHelper helper) {
+        AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
+        arara.goalSelector.removeAllGoals(goal -> true);
+        double startY = arara.getY() + 15.0;
+        arara.setPos(arara.getX(), startY, arara.getZ());
+
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(arara.getY() < startY - 4.0,
+                    "the arara must fall, y stayed at " + arara.getY());
+            helper.assertTrue(arara.getHealth() == arara.getMaxHealth(),
+                    "the fall must not hurt the arara, health is " + arara.getHealth());
+            helper.succeed();
+        });
+    }
+
     /** Arara (§5): one to three feathers per bird. */
     @GameTest(template = "empty")
     public static void arara_drops_feathers(GameTestHelper helper) {

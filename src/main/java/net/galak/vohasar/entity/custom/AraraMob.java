@@ -6,6 +6,7 @@ import net.galak.vohasar.entity.ModEntities;
 import net.galak.vohasar.entity.ai.FollowTamedOwnerGoal;
 import net.galak.vohasar.entity.ai.PerchOnLogGoal;
 import net.galak.vohasar.item.ModItems;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Arara (unified mob plan, §4.2): the flying passive of the jungle. It perches on mod wood, takes off
@@ -60,6 +62,17 @@ public class AraraMob extends AbstractVohasarShoulderAnimal {
         FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
         navigation.setCanFloat(true);
         return navigation;
+    }
+
+    /**
+     * A bird that flies has no safe landing to fall back on: when the flight path ends, the move
+     * control drops it from wherever it was, and a fall from the top of a vohasar trunk kills an
+     * 8-health bird. The parrot answers this with an empty override, which keeps it away from
+     * {@code causeFallDamage} entirely; the chicken only damps its descent in {@code aiStep}, and
+     * because the fall distance is travelled distance and not speed, it still takes full damage.
+     */
+    @Override
+    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
     }
 
     @Override
