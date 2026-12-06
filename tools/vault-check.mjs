@@ -76,7 +76,8 @@ let checked = 0;
 for (const file of files) {
   const rel = relative(repoRoot, file).split(sep).join("/");
   const name = basename(file);
-  const text = readFileSync(file, "utf8");
+  // Normaliza CRLF: core.autocrlf=true converte os .md no checkout do Windows.
+  const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 
   if (name === dashboard) {
     checked++;
