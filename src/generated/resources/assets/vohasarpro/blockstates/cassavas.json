@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "vohasarpro:block/cassavas_stage0"
+    },
+    "age=1": {
+      "model": "vohasarpro:block/cassavas_stage0"
+    },
+    "age=2": {
+      "model": "vohasarpro:block/cassavas_stage1"
+    },
+    "age=3": {
+      "model": "vohasarpro:block/cassavas_stage1"
+    },
+    "age=4": {
+      "model": "vohasarpro:block/cassavas_stage2"
+    },
+    "age=5": {
+      "model": "vohasarpro:block/cassavas_stage2"
+    },
+    "age=6": {
+      "model": "vohasarpro:block/cassavas_stage2"
+    },
+    "age=7": {
+      "model": "vohasarpro:block/cassavas_stage3"
+    }
+  }
+}

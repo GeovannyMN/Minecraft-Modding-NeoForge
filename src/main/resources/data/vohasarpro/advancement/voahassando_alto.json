@@ -1,0 +1,23 @@
+{
+  "parent": "vohasarpro:conquistas/root",
+  "display": {
+    "icon": {
+      "id": "vohasarpro:blink_wand"
+    },
+    "title": {
+      "translate": "advancements.vohasarpro.voahassando_alto.title"
+    },
+    "description": {
+      "translate": "advancements.vohasarpro.voahassando_alto.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "height": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

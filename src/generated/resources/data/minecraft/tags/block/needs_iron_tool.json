@@ -1,0 +1,16 @@
+{
+  "values": [
+    "vohasarpro:raw_vohasarite_block",
+    "vohasarpro:vohasarite_block",
+    "vohasarpro:vohasarite_stair",
+    "vohasarpro:vohasarite_slab",
+    "vohasarpro:vohasarite_pressure_plate",
+    "vohasarpro:vohasarite_button",
+    "vohasarpro:vohasarite_fence",
+    "vohasarpro:vohasarite_fence_gate",
+    "vohasarpro:vohasarite_wall",
+    "vohasarpro:vohasarite_door",
+    "vohasarpro:vohasarite_trapdoor",
+    "vohasarpro:vohasarite_lamp"
+  ]
+}

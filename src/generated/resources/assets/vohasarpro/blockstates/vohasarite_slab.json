@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vohasarpro:block/vohasarite_slab"
+    },
+    "type=double": {
+      "model": "vohasarpro:block/vohasarite_block"
+    },
+    "type=top": {
+      "model": "vohasarpro:block/vohasarite_slab_top"
+    }
+  }
+}

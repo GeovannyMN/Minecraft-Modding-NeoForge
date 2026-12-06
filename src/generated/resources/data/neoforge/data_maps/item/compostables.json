@@ -1,0 +1,16 @@
+{
+  "values": {
+    "vohasarpro:baked_cassava": {
+      "chance": 0.85
+    },
+    "vohasarpro:baked_sweet_potato": {
+      "chance": 0.85
+    },
+    "vohasarpro:cassava": {
+      "chance": 0.65
+    },
+    "vohasarpro:sweet_potato": {
+      "chance": 0.65
+    }
+  }
+}

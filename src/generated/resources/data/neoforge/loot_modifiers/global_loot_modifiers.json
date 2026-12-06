@@ -1,0 +1,12 @@
+{
+  "entries": [
+    "vohasarpro:vohasar_charcoal_to_coal_ore",
+    "vohasarpro:vohasar_ashes_to_coal_block",
+    "vohasarpro:vohasarite_from_jungle_temple",
+    "vohasarpro:acai_from_village_houses",
+    "vohasarpro:guarana_from_village_houses",
+    "vohasarpro:sweet_potato_from_village_houses",
+    "vohasarpro:cassava_from_village_houses"
+  ],
+  "replace": false
+}

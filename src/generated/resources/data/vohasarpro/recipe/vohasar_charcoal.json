@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vohasarpro:vohasar_ashes"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "vohasarpro:vohasar_charcoal"
+  }
+}

@@ -1,0 +1,23 @@
+// 1.21.1	2026-11-29T11:34:37.3401136	Tags for minecraft:block mod id vohasarpro
+3a664aedaf9266ef0a3f505cec1ae3de63ce4bfb data/minecraft/tags/block/crops.json
+a161b6656bb3954e01398c5cfaf19a69124422ff data/minecraft/tags/block/fences.json
+4188691ae065b5bdba981e7498b4cf0ae66e1737 data/minecraft/tags/block/fence_gates.json
+72a5a016fa9dcb96af780dd2603c556431a16006 data/minecraft/tags/block/incorrect_for_diamond_tool.json
+72a5a016fa9dcb96af780dd2603c556431a16006 data/minecraft/tags/block/incorrect_for_gold_tool.json
+72a5a016fa9dcb96af780dd2603c556431a16006 data/minecraft/tags/block/incorrect_for_iron_tool.json
+72a5a016fa9dcb96af780dd2603c556431a16006 data/minecraft/tags/block/incorrect_for_netherite_tool.json
+72a5a016fa9dcb96af780dd2603c556431a16006 data/minecraft/tags/block/incorrect_for_stone_tool.json
+72a5a016fa9dcb96af780dd2603c556431a16006 data/minecraft/tags/block/incorrect_for_wooden_tool.json
+bafa88fa73879c5af4350edf71881fdbc29eede9 data/minecraft/tags/block/leaves.json
+19020f5e2c4d7c8ae52e92dab4ff71e149fb2b37 data/minecraft/tags/block/logs.json
+19020f5e2c4d7c8ae52e92dab4ff71e149fb2b37 data/minecraft/tags/block/logs_that_burn.json
+3a664aedaf9266ef0a3f505cec1ae3de63ce4bfb data/minecraft/tags/block/maintains_farmland.json
+bafa88fa73879c5af4350edf71881fdbc29eede9 data/minecraft/tags/block/mineable/hoe.json
+b31e3508540f17e31a79c201d4e07f386515219a data/minecraft/tags/block/mineable/pickaxe.json
+f708da410d5244ecefa47983b5a75632d214fc87 data/minecraft/tags/block/needs_diamond_tool.json
+2d5651a7773fdb42bafa09f3983a0cd7e8bdcc13 data/minecraft/tags/block/needs_iron_tool.json
+44cae771495f9e564206c50776800da800653f30 data/minecraft/tags/block/planks.json
+8d0d7cc36c2e2559fe35dbf55cc854e28d9f00d0 data/minecraft/tags/block/saplings.json
+3a664aedaf9266ef0a3f505cec1ae3de63ce4bfb data/minecraft/tags/block/sword_efficient.json
+eb0c2f1b25d41583ff1f58d931838bb28e382039 data/minecraft/tags/block/walls.json
+5f02bdf1df411412c7ba853539b580cb566d868d data/vohasarpro/tags/block/needs_vohassaryte_tool.json
