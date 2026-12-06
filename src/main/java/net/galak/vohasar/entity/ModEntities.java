@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.galak.vohasar.Vohasar;
 import net.galak.vohasar.entity.custom.CapivaraMob;
+import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -37,6 +38,9 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<CapivaraMob>> CAPIVARA =
             define("capivara", CapivaraMob::new, CapivaraMob.SPEC);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TupaRaivMob>> TUPA_RAIV =
+            define("tupa_raiv", TupaRaivMob::new, TupaRaivMob.SPEC);
 
     private ModEntities() {
     }
@@ -72,7 +76,10 @@ public final class ModEntities {
         }
     }
 
-    /** Ground animals use the vanilla animal spawn rules (§7.2). */
+    /**
+     * Spawn placements for natural spawn (§7.2). The hostile branch only gets one in phase 9, together
+     * with its biome modifier; the spawn egg does not consult placements.
+     */
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(CAPIVARA.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,

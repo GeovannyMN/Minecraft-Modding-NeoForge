@@ -1,5 +1,7 @@
 package net.galak.vohasar.gametest;
 
+import java.util.List;
+
 import net.galak.vohasar.Vohasar;
 import net.galak.vohasar.entity.AttributeProfile;
 import net.galak.vohasar.entity.MobSpec;
@@ -8,13 +10,16 @@ import net.galak.vohasar.entity.ai.RestWhenAloneGoal;
 import net.galak.vohasar.entity.custom.AbstractVohasarAnimal;
 import net.galak.vohasar.entity.custom.AbstractVohasarWaterAnimal;
 import net.galak.vohasar.entity.custom.CapivaraMob;
+import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.galak.vohasar.item.ModItems;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,7 +37,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Base tests of the mob hierarchy (unified mob plan, §7.4), parametrized by the spec list: a new mob
  * is covered by the first two tests without new code. Kept out of {@code ModGameTests}, which is
- * already 1779 lines.
+ * already large.
  */
 @GameTestHolder(Vohasar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -152,6 +157,64 @@ public class EntityGameTests {
         AgeableMob baby = capivara.getBreedOffspring(helper.getLevel(), capivara);
         helper.assertTrue(baby instanceof CapivaraMob,
                 "the offspring factory must return a capybara");
+        helper.succeed();
+    }
+
+    /** Hostile branch (§7.4): the mob chases, hits and resolves its declared loot. */
+    @GameTest(template = "empty")
+    public static void hostile_mob_attacks_and_drops(GameTestHelper helper) {
+        TupaRaivMob tupa = helper.spawn(ModEntities.TUPA_RAIV.get(), 1, 1, 1);
+
+        helper.assertTrue(tupa.getAttributeValue(Attributes.ATTACK_DAMAGE)
+                        == TupaRaivMob.SPEC.attributes().attackDamage(),
+                "the tupa_raiv attack damage does not match the spec");
+        helper.assertTrue(tupa.goalSelector.getAvailableGoals().stream()
+                        .anyMatch(goal -> goal.getGoal() instanceof MeleeAttackGoal),
+                "the hostile branch must chase with MeleeAttackGoal");
+        helper.assertTrue(tupa.targetSelector.getAvailableGoals().stream()
+                        .anyMatch(goal -> goal.getGoal() instanceof NearestAttackableTargetGoal),
+                "the hostile branch must target players");
+
+        LootTable table = helper.getLevel().getServer().reloadableRegistries()
+                .getLootTable(ModEntities.TUPA_RAIV.get().getDefaultLootTable());
+        LootParams params = new LootParams.Builder(helper.getLevel())
+                .withParameter(LootContextParams.THIS_ENTITY, tupa)
+                .withParameter(LootContextParams.ORIGIN, tupa.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE,
+                        helper.getLevel().damageSources().generic())
+                .create(LootContextParamSets.ENTITY);
+
+        int dropped = 0;
+        for (int i = 0; i < 32; i++) {
+            List<ItemStack> items = table.getRandomItems(params);
+            helper.assertTrue(items.size() <= 2,
+                    "the tupa_raiv must drop at most 2 items, got " + items.size());
+            for (ItemStack stack : items) {
+                helper.assertTrue(stack.is(ModItems.VOHASARITE.get()),
+                        "unexpected tupa_raiv drop: " + stack);
+                dropped += stack.getCount();
+            }
+        }
+        helper.assertTrue(dropped > 0, "the tupa_raiv loot table must not be empty");
+        helper.succeed();
+    }
+
+    /** The discharge (§4.1): a landed hit deals the shock damage and applies Slowness I. */
+    @GameTest(template = "empty")
+    public static void tupa_raiv_hit_applies_shock(GameTestHelper helper) {
+        TupaRaivMob tupa = helper.spawn(ModEntities.TUPA_RAIV.get(), 1, 1, 1);
+        Cow target = helper.spawn(EntityType.COW, 2, 1, 1);
+
+        float healthBefore = target.getHealth();
+        boolean hit = tupa.doHurtTarget(target);
+
+        helper.assertTrue(hit, "the melee hit must land");
+        float dealt = healthBefore - target.getHealth();
+        helper.assertTrue(dealt >= TupaRaivMob.SPEC.attributes().attackDamage()
+                        + TupaRaivMob.SHOCK_DAMAGE - 0.1F,
+                "a hit must deal the melee damage plus the shock, dealt " + dealt);
+        helper.assertTrue(target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                "the shock must apply Slowness");
         helper.succeed();
     }
 

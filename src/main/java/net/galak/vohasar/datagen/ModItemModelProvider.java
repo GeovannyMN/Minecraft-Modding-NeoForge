@@ -27,6 +27,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         dashFramesItem(ModItems.BLINK_WAND);
 
         spawnEggItem(ModItems.CAPIVARA_SPAWN_EGG.get());
+        spawnEggItem(ModItems.TUPA_RAIV_SPAWN_EGG.get());
 
         basicItem(ModItems.GUARANA.get());
         basicItem(ModItems.CHOCOLATED_MILK.get());

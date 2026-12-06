@@ -2,7 +2,7 @@
 tipo: mecanica
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-05
+atualizado: 2026-12-06
 ---
 # Hierarquia e MobSpec
 
@@ -44,8 +44,8 @@ Animação fica fora da interface: `AnimationDefinition` é `@OnlyIn(Dist.CLIENT
 ## Como verificar
 
 1. `./gradlew runGameTestServer` — `EntityGameTests` valida atributos registrados por spec.
-2. No jogo: `/summon vohasarpro:capivara` e conferir vida, hitbox e categoria iguais ao `SPEC`.
+2. No jogo: `/summon vohasarpro:capivara` e `/summon vohasarpro:tupa_raiv`, conferindo vida, hitbox e categoria iguais ao `SPEC`.
 
 ## Pendências
 
-Só o ramo animal foi exercitado (capivara); `AbstractVohasarMonster` e `AbstractVohasarWaterAnimal` ainda não têm mob concreto.
+Os ramos animal (capivara) e hostil (Tupã-Raiv) já têm mob concreto; `AbstractVohasarWaterAnimal` continua sem mob.

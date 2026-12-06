@@ -5,6 +5,7 @@ import net.galak.vohasar.block.ModBlocks;
 import net.galak.vohasar.armor.ModArmorMaterials;
 import net.galak.vohasar.entity.ModEntities;
 import net.galak.vohasar.entity.custom.CapivaraMob;
+import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.galak.vohasar.item.custom.BlinkWandItem;
 import net.galak.vohasar.item.custom.ChiselItem;
 import net.galak.vohasar.item.custom.ChocolatedMilk;
@@ -42,6 +43,10 @@ public class ModItems {
     public static final DeferredItem<DeferredSpawnEggItem> CAPIVARA_SPAWN_EGG = ITEMS.register(
             "capivara_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.CAPIVARA.get(),
                     CapivaraMob.SPEC.eggPrimary(), CapivaraMob.SPEC.eggSecondary(), new Item.Properties()));
+
+    public static final DeferredItem<DeferredSpawnEggItem> TUPA_RAIV_SPAWN_EGG = ITEMS.register(
+            "tupa_raiv_spawn_egg", () -> new DeferredSpawnEggItem(() -> ModEntities.TUPA_RAIV.get(),
+                    TupaRaivMob.SPEC.eggPrimary(), TupaRaivMob.SPEC.eggSecondary(), new Item.Properties()));
 
     //COMIDAS
     public static final DeferredItem<Item> GUARANA = ITEMS.register("guarana",

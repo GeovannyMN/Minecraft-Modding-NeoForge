@@ -1,7 +1,9 @@
 package net.galak.vohasar.entity.custom;
 
 import net.galak.vohasar.entity.VohasarMob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
@@ -36,6 +38,22 @@ public abstract class AbstractVohasarMonster extends PathfinderMob implements En
 
     /** Combat goals of the concrete mob; empty means it does not attack on its own. */
     protected void addCombatGoals(GoalSelector goalSelector) {
+    }
+
+    /**
+     * Extra effect of a landed melee hit; empty means plain damage. Runs only on the server, after
+     * the vanilla damage of {@link #doHurtTarget(Entity)}.
+     */
+    protected void nextHitEffect(LivingEntity target) {
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity entity) {
+        boolean hit = super.doHurtTarget(entity);
+        if (hit && entity instanceof LivingEntity living) {
+            this.nextHitEffect(living);
+        }
+        return hit;
     }
 
     /** Locomotion goals of the concrete mob (stroll, avoid water, ...). */

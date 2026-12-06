@@ -2,11 +2,15 @@ package net.galak.vohasar.datagen;
 
 import java.util.stream.Stream;
 import net.galak.vohasar.entity.ModEntities;
+import net.galak.vohasar.item.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.data.loot.EntityLootSubProvider;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 /**
  * Entity loot tables of the Vohasar mobs (unified mob plan, §7.3).
@@ -28,6 +32,11 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
     public void generate() {
         // The capybara trades instead of dropping (§4.3); the empty table still counts as declared.
         this.add(ModEntities.CAPIVARA.get(), LootTable.lootTable());
+        // Hostile drop closed in phase 2 (§11): zero to two vohasarite per kill.
+        this.add(ModEntities.TUPA_RAIV.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(UniformGenerator.between(0.0F, 2.0F))
+                        .add(LootItem.lootTableItem(ModItems.VOHASARITE.get()))));
     }
 
     @Override

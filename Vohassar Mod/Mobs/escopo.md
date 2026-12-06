@@ -2,10 +2,10 @@
 tipo: plano
 status: em-andamento
 atualizado: 2026-12-06
-etapa-atual: "fases 0 e 1 concluídas; fase 2 (Tupã-Raiv) é a próxima"
+etapa-atual: "fases 0 a 2 concluídas; fase 3 (Curupira) é a próxima"
 ---
 
-> [!INFO] Escopo da área de mobs: 7 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]]. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
+> [!INFO] Escopo da área de mobs: 6 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]] e o Tupã-Raiv em `TupaRaivMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
 
 # Vohasar — Plano Unificado de Mobs (Hostis + Passivos)
 
@@ -27,7 +27,7 @@ Escopo consolidado: **8 mobs** — 4 hostis (Tupã-Raiv, Curupira, Mapinguari, G
 | **Pacotes e arquivos** | espalhado na prosa | espalhado na prosa | **§8, mapa único de classes e providers** |
 | Fases | 5 ondas hostis | 5 ondas passivas | `## Etapas`, uma sequência de **10 etapas** (fase 0 a 9) |
 | Riscos | 5 itens | 7 itens | §10, 12 itens sem repetição |
-| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **74 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
+| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **76 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
 | Total de animações do plano hostil | linha "17 usos" | — | **corrigido**: a soma real é 23 usos / 14 definições / ~150 keyframes |
 
 Divergência real entre os dois planos, agora resolvida explicitamente: o hostil deixava **spawn natural fora do escopo** e o passivo já o definia por *biome modifier*. Decisão única em §7.2: ovos de spawn para os 8 desde a fase 0; spawn natural por biome modifier para os passivos no seu próprio ciclo; hostis só na fase 9.
@@ -388,7 +388,7 @@ A ordem antiga era "todos os hostis, depois todos os passivos". A nova é **base
 
 - [x] **0. Base** — `VohasarMob`, `MobSpec`/`AttributeProfile`, as três bases abstratas, `ModEntities` derivado da lista, `ModEntityLootTableProvider`/`ModEntityTagProvider`, `EntityGameTests` parametrizado. Nenhum mob concreto ainda. — **feito (§13)**
 - [x] **1. Capivara completa** — valida o ramo passivo: rebanho/senta, reprodução, **oferta e retorno da troca escolhidos**, loot vazio, spawn, testes. — **feito (§13)**
-- [ ] **2. Tupã-Raiv completo** — valida o ramo hostil e o rig humanoide: registro, atributos, IA, efeito elétrico, loot, datagen, testes.
+- [x] **2. Tupã-Raiv completo** — valida o ramo hostil e o rig humanoide: registro, atributos, IA, efeito elétrico, loot, datagen, testes. — **feito (§13.5)**
 - [ ] **3. Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`.
 - [ ] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná.
 - [ ] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração.
@@ -436,7 +436,7 @@ Conteúdo criativo (nomes finais, pelagens, sons, qual item é a oferta e qual �
 
 Documentos irmãos na vault: [[Comidas/00-comidas|Comidas]] — as comidas que alimentam capivara, arara e mico — e [[Conquistas/como-adicionar-conquista|como adicionar conquista]].
 
-## 13. Progresso de implementação — fases 0 e 1 (capivara)
+## 13. Progresso de implementação — fases 0 a 2
 
 Registro do que foi realmente construído, conferido contra este plano. Estado em 4/12/2026: fases 0 e 1 concluídas e verificadas; **nada commitado** (as mudanças estão no working tree).
 
@@ -499,3 +499,20 @@ Verificação executada nesta ordem: `./gradlew compileJava` (OK), `./gradlew ru
 | Recursos | `assets/vohasarpro/textures/entity/capivara.png`, `lang/{en_us,pt_br}.json` e a saída em `src/generated/` |
 
 Consequência para a fase 2: o ramo passivo provou a hierarquia, o XP fixo e o datagen de entidade; as pendências acima são de IA de rebanho e de cliente e **não bloqueiam** o Tupã-Raiv.
+
+### 13.5 Fase 2 — Tupã-Raiv (hostil)
+
+| Item do plano | Onde está | Conferência |
+|---|---|---|
+| Registro, ovo de spawn e aba | `ModEntities.TUPA_RAIV`, `ModItems.TUPA_RAIV_SPAWN_EGG`, `ModCreativeModeTabs` | `registryIdsAreStable` passou a listar `tupa_raiv_spawn_egg` |
+| Stats da §3: 24 vida / 5 dano / 4 armadura / 0 dureza / 330‰ / follow 32 / XP 5 / `MONSTER` | `TupaRaivMob.SPEC` | `every_mob_spawns_with_declared_attributes` |
+| IA do ramo hostil: `MeleeAttackGoal` + alvo jogador | `TupaRaivMob.addCombatGoals`, `AbstractVohasarMonster.registerGoals` | `hostile_mob_attacks_and_drops` |
+| Descarga elétrica: dano extra + Lentidão I por 2 s (§4.1) | `AbstractVohasarMonster.nextHitEffect` + `TupaRaivMob.nextHitEffect` | `tupa_raiv_hit_applies_shock` |
+| Loot 0–2 vohasarite (decisão da §11 fechada em 0–2) | `ModEntityLootTableProvider` | `hostile_mob_attacks_and_drops`; `runData` gerou `loot_table/entities/tupa_raiv.json` |
+| Tag por ramo | `ModEntityTagProvider` | `tags/entity_type/hostile_mobs.json` |
+| Spawn placement do ramo hostil | `ModEntities.registerSpawnPlacements` | spawn natural por biome modifier segue fora de escopo (fase 9) |
+| Rig humanoide, estados idle/walk/attack e textura | `client/model/HumanoidVohasarModel`, `client/render/TupaRaivRenderer`, `textures/entity/tupa_raiv.png` (64×64) | textura pintada nos mesmos `texOffs` do modelo; **não visto em jogo** |
+
+Mudança de implementação: a descarga cai no mesmo tick do golpe e o alvo descartaria o segundo dano pela janela de invulnerabilidade; `nextHitEffect` zera `invulnerableTime` antes do dano extra, com o motivo comentado no código.
+
+Verificação: `./gradlew compileJava` OK, `./gradlew runData` OK (loot table, tag hostil e modelo do ovo) e `./gradlew runGameTestServer` com **76 testes, todos passaram** — os 74 anteriores mais `hostile_mob_attacks_and_drops` e `tupa_raiv_hit_applies_shock`. `runClient` não foi executado, então modelo, animações e textura do Tupã-Raiv não foram vistos em jogo.

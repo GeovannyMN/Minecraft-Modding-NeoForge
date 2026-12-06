@@ -8,12 +8,14 @@ import net.galak.vohasar.client.model.QuadrupedVohasarModel;
 import net.galak.vohasar.entity.custom.CapivaraMob;
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraft.client.animation.Keyframe;
-import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Vector3f;
+
+import static net.galak.vohasar.client.model.AnimationKeys.channel;
+import static net.galak.vohasar.client.model.AnimationKeys.key;
+import static net.galak.vohasar.client.model.AnimationKeys.pos;
+import static net.galak.vohasar.client.model.AnimationKeys.rot;
 
 public class CapivaraRenderer extends MobRenderer<CapivaraMob, QuadrupedVohasarModel<CapivaraMob>> {
 
@@ -126,23 +128,5 @@ public class CapivaraRenderer extends MobRenderer<CapivaraMob, QuadrupedVohasarM
         return channel(AnimationChannel.Targets.ROTATION,
                 key(0.0F, rot(0.0F, 0.0F)),
                 key(0.35F, rot(-3.0F, 0.0F)));
-    }
-
-    private static AnimationChannel channel(AnimationChannel.Target target, Keyframe... keyframes) {
-        return new AnimationChannel(target, keyframes);
-    }
-
-    private static Keyframe key(float timestamp, Vector3f target) {
-        return new Keyframe(timestamp, target, AnimationChannel.Interpolations.LINEAR);
-    }
-
-    /** Position offset in model units; {@code up} is positive, matching the rig's y-down space. */
-    private static Vector3f pos(float sideways, float up) {
-        return KeyframeAnimations.posVec(sideways, up, 0.0F);
-    }
-
-    /** Rotation offset: {@code pitch} is x, {@code roll} is z, in degrees. */
-    private static Vector3f rot(float pitch, float roll) {
-        return KeyframeAnimations.degreeVec(pitch, 0.0F, roll);
     }
 }

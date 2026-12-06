@@ -217,7 +217,7 @@ public final class ModGameTests {
                 "vohassaryte_helmet", "vohassaryte_chestplate", "vohassaryte_leggings", "vohassaryte_boots",
                 "vohassaryte_pickaxe", "vohassaryte_axe", "vohassaryte_shovel", "vohassaryte_sword", "vohassaryte_hoe",
                 "sweet_potato", "cassava", "baked_sweet_potato", "baked_cassava",
-                "capivara_spawn_egg"));
+                "capivara_spawn_egg", "tupa_raiv_spawn_egg"));
 
         Set<String> actualBlocks = paths(ModBlocks.BLOCKS.getEntries());
         Set<String> actualItems = paths(ModItems.ITEMS.getEntries());
