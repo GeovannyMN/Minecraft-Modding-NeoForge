@@ -1,11 +1,11 @@
 ---
 tipo: plano
-status: plano
-atualizado: 2026-12-05
+status: em-andamento
+atualizado: 2026-12-06
 etapa-atual: "fases 0 e 1 concluídas; fase 2 (Tupã-Raiv) é a próxima"
 ---
 
-> [!INFO] Escopo da área de mobs: 7 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]]. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na seção 9 e ainda não há checklist por etapa.
+> [!INFO] Escopo da área de mobs: 7 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]]. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases são a checklist de `## Etapas` e o histórico de execução está em §13.
 
 # Vohasar — Plano Unificado de Mobs (Hostis + Passivos)
 
@@ -25,7 +25,7 @@ Escopo consolidado: **8 mobs** — 4 hostis (Tupã-Raiv, Curupira, Mapinguari, G
 | Datagen e testes | quase idêntico nos dois | quase idêntico nos dois | §7, escrito uma vez |
 | Registro / spawn egg / listener | igual nos dois | igual nos dois | §7.1, um único caminho |
 | **Pacotes e arquivos** | espalhado na prosa | espalhado na prosa | **§8, mapa único de classes e providers** |
-| Fases | 5 ondas hostis | 5 ondas passivas | §9, uma sequência de **10 etapas** (fase 0 a 9) |
+| Fases | 5 ondas hostis | 5 ondas passivas | `## Etapas`, uma sequência de **10 etapas** (fase 0 a 9) |
 | Riscos | 5 itens | 7 itens | §10, 12 itens sem repetição |
 | "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **74 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
 | Total de animações do plano hostil | linha "17 usos" | — | **corrigido**: a soma real é 23 usos / 14 definições / ~150 keyframes |
@@ -382,20 +382,20 @@ Nomes conferidos nos sources do projeto (`build/moddev/artifacts/neoforge-21.1.2
 
 Consequência prática para a fase 0: nada do plano precisa mudar de arquitetura — só a implementação do provider de loot (override de `getKnownEntityTypes()`) e o nome do helper de modelo. As demais APIs citadas batem com a 21.1.211.
 
-## 9. Fases (sequência única)
+## Etapas
 
 A ordem antiga era "todos os hostis, depois todos os passivos". A nova é **base primeiro, depois um de cada ramo**, para a abstração provar os dois lados antes de virar 8 classes:
 
-0. **Base** — `VohasarMob`, `MobSpec`/`AttributeProfile`, as três bases abstratas, `ModEntities` derivado da lista, `ModEntityLootTableProvider`/`ModEntityTagProvider`, `EntityGameTests` parametrizado. Nenhum mob concreto ainda. — **feito (§13)**
-1. **Capivara completa** — valida o ramo passivo: rebanho/senta, reprodução, **oferta e retorno da troca escolhidos**, loot vazio, spawn, testes. — **feito (§13)**
-2. **Tupã-Raiv completo** — valida o ramo hostil e o rig humanoide: registro, atributos, IA, efeito elétrico, loot, datagen, testes.
-3. **Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`.
-4. **Arara** — voo, poleiro, ombro, domesticar com guaraná.
-5. **Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração.
-6. **Mapinguari** — tanque, rig próprio, letargia.
-7. **Guardião** — mini-boss: ciclo de efeitos e pausas via `SPEC`, sem adds.
-8. **Mico-leão-dourado** — opcional, reaproveitando o rig da capivara.
-9. **Opcionais de fechamento** — sons/pelagens próprios; spawn natural dos hostis; regra de tier de armadura (>20).
+- [x] **0. Base** — `VohasarMob`, `MobSpec`/`AttributeProfile`, as três bases abstratas, `ModEntities` derivado da lista, `ModEntityLootTableProvider`/`ModEntityTagProvider`, `EntityGameTests` parametrizado. Nenhum mob concreto ainda. — **feito (§13)**
+- [x] **1. Capivara completa** — valida o ramo passivo: rebanho/senta, reprodução, **oferta e retorno da troca escolhidos**, loot vazio, spawn, testes. — **feito (§13)**
+- [ ] **2. Tupã-Raiv completo** — valida o ramo hostil e o rig humanoide: registro, atributos, IA, efeito elétrico, loot, datagen, testes.
+- [ ] **3. Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`.
+- [ ] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná.
+- [ ] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração.
+- [ ] **6. Mapinguari** — tanque, rig próprio, letargia.
+- [ ] **7. Guardião** — mini-boss: ciclo de efeitos e pausas via `SPEC`, sem adds.
+- [ ] **8. Mico-leão-dourado** — opcional, reaproveitando o rig da capivara.
+- [ ] **9. Opcionais de fechamento** — sons/pelagens próprios; spawn natural dos hostis; regra de tier de armadura (>20).
 
 ## 10. Regra de tier (armadura) e riscos
 
@@ -482,7 +482,7 @@ Verificação executada nesta ordem: `./gradlew compileJava` (OK), `./gradlew ru
 - **Seguir o líder do rebanho**: a §4.2 pede "segue o líder a curta distância", mas a base só traz `FollowParentGoal` (filhote → adulto) e `TemptGoal` (jogador). Falta um goal de rebanho; o grupo de 3–5 hoje é só o spawn.
 - **`eat` e reação à troca** (§6): ainda faltam — `eat` precisa de um goal de pastar que o dispare, e a reação à troca de um gancho em `barter(...)`; `idle`, `walk` e `sit` já estão keyframed.
 - **Verificação visual**: `runClient` nunca rodado — capivara adulta, filhote encolhido, sentar e troca não foram vistos em jogo.
-- **Sons e pelagens próprios** (§9, item 9): fora do escopo das fases 0–1.
+- **Sons e pelagens próprios** (fase 9 de `## Etapas`): fora do escopo das fases 0–1.
 - **Commit**: nada commitado; `docs/`, `src/generated/`, `client/` e os arquivos novos de entidade estão no working tree.
 
 ### 13.4 Arquivos da fase 1
