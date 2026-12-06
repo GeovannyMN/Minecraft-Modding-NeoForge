@@ -59,30 +59,34 @@ public class QuadrupedVohasarModel<T extends Entity> extends HierarchicalModel<T
                         .texOffs(0, 0).addBox(-5.0F, -12.0F, -8.0F, 10, 8, 16),
                 PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        // Ears are children of the head so they follow its look.
+        // Ears are children of the head so they follow its look. Each one is half a pixel out of the
+        // head and half a pixel up: flush at x = +-4 and y = 21 they shared both head planes and
+        // flickered, and the ear had no face outside the head at all.
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(0, 28).addBox(-4.0F, -8.0F, -8.0F, 8, 8, 8),
                 PartPose.offset(0.0F, 21.0F, -7.0F));
         head.addOrReplaceChild("right_ear", CubeListBuilder.create()
                         .texOffs(36, 0).addBox(-1.0F, -3.0F, -1.0F, 2, 3, 2),
-                PartPose.offset(-3.0F, 0.0F, -4.0F));
+                PartPose.offset(-3.5F, -0.5F, -4.0F));
         head.addOrReplaceChild("left_ear", CubeListBuilder.create()
                         .texOffs(36, 0).addBox(-1.0F, -3.0F, -1.0F, 2, 3, 2),
-                PartPose.offset(3.0F, 0.0F, -4.0F));
+                PartPose.offset(3.5F, -0.5F, -4.0F));
 
-        // Legs pivot at the hips, so walking swings the foot.
+        // Legs pivot at the hips, so walking swings the foot. They sit half a pixel in from the body
+        // side: at x = +-3.5 the outer face landed exactly on the body plane (x = +-5) and the two
+        // faces z-fought along the seam, which flickers while the mob walks.
         root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
                         .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(-3.5F, 18.0F, 5.0F));
+                PartPose.offset(-3.0F, 18.0F, 5.0F));
         root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
                         .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(3.5F, 18.0F, 5.0F));
+                PartPose.offset(3.0F, 18.0F, 5.0F));
         root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
                         .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(-3.5F, 18.0F, -5.0F));
+                PartPose.offset(-3.0F, 18.0F, -5.0F));
         root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
                         .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(3.5F, 18.0F, -5.0F));
+                PartPose.offset(3.0F, 18.0F, -5.0F));
 
         root.addOrReplaceChild("tail", CubeListBuilder.create()
                         .texOffs(52, 0).addBox(-1.0F, -1.0F, 0.0F, 2, 2, 3),

@@ -3,6 +3,7 @@ package net.galak.vohasar.entity;
 import java.util.ArrayList;
 import java.util.List;
 import net.galak.vohasar.Vohasar;
+import net.galak.vohasar.entity.custom.AraraMob;
 import net.galak.vohasar.entity.custom.CapivaraMob;
 import net.galak.vohasar.entity.custom.CurupiraMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
@@ -46,6 +47,9 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<CurupiraMob>> CURUPIRA =
             define("curupira", CurupiraMob::new, CurupiraMob.SPEC);
 
+    public static final DeferredHolder<EntityType<?>, EntityType<AraraMob>> ARARA =
+            define("arara", AraraMob::new, AraraMob.SPEC);
+
     private ModEntities() {
     }
 
@@ -86,6 +90,9 @@ public final class ModEntities {
      */
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(CAPIVARA.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ARARA.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }

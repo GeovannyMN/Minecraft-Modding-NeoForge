@@ -43,7 +43,7 @@ class GeneratedAssetsTest {
             "vohassaryte_helmet", "vohassaryte_chestplate", "vohassaryte_leggings", "vohassaryte_boots",
             "vohassaryte_pickaxe", "vohassaryte_axe", "vohassaryte_shovel", "vohassaryte_sword",
             "vohassaryte_hoe",
-            "capivara_spawn_egg",
+            "capivara_spawn_egg", "tupa_raiv_spawn_egg", "curupira_spawn_egg", "arara_spawn_egg",
             // the roots are food and seed at once, and their baked versions are food only
             "sweet_potato", "cassava", "baked_sweet_potato", "baked_cassava", "sweet_potatoes", "cassavas",
             // block items

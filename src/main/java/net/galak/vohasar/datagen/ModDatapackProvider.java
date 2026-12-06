@@ -36,8 +36,9 @@ public class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
     }
 
     /**
-     * Natural spawn of the capybara along rivers (§7.2). 1.21.1 has no {@code minecraft:is_swamp}
-     * tag, so the river tag is the only one available for the herd.
+     * Natural spawns of the passive branch (§7.2): the capybara along rivers and the arara in the
+     * jungle. 1.21.1 has no {@code minecraft:is_swamp} tag, so the river tag is the only one available
+     * for the herd.
      */
     private static void bootstrapBiomeModifiers(BootstrapContext<BiomeModifier> context) {
         HolderSet.Named<Biome> rivers = context.lookup(Registries.BIOME).getOrThrow(BiomeTags.IS_RIVER);
@@ -46,5 +47,12 @@ public class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
                         ResourceLocation.fromNamespaceAndPath(Vohasar.MOD_ID, "spawn_capivara")),
                 BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(rivers,
                         new MobSpawnSettings.SpawnerData(ModEntities.CAPIVARA.get(), 10, 3, 5)));
+
+        HolderSet.Named<Biome> jungles = context.lookup(Registries.BIOME).getOrThrow(BiomeTags.IS_JUNGLE);
+        context.register(
+                ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS,
+                        ResourceLocation.fromNamespaceAndPath(Vohasar.MOD_ID, "spawn_arara")),
+                BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(jungles,
+                        new MobSpawnSettings.SpawnerData(ModEntities.ARARA.get(), 8, 1, 3)));
     }
 }

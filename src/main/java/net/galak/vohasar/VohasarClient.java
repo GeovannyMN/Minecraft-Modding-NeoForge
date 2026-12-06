@@ -1,7 +1,9 @@
 package net.galak.vohasar;
 
+import net.galak.vohasar.client.model.AraraModel;
 import net.galak.vohasar.client.model.HumanoidVohasarModel;
 import net.galak.vohasar.client.model.QuadrupedVohasarModel;
+import net.galak.vohasar.client.render.AraraRenderer;
 import net.galak.vohasar.client.render.CapivaraRenderer;
 import net.galak.vohasar.client.render.CurupiraRenderer;
 import net.galak.vohasar.client.render.TupaRaivRenderer;
@@ -39,6 +41,7 @@ public class VohasarClient {
                 QuadrupedVohasarModel::createBodyLayer);
         event.registerLayerDefinition(HumanoidVohasarModel.LAYER_LOCATION,
                 HumanoidVohasarModel::createBodyLayer);
+        event.registerLayerDefinition(AraraModel.LAYER_LOCATION, AraraModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -46,6 +49,7 @@ public class VohasarClient {
         event.registerEntityRenderer(ModEntities.CAPIVARA.get(), CapivaraRenderer::new);
         event.registerEntityRenderer(ModEntities.TUPA_RAIV.get(), TupaRaivRenderer::new);
         event.registerEntityRenderer(ModEntities.CURUPIRA.get(), CurupiraRenderer::new);
+        event.registerEntityRenderer(ModEntities.ARARA.get(), AraraRenderer::new);
     }
 
     @SubscribeEvent

@@ -2,7 +2,7 @@
 tipo: plano
 status: em-andamento
 atualizado: 2026-12-06
-etapa-atual: "fases 0 a 3 concluídas; fase 4 (Arara) é a próxima"
+etapa-atual: "fases 0 a 4 concluídas; fase 5 (Boto) é a próxima"
 ---
 
 > [!INFO] Escopo da área de mobs: 5 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]], e Tupã-Raiv e Curupira em `TupaRaivMob`/`CurupiraMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
@@ -27,7 +27,7 @@ Escopo consolidado: **8 mobs** — 4 hostis (Tupã-Raiv, Curupira, Mapinguari, G
 | **Pacotes e arquivos** | espalhado na prosa | espalhado na prosa | **§8, mapa único de classes e providers** |
 | Fases | 5 ondas hostis | 5 ondas passivas | `## Etapas`, uma sequência de **10 etapas** (fase 0 a 9) |
 | Riscos | 5 itens | 7 itens | §10, 12 itens sem repetição |
-| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **78 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
+| "a suíte atual tem 41 testes" | afirmado | afirmado | **corrigido**: são **82 gametests** em 7 classes (`ModGameTests` com 1820 linhas) |
 | Total de animações do plano hostil | linha "17 usos" | — | **corrigido**: a soma real é 23 usos / 14 definições / ~150 keyframes |
 
 Divergência real entre os dois planos, agora resolvida explicitamente: o hostil deixava **spawn natural fora do escopo** e o passivo já o definia por *biome modifier*. Decisão única em §7.2: ovos de spawn para os 8 desde a fase 0; spawn natural por biome modifier para os passivos no seu próprio ciclo; hostis só na fase 9.
@@ -250,7 +250,7 @@ Consequência prática: ao adicionar um mob concreto, os testes marcados "todos 
 ./gradlew runGameTestServer
 ```
 
-Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **74 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
+Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **82 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
 
 ## 8. Pacotes e caminhos de arquivo
 
@@ -393,7 +393,7 @@ A ordem antiga era "todos os hostis, depois todos os passivos". A nova é **base
 - [x] **1. Capivara completa** — valida o ramo passivo: rebanho/senta, reprodução, **oferta e retorno da troca escolhidos**, loot vazio, spawn, testes. — **feito (§13)**
 - [x] **2. Tupã-Raiv completo** — valida o ramo hostil e o rig humanoide: registro, atributos, IA, efeito elétrico, loot, datagen, testes. — **feito (§13.5)**
 - [x] **3. Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`. — **feito (§13.6)**
-- [ ] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná.
+- [x] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná. — **feito (§13.7)**
 - [ ] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração.
 - [ ] **6. Mapinguari** — tanque, rig próprio, letargia.
 - [ ] **7. Guardião** — mini-boss: ciclo de efeitos e pausas via `SPEC`, sem adds.
@@ -535,7 +535,8 @@ Nota da mecânica: [[Mobs/curupira|curupira]].
 | Recuo de 20 ticks depois do golpe, destino calculado uma vez | `HitAndRunMeleeGoal.resetAttackCooldown`/`retreat` | sem teste de movimento; verificação em jogo pendente |
 | Efeito de acerto da §4.1 | `CurupiraMob.nextHitEffect` | `curupira_blinds_on_hit` |
 | Registro, ovo de spawn e aba | `ModEntities.CURUPIRA`, `ModItems.CURUPIRA_SPAWN_EGG` | `registryIdsAreStable` com `curupira_spawn_egg` |
-| Loot 0–2 vohasarite | `ModEntityLootTableProvider.hostileDrop()`, agora comum aos dois hostis | `hostile_mobs_attack_and_drop` || Tag por ramo | `ModEntityTagProvider` | `hostile_mobs.json` lista Tupã-Raiv e Curupira |
+| Loot 0–2 vohasarite | `ModEntityLootTableProvider.hostileDrop()`, agora comum aos dois hostis | `hostile_mobs_attack_and_drop` |
+| Tag por ramo | `ModEntityTagProvider` | `hostile_mobs.json` lista Tupã-Raiv e Curupira |
 | Rig, animações e renderer compartilhados | `HumanoidVohasarModel`, `HumanoidAnimations`, `HumanoidVohasarRenderer`, `CurupiraRenderer` | `runClient` não rodado |
 | Textura | `textures/entity/curupira.png` 64×64 | gerada nos mesmos `texOffs` do rig |
 
@@ -544,3 +545,28 @@ Ajustes pedidos depois da fase: a vida do Curupira subiu de 30 para **90** (trê
 Decisão tomada na fase: a §4.1 deixava “fogo breve ou cegueira curta”; ficou **cegueira de 60 ticks**, sem dano extra, porque o Curupira vence recuando e o fogo somaria dano a um soldado que já é mais rápido que o Tupã-Raiv.
 
 Verificação: `./gradlew runData` OK (loot table, tag e modelo do ovo) e `./gradlew runGameTestServer` com **77 testes, todos passaram** — o teste do ramo hostil passou a iterar os dois mobs. `runClient` não foi executado: recuo, rig, animações e textura do Curupira não foram vistos em jogo.
+
+### 13.7 Fase 4 — Arara (voo, poleiro, ombro)
+
+Nota da mecânica: [[Mobs/arara|arara]].
+
+| Item do plano | Onde está | Conferência |
+|---|---|---|
+| Stats da §3: 8 vida / 0 dano / 0 armadura / 0 dureza / 300‰ / follow 24 / XP 2 / `CREATURE` | `AraraMob.SPEC` | `every_mob_spawns_with_declared_attributes` |
+| Voo | `AraraMob` (`FlyingMoveControl`), `WaterAvoidingRandomFlyingGoal` | sem teste de movimento; verificação em jogo pendente |
+| Poleiro em tronco/folhas e decolagem com jogador correndo | `entity/ai/PerchOnLogGoal` | `arara_perches_on_mod_wood` põe um `vohasar_log` ao lado e confirma que a busca acha o poleiro |
+| Domesticar com guaraná e ir ao ombro | `AraraMob.mobInteract`, `AbstractVohasarShoulderAnimal` | `arara_is_tamed_with_guarana` |
+| Seguir o dono | `entity/ai/FollowTamedOwnerGoal` | sem teste de movimento |
+| Loot 1–3 penas | `ModEntityLootTableProvider.featherDrop()` | `arara_drops_feathers` |
+| Registro, ovo de spawn e aba | `ModEntities.ARARA`, `ModItems.ARARA_SPAWN_EGG` | `registryIdsAreStable` com `arara_spawn_egg` |
+| Tag por ramo | `ModEntityTagProvider` | `passive_mobs.json` lista capivara e arara |
+| Spawn natural na selva | `ModDatapackProvider` (`spawn_arara`), `ModEntities.registerSpawnPlacements` | `runData` gerou o biome modifier |
+| Rig, animações e textura | `AraraModel`, `AraraAnimations`, `AraraRenderer`, `textures/entity/arara.png` (64×64) | `runClient` não rodado |
+
+Decisões tomadas na fase: a arara **não** estende `ShoulderRidingEntity` (é classe), então o ombro virou `AbstractVohasarShoulderAnimal`; o follow do dono ganhou goal próprio pelo mesmo motivo (`FollowOwnerGoal` exige `TamableAnimal`); e a animação `eat` do orçamento da §6 ficou de fora porque a ave ainda não tem estado de alimentação.
+
+Verificação: `./gradlew runData` OK (loot table, tag de passivos, modelo do ovo e o biome modifier `spawn_arara`) e `./gradlew runGameTestServer` com **82 testes, todos passaram** — os 78 anteriores mais `arara_is_tamed_with_guarana`, `arara_perches_on_mod_wood`, `arara_drops_feathers` e `every_mob_declares_flying_speed`. `runClient` não foi executado: voo, poleiro, rig, animações e textura da arara não foram vistos em jogo.
+
+Ajuste depois da fase: o poleiro quase nunca começava — exigia `onGround()` de uma ave que passa o tempo no ar, e o sorteio de 24 posições num volume de ~4000 blocos praticamente nunca achava o tronco. O goal passou a poder começar voando e a busca virou varredura determinística do bloco de vohasar mais próximo; `arara_perches_on_mod_wood` agora coloca o bloco e falha se a busca não o encontrar.
+
+Correção depois da fase: colocar o ovo da arara derrubava o jogo com `IllegalArgumentException: Can't find attribute minecraft:generic.flying_speed`. A causa era o `AttributeProfile.toSupplier()`, que monta uma lista fechada de atributos e não incluía `FLYING_SPEED` — `Mob.createMobAttributes()` não o traz (o vanilla o adiciona por mob voador) e o `FlyingMoveControl` o lê no ar. O atributo passou a ser registrado com a mesma velocidade do `SPEC`, e `every_mob_declares_flying_speed` passou a cobrir a classe inteira do erro para qualquer mob novo.

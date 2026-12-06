@@ -41,6 +41,11 @@ public record AttributeProfile(int maxHealth, int attackDamage, int armor, int a
                 .add(Attributes.ARMOR_TOUGHNESS, this.armorToughness)
                 .add(Attributes.FOLLOW_RANGE, this.followRange)
                 .add(Attributes.MOVEMENT_SPEED, this.movementSpeed())
+                // FlyingMoveControl reads FLYING_SPEED while airborne, and vanilla only adds that
+                // attribute per flying mob (bee, parrot, allay); without this line the first take-off
+                // of a flying Vohasar mob dies with "Can't find attribute ... flying_speed". The spec
+                // has a single speed column, so flight and walking share the same value.
+                .add(Attributes.FLYING_SPEED, this.movementSpeed())
                 .add(Attributes.ATTACK_KNOCKBACK, this.attackKnockback)
                 .add(Attributes.KNOCKBACK_RESISTANCE, this.knockbackResistance)
                 .build();

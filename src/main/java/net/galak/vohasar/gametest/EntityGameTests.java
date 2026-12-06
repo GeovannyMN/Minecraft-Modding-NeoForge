@@ -3,19 +3,23 @@ package net.galak.vohasar.gametest;
 import java.util.List;
 
 import net.galak.vohasar.Vohasar;
+import net.galak.vohasar.block.ModBlocks;
 import net.galak.vohasar.entity.AttributeProfile;
 import net.galak.vohasar.entity.MobSpec;
 import net.galak.vohasar.entity.ModEntities;
 import net.galak.vohasar.entity.ai.HitAndRunMeleeGoal;
+import net.galak.vohasar.entity.ai.PerchOnLogGoal;
 import net.galak.vohasar.entity.ai.PacedMeleeAttackGoal;
 import net.galak.vohasar.entity.ai.RestWhenAloneGoal;
 import net.galak.vohasar.entity.custom.AbstractVohasarAnimal;
 import net.galak.vohasar.entity.custom.AbstractVohasarMonster;
 import net.galak.vohasar.entity.custom.CurupiraMob;
 import net.galak.vohasar.entity.custom.AbstractVohasarWaterAnimal;
+import net.galak.vohasar.entity.custom.AraraMob;
 import net.galak.vohasar.entity.custom.CapivaraMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.galak.vohasar.item.ModItems;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
@@ -63,6 +67,25 @@ public class EntityGameTests {
             helper.assertTrue(mob.getExperienceReward(helper.getLevel(), null) == spec.xp(),
                     id(entry) + " xp " + mob.getExperienceReward(helper.getLevel(), null)
                             + " does not match the spec " + spec.xp());
+            mob.discard();
+        }
+        helper.succeed();
+    }
+
+    /**
+     * Every mob must carry the flying speed attribute: {@code FlyingMoveControl} reads it on take-off,
+     * and vanilla {@code Mob.createMobAttributes()} does not include it. A spec without it crashes the
+     * game with "Can't find attribute minecraft:generic.flying_speed" the first time a flying mob
+     * leaves the ground.
+     */
+    @GameTest(template = "empty")
+    public static void every_mob_declares_flying_speed(GameTestHelper helper) {
+        for (ModEntities.Entry<?> entry : ModEntities.all()) {
+            Mob mob = (Mob) entry.type().get().create(helper.getLevel());
+            helper.assertTrue(mob != null, id(entry) + " did not create a mob");
+            helper.assertTrue(mob.getAttributeValue(Attributes.FLYING_SPEED) > 0.0,
+                    id(entry) + " has no flying speed: "
+                            + mob.getAttributeValue(Attributes.FLYING_SPEED));
             mob.discard();
         }
         helper.succeed();
@@ -161,6 +184,87 @@ public class EntityGameTests {
         AgeableMob baby = capivara.getBreedOffspring(helper.getLevel(), capivara);
         helper.assertTrue(baby instanceof CapivaraMob,
                 "the offspring factory must return a capybara");
+        helper.succeed();
+    }
+
+    /** Arara (§4.2): guarana feeds and tames it, and the shoulder waits for the 100-tick cooldown. */
+    @GameTest(template = "empty")
+    public static void arara_is_tamed_with_guarana(GameTestHelper helper) {
+        AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
+
+        helper.assertTrue(arara.isFood(new ItemStack(ModItems.GUARANA.get())),
+                "guarana must feed the arara");
+        helper.assertTrue(!arara.isFood(new ItemStack(Items.WHEAT)),
+                "wheat must not feed the arara");
+        helper.assertTrue(!arara.isTame(), "a fresh arara is wild");
+        helper.assertTrue(!arara.canSitOnShoulder(),
+                "a fresh arara cannot take the shoulder before the cooldown");
+
+        arara.setOwnerUUID(java.util.UUID.randomUUID());
+        helper.assertTrue(arara.isTame(), "setting an owner tames the arara");
+
+        AgeableMob baby = arara.getBreedOffspring(helper.getLevel(), arara);
+        helper.assertTrue(baby instanceof AraraMob,
+                "the offspring factory must return an arara");
+        helper.succeed();
+    }
+
+    /**
+     * Arara (§4.2): the perch goal is wired, finds a vohasar_log placed next to the bird and the
+     * perched flag drives the take-off. The goal rolls its search once every 40 ticks, so the loop
+     * gives it 2000 chances: the odds of missing a reachable perch are (39/40)^2000, effectively zero.
+     */
+    @GameTest(template = "empty")
+    public static void arara_perches_on_mod_wood(GameTestHelper helper) {
+        AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
+        PerchOnLogGoal perch = arara.goalSelector.getAvailableGoals().stream()
+                .map(wrapped -> wrapped.getGoal())
+                .filter(PerchOnLogGoal.class::isInstance)
+                .map(PerchOnLogGoal.class::cast)
+                .findFirst()
+                .orElse(null);
+        helper.assertTrue(perch != null, "the arara must wire PerchOnLogGoal");
+
+        helper.setBlock(3, 2, 3, ModBlocks.VOHASAR_LOG.get());
+
+        boolean found = false;
+        for (int attempt = 0; attempt < 2000 && !found; attempt++) {
+            found = perch.canUse();
+        }
+        helper.assertTrue(found, "the arara must find the vohasar_log placed next to it: "
+                + helper.getBlockState(new BlockPos(3, 2, 3)));
+
+        arara.setPerched(true);
+        helper.assertTrue(arara.isPerched(), "setPerched(true) must stick");
+        arara.setPerched(false);
+        helper.assertTrue(!arara.isPerched(), "taking off must clear the perch");
+        helper.succeed();
+    }
+
+    /** Arara (§5): one to three feathers per bird. */
+    @GameTest(template = "empty")
+    public static void arara_drops_feathers(GameTestHelper helper) {
+        AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
+        LootTable table = helper.getLevel().getServer().reloadableRegistries()
+                .getLootTable(ModEntities.ARARA.get().getDefaultLootTable());
+        LootParams params = new LootParams.Builder(helper.getLevel())
+                .withParameter(LootContextParams.THIS_ENTITY, arara)
+                .withParameter(LootContextParams.ORIGIN, arara.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE,
+                        helper.getLevel().damageSources().generic())
+                .create(LootContextParamSets.ENTITY);
+
+        int dropped = 0;
+        for (int roll = 0; roll < 32; roll++) {
+            List<ItemStack> items = table.getRandomItems(params);
+            helper.assertTrue(items.size() >= 1 && items.size() <= 3,
+                    "an arara must drop 1 to 3 items, got " + items.size());
+            for (ItemStack stack : items) {
+                helper.assertTrue(stack.is(Items.FEATHER), "an arara dropped " + stack);
+                dropped += stack.getCount();
+            }
+        }
+        helper.assertTrue(dropped > 0, "the arara loot table must not be empty");
         helper.succeed();
     }
 
