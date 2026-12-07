@@ -10,7 +10,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -81,6 +83,47 @@ public final class VohasarLeavesGameTests {
         helper.runAfterDelay(5, () -> {
             helper.assertBlockNotPresent(ModBlocks.VOHASAR_LEAVES.get(), pos);
             helper.succeed();
+        });
+    }
+
+    /**
+     * Regressão: o {@code randomTick} herdado do {@link net.minecraft.world.level.block.LeavesBlock} derruba
+     * qualquer folha com {@code DISTANCE} 7, e o nosso {@code DISTANCE} nunca sai de 7 — a copa caía sozinha
+     * poucos segundos depois de crescer. A folha apoiada precisa ignorar o tick aleatório.
+     */
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 100)
+    public static void random_ticks_do_not_drop_supported_leaves(GameTestHelper helper) {
+        helper.setBlock(TRUNK, ModBlocks.VOHASAR_LOG.get());
+
+        for (int distance = 1; distance <= 4; distance++) {
+            helper.setBlock(TRUNK.offset(distance, 0, 0), ModBlocks.VOHASAR_LEAVES.get());
+        }
+
+        helper.runAfterDelay(5, () -> {
+            ServerLevel level = helper.getLevel();
+            RandomSource random = level.getRandom();
+
+            for (int distance = 1; distance <= 4; distance++) {
+                BlockPos pos = TRUNK.offset(distance, 0, 0);
+                BlockState state = helper.getBlockState(pos);
+
+                if (state.isRandomlyTicking()) {
+                    helper.fail("a folha em " + pos + " voltou a ser sorteada para tick aleatório");
+                    return;
+                }
+
+                for (int i = 0; i < 100; i++) {
+                    state.randomTick(level, helper.absolutePos(pos), random);
+                }
+            }
+
+            helper.runAfterDelay(2, () -> {
+                for (int distance = 1; distance <= 4; distance++) {
+                    helper.assertBlockPresent(ModBlocks.VOHASAR_LEAVES.get(), TRUNK.offset(distance, 0, 0));
+                }
+
+                helper.succeed();
+            });
         });
     }
 

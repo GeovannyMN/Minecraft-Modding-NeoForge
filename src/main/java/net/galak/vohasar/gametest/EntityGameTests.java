@@ -267,6 +267,33 @@ public class EntityGameTests {
     }
 
     /**
+     * Arara (§4.2): a flight cut short in the air must end on the ground, not in a permanent hover.
+     * The bird climbs with a path and no goals, the path is stopped while it is still up, and only the
+     * move control is left to decide: it has to restore gravity and the glide has to reach the floor.
+     */
+    @GameTest(template = "empty", timeoutTicks = 350)
+    public static void arara_lands_when_the_flight_ends(GameTestHelper helper) {
+        AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
+        arara.goalSelector.removeAllGoals(goal -> true);
+        arara.getNavigation().moveTo(arara.getX(), arara.getY() + 20.0, arara.getZ(), 1.0);
+
+        double startY = arara.getY();
+        helper.runAfterDelay(60, () -> {
+            double peak = arara.getY();
+            helper.assertTrue(peak > startY + 3.0,
+                    "the arara must climb before the flight is cut, y is " + peak);
+            arara.getNavigation().stop();
+            helper.runAfterDelay(250, () -> {
+                helper.assertTrue(arara.onGround() && arara.getY() < peak - 2.0,
+                        "the arara must come down when nothing flies it, y is " + arara.getY()
+                                + " from a peak of " + peak
+                                + " and onGround is " + arara.onGround());
+                helper.succeed();
+            });
+        });
+    }
+
+    /**
      * Arara (§4.2): the bird survives the drop that ends a flight. With no goals the move control has
      * no path, so the arara simply falls; the parrot's empty {@code checkFallDamage} must keep the
      * landing from hurting it. A 15-block drop is well past the safe 3 blocks and would kill it.
@@ -284,6 +311,27 @@ public class EntityGameTests {
             helper.assertTrue(arara.getHealth() == arara.getMaxHealth(),
                     "the fall must not hurt the arara, health is " + arara.getHealth());
             helper.succeed();
+        });
+    }
+
+    /**
+     * Arara (§4.2): the bird must climb onto a trunk taller than itself instead of hovering at its
+     * base. A four-block log stands next to the spawn, well inside the perch search, and the bird has
+     * to end up standing on its top (feet at y = 5).
+     */
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void arara_reaches_a_tall_perch(GameTestHelper helper) {
+                AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
+        for (int y = 1; y <= 4; y++) {
+            helper.setBlock(3, y, 3, ModBlocks.VOHASAR_LOG.get());
+        }
+        // Every goal stays in place: the perch (priority 2) has to win over the flying stroll (5).
+
+        helper.succeedWhen(() -> {
+            int y = helper.relativePos(BlockPos.containing(arara.position())).getY();
+            helper.assertTrue(arara.isPerched() && y >= 5,
+                    "the arara must land on the trunk top, y is " + y
+                            + " and the perch flag is " + arara.isPerched());
         });
     }
 

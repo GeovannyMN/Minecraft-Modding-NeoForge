@@ -156,7 +156,7 @@ public class ModBlocks {
                     .strength(2f, 3f)
                     .sound(SoundType.WOOD)));
 
-    // Sem randomTicks: a folha só cai quando perde o apoio, no tick agendado por um vizinho (ver VohasarLeavesBlock).
+    // Sem randomTicks: a folha só cai quando perde o apoio, no tick agendado (ver VohasarLeavesBlock).
     public static final DeferredBlock<VohasarLeavesBlock> VOHASAR_LEAVES = registerBlock("vohasar_leaves",
             () -> new VohasarLeavesBlock(BlockBehaviour.Properties.of()
                     .strength(0.2f)

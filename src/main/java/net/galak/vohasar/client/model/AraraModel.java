@@ -18,7 +18,8 @@ import net.minecraft.world.entity.AnimationState;
 /**
  * Arara rig (unified mob plan, §8.5): a bird with body, head, beak, tail, two wings and two legs on a
  * 64x64 sheet. As with the other rigs, the renderer owns the definitions and this class only picks
- * the state: {@code perch} while perched, {@code fly} in the air, {@code idle} on the ground.
+ * the state: {@code perch} while perched, {@code idle} on the ground, and in the air {@code fly} when
+ * beating up or sideways, {@code glide} while losing altitude.
  */
 public class AraraModel<T extends AraraMob> extends HierarchicalModel<T> {
 
@@ -28,6 +29,7 @@ public class AraraModel<T extends AraraMob> extends HierarchicalModel<T> {
     public static final String IDLE_STATE = "idle";
     public static final String FLY_STATE = "fly";
     public static final String PERCH_STATE = "perch";
+    public static final String GLIDE_STATE = "glide";
 
     private final ModelPart root;
     private final ModelPart head;
@@ -112,10 +114,18 @@ public class AraraModel<T extends AraraMob> extends HierarchicalModel<T> {
         }
     }
 
+    /**
+     * Wings beat while the bird climbs or pushes sideways and rest while it descends: a descent is
+     * flown as a glide, so the flap must not follow the airborne flag alone. A hover reads as level
+     * flight (vertical speed near zero) and keeps beating.
+     */
     private String stateOf(T entity) {
         if (entity.isPerched()) {
             return PERCH_STATE;
         }
-        return entity.onGround() ? IDLE_STATE : FLY_STATE;
+        if (entity.onGround()) {
+            return IDLE_STATE;
+        }
+        return entity.getDeltaMovement().y < -0.02 ? GLIDE_STATE : FLY_STATE;
     }
 }

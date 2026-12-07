@@ -19,8 +19,14 @@ public class PerchOnLogGoal extends Goal {
     private static final int SEARCH_INTERVAL = 40;
     /** Vertical reach of the search, in blocks above and below the bird. */
     private static final int SEARCH_HEIGHT = 4;
-    /** Squared distance to the top of the trunk that counts as landed (half a block). */
-    private static final double LANDED_RADIUS_SQR = 0.25;
+    /** Ticks the flight to the perch may take before the bird gives up. */
+    private static final int APPROACH_TICKS = 200;
+    /**
+     * Height above the trunk block the path aims at. One block above the perch point, so the path ends
+     * over the trunk and the last block is a short glide down onto its top instead of a side approach
+     * into the face of the block.
+     */
+    private static final double APPROACH_HEIGHT = 2.0;
 
     private final AraraMob arara;
     private final double searchRadius;
@@ -30,6 +36,7 @@ public class PerchOnLogGoal extends Goal {
     private BlockPos perchPos;
     private int perchTicks;
     private int perchLimit;
+    private int approachTicks;
 
     public PerchOnLogGoal(AraraMob arara, double searchRadius, double takeoffRange) {
         this.arara = arara;
@@ -58,13 +65,24 @@ public class PerchOnLogGoal extends Goal {
     @Override
     public void start() {
         this.perchTicks = 0;
+        this.approachTicks = 0;
         this.perchLimit = 100 + this.arara.getRandom().nextInt(300);
+        this.flyToApproach();
+    }
+
+    private void flyToApproach() {
         if (this.perchPos != null) {
             this.arara.getNavigation().moveTo(this.perchPos.getX() + 0.5,
-                    this.perchPos.getY() + 1.0, this.perchPos.getZ() + 0.5, 1.0);
+                    this.perchPos.getY() + APPROACH_HEIGHT, this.perchPos.getZ() + 0.5, 1.0);
         }
     }
 
+    /**
+     * The flight lasts until the bird is perched, not until the path ends: the path's last node is one
+     * block short of the point the bird has to stand on, and ending on {@code navigation.isDone()}
+     * dropped it in mid-air — it climbed four blocks, lost the path and fell back. The descent after
+     * the path is left to gravity, which the glide in {@code AraraMob#travel} slows down.
+     */
     @Override
     public boolean canContinueToUse() {
         if (this.perchPos == null || this.sprintingPlayerNearby()) {
@@ -73,7 +91,7 @@ public class PerchOnLogGoal extends Goal {
         if (this.arara.isPerched()) {
             return this.perchTicks < this.perchLimit && this.isPerchBlock();
         }
-        return !this.arara.getNavigation().isDone();
+        return this.approachTicks < APPROACH_TICKS;
     }
 
     @Override
@@ -85,12 +103,19 @@ public class PerchOnLogGoal extends Goal {
             this.perchTicks++;
             return;
         }
-        // Measured against the real position, not the block position: block coordinates are integers,
-        // so a block-distance check accepted a bird hovering a block beside the trunk and left it
-        // perched in the air. The move control stops within a millimetre of the target.
-        if (this.arara.position().distanceToSqr(this.perchPos.getX() + 0.5,
-                this.perchPos.getY() + 1.0, this.perchPos.getZ() + 0.5) < LANDED_RADIUS_SQR) {
+        this.approachTicks++;
+        // Landed means standing on the perch block: the path ends one block above it and gravity,
+        // slowed by the glide, puts the bird down on the top. Checking the block underneath avoids
+        // the old trap of a bird hovering beside the trunk counting as perched.
+        if (this.arara.onGround()
+                && this.arara.blockPosition().equals(this.perchPos.above())) {
             this.arara.setPerched(true);
+            return;
+        }
+        // The path stopped over the trunk without a perch (it missed the top, or ended beside it) and
+        // the bird is on the ground: another approach is cheap while the budget lasts.
+        if (this.arara.onGround() && this.arara.getNavigation().isDone()) {
+            this.flyToApproach();
         }
     }
 
