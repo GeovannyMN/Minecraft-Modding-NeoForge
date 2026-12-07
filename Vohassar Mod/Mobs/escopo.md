@@ -196,6 +196,8 @@ Sem GeckoLib: no vanilla as animações são `AnimationDefinition` + `AnimationC
 | Boto: swim, surface, jump | 3 | 3 | ~30 |
 | **Total** | **38** | **27** | **~300** |
 
+A arara ganhou uma quinta definição, `glide`, para a descida sem batida de asa: o orçamento dela vira 5 em vez das 4 da tabela, e o `eat` continua fora.
+
 Versão econômica (~200 keyframes): cortar a exclusiva de Tupã-Raiv e de Curupira, duas variantes do Guardião, `eat` de capivara e arara, `jump` do boto e a reação à troca. Mico reaproveita idle/walk da capivara.
 
 ## 7. Registro, spawn, datagen e testes (escrito uma vez)

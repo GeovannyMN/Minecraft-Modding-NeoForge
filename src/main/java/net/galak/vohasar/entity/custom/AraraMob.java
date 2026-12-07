@@ -27,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Arara (unified mob plan, §4.2): the flying passive of the jungle. It perches on mod wood, takes off
@@ -46,6 +47,9 @@ public class AraraMob extends AbstractVohasarShoulderAnimal {
 
     public AraraMob(EntityType<? extends AraraMob> entityType, Level level) {
         super(entityType, level);
+        // Hovering in place is not an option: with it the control never hands gravity back, so a bird
+        // that ended a flight in the air stayed there forever when no goal wanted it. Gravity returns
+        // between paths and travel() slows the descent into a glide.
         this.moveControl = new FlyingMoveControl(this, 10, false);
     }
 
@@ -62,6 +66,19 @@ public class AraraMob extends AbstractVohasarShoulderAnimal {
         FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
         navigation.setCanFloat(true);
         return navigation;
+    }
+
+    /**
+     * The parrot damps its own fall while airborne ({@code calculateFlapping} multiplies the downward
+     * speed by 0.6), so a flight that ends in the air turns into a glide instead of a drop. Here it is
+     * also what makes the bird come down under control once the move control restores gravity.
+     */
+    @Override
+    public void travel(Vec3 travelVector) {
+        super.travel(travelVector);
+        if (!this.onGround() && this.getDeltaMovement().y < 0.0) {
+            this.setDeltaMovement(this.getDeltaMovement().multiply(1.0, 0.6, 1.0));
+        }
     }
 
     /**
