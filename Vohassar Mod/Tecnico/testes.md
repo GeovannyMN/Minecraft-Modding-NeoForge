@@ -1,7 +1,7 @@
 ---
 tipo: referencia
 status: pronto
-atualizado: 2026-12-05
+atualizado: 2026-12-07
 ---
 # Testes
 
@@ -19,7 +19,7 @@ Catálogo do que verifica o mod e como rodar. Nenhum teste aqui substitui a veri
 
 ## Arquivos e testes
 
-**Gametests — 74 testes em 7 classes (`src/main/java/net/galak/vohasar/gametest/`):**
+**Gametests — 87 testes em 7 classes (`src/main/java/net/galak/vohasar/gametest/`):**
 
 | Classe | Cobre |
 |---|---|
@@ -29,7 +29,7 @@ Catálogo do que verifica o mod e como rodar. Nenhum teste aqui substitui a veri
 | `BlockMiningGameTests.java` | mineração e drops de bloco |
 | `EntityGameTests.java` | entidade e atributos |
 | `ToolGameTests.java` | ferramentas e tier |
-| `VohasarLeavesGameTests.java` | folhas e decaimento |
+| `VohasarLeavesGameTests.java` | folhas, decaimento e imunidade ao tick aleatório |
 
 Testes de comida citados na documentação: `everyModFoodCanBeEaten`, `everyModFoodCountsTowardsBrazilianTaste`, `everyModFoodHasASource`, `chocolatedMilkCraftsFromSugarCocoaAndMilk`, `sweetPotatoMakesTwoSugar`, `bakedCropsHaveTheVanillaCookingRecipes`, `rawCropsPlantThemselvesOnFarmland`.
 

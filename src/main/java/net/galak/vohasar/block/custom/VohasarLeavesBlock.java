@@ -27,7 +27,9 @@ import net.minecraft.world.level.material.Fluids;
  * largada no ar some na hora, sem depender de tick aleatório.
  * <p>
  * O {@code DISTANCE} herdado do vanilla fica sempre em 7 e não é usado; o {@code PERSISTENT} continua
- * valendo para folhas colhidas com tesoura.
+ * valendo para folhas colhidas com tesoura. Como ele fica em 7, o {@code randomTick} do
+ * {@link LeavesBlock} derrubaria a copa inteira em poucos segundos, então o tick aleatório é desligado
+ * nas duas pontas: o nível não sorteia a folha e o {@code randomTick} não faz nada.
  */
 public class VohasarLeavesBlock extends LeavesBlock {
 
@@ -74,6 +76,20 @@ public class VohasarLeavesBlock extends LeavesBlock {
         }
 
         return state;
+    }
+
+    /** O decaimento é só pelo tick agendado; sortear a folha para tick aleatório só gastaria trabalho. */
+    @Override
+    public boolean isRandomlyTicking(BlockState state) {
+        return false;
+    }
+
+    /**
+     * O {@code randomTick} do vanilla usa o {@code DISTANCE} (aqui travado em 7) e derrubaria toda folha
+     * não persistente. O decaimento deste bloco é o sentinela do {@link #tick}, então não há nada a fazer.
+     */
+    @Override
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
     }
 
     @Override
