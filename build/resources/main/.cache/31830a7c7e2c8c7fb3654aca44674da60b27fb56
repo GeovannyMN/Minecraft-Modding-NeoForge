@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T18:26:24.2043369	Item Models: vohasarpro
+// 1.21.1	2026-12-08T22:21:03.4688312	Item Models: vohasarpro
 30b04e3d28e6c67017a1426aa6100af17740955d assets/vohasarpro/models/item/acai.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/vohasarpro/models/item/arara_spawn_egg.json
 250680c2884a8fd1fa860eed30dae5bb6987e74a assets/vohasarpro/models/item/baked_cassava.json
@@ -6,6 +6,7 @@ cf4d12471905e3084bc558534c8ca7ba77d3e46e assets/vohasarpro/models/item/baked_swe
 1c0fe569c44cf23e3361e9e8ff7b782d4c55d4bf assets/vohasarpro/models/item/blink_wand.json
 5829ef9dd018d7f9fa47a93ffcead12cfe63ba80 assets/vohasarpro/models/item/blink_wand0.json
 61c94556270b3fe987d6d7c9e743e63e34e2e404 assets/vohasarpro/models/item/blink_wand1.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/vohasarpro/models/item/boto_spawn_egg.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/vohasarpro/models/item/capivara_spawn_egg.json
 3ab0801766376d7897e35157b1fbcf1d75065c20 assets/vohasarpro/models/item/cassava.json
 3ab0801766376d7897e35157b1fbcf1d75065c20 assets/vohasarpro/models/item/cassavas.json
