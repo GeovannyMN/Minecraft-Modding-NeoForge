@@ -1,5 +1,6 @@
 package net.galak.vohasar.regression;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -12,6 +13,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import javax.imageio.ImageIO;
 import net.galak.vohasar.client.model.AraraModel;
 import net.galak.vohasar.client.model.BotoModel;
 import net.galak.vohasar.client.model.CurupiraModel;
@@ -23,11 +25,13 @@ import net.minecraft.client.model.geom.builders.CubeDefinition;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.geom.builders.UVPair;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -45,6 +49,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>A new entity texture fails {@link #everyEntityTextureHasACheckedRig()} until its rig is added
  * here, so a mob cannot be declared finished with its seams unchecked.</p>
+ *
+ * <p>{@link #capybaraEyesClearTheMuzzle()} covers the texture side of the same idea: an eye painted on
+ * the part of the head face that another box stands in front of is hidden by that box — a defect no
+ * z-fighting check sees. It reads the pixels, so a repaint that drops the eyes into the muzzle fails
+ * here instead of showing up in game.</p>
  */
 class ModelGeometryTest {
 
@@ -58,6 +67,11 @@ class ModelGeometryTest {
     private static final Field PART_CHILDREN = accessible(PartDefinition.class, "children");
     private static final Field CUBE_ORIGIN = accessible(CubeDefinition.class, "origin");
     private static final Field CUBE_DIMENSIONS = accessible(CubeDefinition.class, "dimensions");
+    private static final Field CUBE_TEX_COORD = accessible(CubeDefinition.class, "texCoord");
+
+    /** How much darker or lighter than the face a pixel must be to count as a marking (the eyes). */
+    private static final float MARKING_DARKER = 0.6F;
+    private static final float MARKING_LIGHTER = 1.4F;
 
     /** Texture name (without .png) to the rig that draws it. */
     private static Map<String, LayerDefinition> rigsByTexture() {
@@ -91,6 +105,142 @@ class ModelGeometryTest {
         }
         assertEquals(new TreeSet<>(rigsByTexture().keySet()), textures,
                 "add the new texture's rig to rigsByTexture() in " + ModelGeometryTest.class.getSimpleName());
+    }
+
+    @Test
+    @DisplayName("capybara eye pixels stay outside the muzzle footprint (the muzzle would hide them)")
+    void capybaraEyesClearTheMuzzle() throws Exception {
+        PartDefinition headPart = childrenOf(
+                ((MeshDefinition) MESH.get(QuadrupedVohasarModel.createBodyLayer())).getRoot()).get("head");
+        assertNotNull(headPart, "the quadruped rig must keep a part named head");
+
+        // Same limitation as the z-fighting check: an unrotated part is what the UV maths below assumes.
+        PartPose pose = (PartPose) PART_POSE.get(headPart);
+        assertEquals(0.0F, pose.xRot, "rotated head is not covered by this check");
+        assertEquals(0.0F, pose.yRot, "rotated head is not covered by this check");
+        assertEquals(0.0F, pose.zRot, "rotated head is not covered by this check");
+
+        // The head is one head box plus one muzzle box; the bigger one is the skull.
+        List<CubeDefinition> cubes = cubesOf(headPart);
+        assertEquals(2, cubes.size(), "the head must stay one head box plus one muzzle box, or "
+                + getClass().getSimpleName() + " cannot tell which box is the muzzle");
+        CubeDefinition first = cubes.get(0);
+        CubeDefinition second = cubes.get(1);
+        boolean firstIsHead = volume(first) >= volume(second);
+        CubeDefinition headCube = firstIsHead ? first : second;
+        CubeDefinition muzzleCube = firstIsHead ? second : first;
+
+        Box head = bounds("head", pose, headCube);
+        Box muzzle = bounds("muzzle", pose, muzzleCube);
+        assertTrue(muzzle.minZ() < head.minZ() - EPSILON,
+                "the muzzle must stand in front of the head's front face (z=" + head.minZ() + ")");
+
+        // What the muzzle hides: its footprint on the head's front plane, clipped to the face.
+        float left = Math.max(head.minX(), muzzle.minX());
+        float right = Math.min(head.maxX(), muzzle.maxX());
+        float top = Math.max(head.minY(), muzzle.minY());
+        float bottom = Math.min(head.maxY(), muzzle.maxY());
+        assertTrue(right - left > EPSILON && bottom - top > EPSILON,
+                "the muzzle must cover part of the head front face, or there is nothing to check");
+
+        // Front (-z) face of a box: u down as x rises, v down as y rises, starting after a depth margin.
+        UVPair texCoord = (UVPair) CUBE_TEX_COORD.get(headCube);
+        Vector3f headSize = dimensions(headCube);
+        int depth = Math.round(headSize.z());
+        int uFace = Math.round(texCoord.u()) + depth;
+        int vFace = Math.round(texCoord.v()) + depth;
+        int uFrom = uFace + Math.round(head.maxX() - right);
+        int uTo = uFace + Math.round(head.maxX() - left);
+        int vFrom = vFace + Math.round(top - head.minY());
+        int vTo = vFace + Math.round(bottom - head.minY());
+
+        BufferedImage texture = readTexture("capivara");
+        assertEquals(64, texture.getWidth(), "capivara.png is a 64x64 sheet");
+        assertEquals(64, texture.getHeight(), "capivara.png is a 64x64 sheet");
+        assertTrue(uTo <= texture.getWidth() && vTo <= texture.getHeight(),
+                "head front face runs past the texture: u=" + uFrom + ".." + uTo
+                        + " v=" + vFrom + ".." + vTo);
+
+        int face = mostCommonColour(texture, uFace, uFace + Math.round(headSize.x()),
+                vFace, vFace + Math.round(headSize.y()));
+        float faceLuma = luma(face);
+
+        List<String> hidden = new ArrayList<>();
+        for (int u = uFrom; u < uTo; u++) {
+            for (int v = vFrom; v < vTo; v++) {
+                int argb = texture.getRGB(u, v);
+                if ((argb >>> 24) == 0) {
+                    continue;
+                }
+                float pixelLuma = luma(argb);
+                if (pixelLuma < faceLuma * MARKING_DARKER || pixelLuma > faceLuma * MARKING_LIGHTER) {
+                    hidden.add(String.format("u=%d v=%d #%06X", u, v, argb & 0xFFFFFF));
+                }
+            }
+        }
+        assertTrue(hidden.isEmpty(), "capivara.png paints marking pixels inside the muzzle footprint"
+                + " (u=" + uFrom + ".." + (uTo - 1) + " v=" + vFrom + ".." + (vTo - 1)
+                + "), where the muzzle box hides them: " + hidden
+                + " — move the eyes above or beside the muzzle");
+    }
+
+    private static float volume(CubeDefinition cube) throws Exception {
+        Vector3f size = dimensions(cube);
+        return size.x() * size.y() * size.z();
+    }
+
+    private static Vector3f dimensions(CubeDefinition cube) throws Exception {
+        return (Vector3f) CUBE_DIMENSIONS.get(cube);
+    }
+
+    /** Box of one cube in model space, with the pivot of its part applied. */
+    private static Box bounds(String part, PartPose pose, CubeDefinition cube) throws Exception {
+        Vector3f origin = (Vector3f) CUBE_ORIGIN.get(cube);
+        Vector3f size = (Vector3f) CUBE_DIMENSIONS.get(cube);
+        float minX = pose.x + origin.x();
+        float minY = pose.y + origin.y();
+        float minZ = pose.z + origin.z();
+        return new Box(part, minX, minY, minZ, minX + size.x(), minY + size.y(), minZ + size.z());
+    }
+
+    private static BufferedImage readTexture(String name) throws IOException {
+        Path path = ENTITY_TEXTURES.resolve(name + ".png");
+        assertTrue(Files.isRegularFile(path), "missing texture " + path);
+        BufferedImage image = ImageIO.read(path.toFile());
+        assertNotNull(image, "cannot read " + path + " as a PNG");
+        return image;
+    }
+
+    /** Most frequent opaque colour of a rectangle: the unpainted face a marking stands out against. */
+    private static int mostCommonColour(BufferedImage texture, int uFrom, int uTo, int vFrom, int vTo) {
+        Map<Integer, Integer> counts = new LinkedHashMap<>();
+        for (int u = uFrom; u < uTo; u++) {
+            for (int v = vFrom; v < vTo; v++) {
+                int argb = texture.getRGB(u, v);
+                if ((argb >>> 24) != 0) {
+                    counts.merge(argb, 1, Integer::sum);
+                }
+            }
+        }
+        assertTrue(!counts.isEmpty(), "the head front face has no opaque pixel");
+        return counts.entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .orElseThrow()
+                .getKey();
+    }
+
+    private static float luma(int argb) {
+        return 0.299F * ((argb >> 16) & 0xFF) + 0.587F * ((argb >> 8) & 0xFF) + 0.114F * (argb & 0xFF);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, PartDefinition> childrenOf(PartDefinition part) throws Exception {
+        return (Map<String, PartDefinition>) PART_CHILDREN.get(part);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<CubeDefinition> cubesOf(PartDefinition part) throws Exception {
+        return (List<CubeDefinition>) PART_CUBES.get(part);
     }
 
     private static void assertNoCoplanarFaces(String texture, LayerDefinition layer) throws Exception {

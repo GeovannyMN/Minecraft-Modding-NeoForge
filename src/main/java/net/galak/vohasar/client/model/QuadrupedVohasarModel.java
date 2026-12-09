@@ -55,9 +55,9 @@ public class QuadrupedVohasarModel<T extends Entity> extends HierarchicalModel<T
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // Capybara proportions at the 0.9-block hitbox: 14 units wide and 7 tall, from y=11 to
+        // Capybara proportions: 14 units wide and 7 tall (0.875 of the 0.9 hitbox), from y=11 to
         // y=18, with the top of the head at y=10. The ground is still y=24, the unit the renderer
-        // lifts by -1.501.
+        // lifts by -1.501. Width fits the 0.9 hitbox; depth does not: the rig is 1.5625 blocks long.
         root.addOrReplaceChild("body", CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-7.0F, -13.0F, -8.0F, 14, 7, 16),
                 PartPose.offset(0.0F, 24.0F, 0.0F));
