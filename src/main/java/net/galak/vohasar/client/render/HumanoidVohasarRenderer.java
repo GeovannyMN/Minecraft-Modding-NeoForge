@@ -18,10 +18,18 @@ public abstract class HumanoidVohasarRenderer<T extends Mob>
 
     protected HumanoidVohasarRenderer(EntityRendererProvider.Context context, ResourceLocation texture,
                                       float shadowRadius) {
-        super(context,
+        this(context, texture, shadowRadius,
                 new HumanoidVohasarModel<>(context.bakeLayer(HumanoidVohasarModel.LAYER_LOCATION),
-                        HumanoidAnimations.create()),
-                shadowRadius);
+                        HumanoidAnimations.create()));
+    }
+
+    /**
+     * Variant for a mob with its own humanoid-shaped rig: the geometry is baked from the given layer
+     * while the part names (and therefore the shared animations) stay the same.
+     */
+    protected HumanoidVohasarRenderer(EntityRendererProvider.Context context, ResourceLocation texture,
+                                      float shadowRadius, HumanoidVohasarModel<T> model) {
+        super(context, model, shadowRadius);
         this.texture = texture;
     }
 

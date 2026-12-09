@@ -69,7 +69,7 @@ public class Vohasar {
         modEventBus.addListener(ModEntities::registerAttributes);
         modEventBus.addListener(ModEntities::registerSpawnPlacements);
 
-        // Register the item to a creative tab
+        // Register the item to a creative tab  
         modEventBus.addListener(this::addCreative);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us

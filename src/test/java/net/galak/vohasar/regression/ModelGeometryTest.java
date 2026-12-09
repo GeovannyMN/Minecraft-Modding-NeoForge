@@ -14,8 +14,10 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.galak.vohasar.client.model.AraraModel;
 import net.galak.vohasar.client.model.BotoModel;
+import net.galak.vohasar.client.model.CurupiraModel;
 import net.galak.vohasar.client.model.HumanoidVohasarModel;
 import net.galak.vohasar.client.model.QuadrupedVohasarModel;
+import net.galak.vohasar.client.model.TupaRaivModel;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDefinition;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -63,8 +65,9 @@ class ModelGeometryTest {
         rigs.put("arara", AraraModel.createBodyLayer());
         rigs.put("boto", BotoModel.createBodyLayer());
         rigs.put("capivara", QuadrupedVohasarModel.createBodyLayer());
-        rigs.put("curupira", HumanoidVohasarModel.createBodyLayer());
-        rigs.put("tupa_raiv", HumanoidVohasarModel.createBodyLayer());
+        rigs.put("curupira", CurupiraModel.createBodyLayer());
+        rigs.put("curupira_glow", CurupiraModel.createBodyLayer());
+        rigs.put("tupa_raiv", TupaRaivModel.createBodyLayer());
         return rigs;
     }
 

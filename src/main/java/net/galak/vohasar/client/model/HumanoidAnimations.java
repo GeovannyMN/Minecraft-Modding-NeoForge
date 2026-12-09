@@ -13,8 +13,9 @@ import static net.galak.vohasar.client.model.AnimationKeys.pos;
 import static net.galak.vohasar.client.model.AnimationKeys.rot;
 
 /**
- * Animation set of the humanoid rig (unified mob plan, §6): idle, walk and attack are written once
- * and shared by every mob on that rig, which is the point of the shared budget.
+ * Animation set of the humanoid rig (unified mob plan, §6): idle, walk and attack are written once.
+ * The Curupira uses the three as-is; the Tupã-Raiv reuses {@link #idle()} and {@link #walk()} but
+ * overrides the attack in {@link TupaRaivAnimations}.
  */
 @OnlyIn(Dist.CLIENT)
 public final class HumanoidAnimations {
@@ -30,7 +31,7 @@ public final class HumanoidAnimations {
     }
 
     /** Breathing: the chest rises a little, the arms sway and the crest moves with the head. */
-    private static AnimationDefinition idle() {
+    static AnimationDefinition idle() {
         return AnimationDefinition.Builder.withLength(3.0F)
                 .looping()
                 .addAnimation("body", channel(AnimationChannel.Targets.POSITION,
@@ -53,7 +54,7 @@ public final class HumanoidAnimations {
     }
 
     /** Contralateral gait: right arm with left leg, the other pair a half cycle later. */
-    private static AnimationDefinition walk() {
+    static AnimationDefinition walk() {
         return AnimationDefinition.Builder.withLength(0.6F)
                 .looping()
                 .addAnimation("right_leg", legSwing(30.0F))

@@ -179,12 +179,13 @@ Regras que valem para todos e por isso ficam aqui, não por mob: tudo é declara
 
 ## 6. Orçamento de animações (unificado por rig)
 
-Sem GeckoLib: no vanilla as animações são `AnimationDefinition` + `AnimationChannel`/`Keyframe`, aplicados por `KeyframeAnimations.animate(HierarchicalModel, AnimationDefinition, long, float, Vector3f)` — **não existe** classe `KeyframeAnimation` na 1.21.1. Regra única: **mínimo 3** por mob (idle + locomoção + uma específica), **recomendado 4**, mini-boss 6. Rigs compartilhados entre ramos — humanoide (Tupã-Raiv + Curupira) e quadrúpede (capivara + mico) — que é a outra duplicata removida: o plano hostil e o passivo descreviam o mesmo rig base duas vezes.
+Sem GeckoLib: no vanilla as animações são `AnimationDefinition` + `AnimationChannel`/`Keyframe`, aplicados por `KeyframeAnimations.animate(HierarchicalModel, AnimationDefinition, long, float, Vector3f)` — **não existe** classe `KeyframeAnimation` na 1.21.1. Regra única: **mínimo 3** por mob (idle + locomoção + uma específica), **recomendado 4**, mini-boss 6. Rigs compartilhados entre ramos — base humanoide (Tupã-Raiv + Curupira, com geometria própria de cada um desde 2026-12-09, mas mesmos nomes de parte) e quadrúpede (capivara + mico) — que é a outra duplicata removida: o plano hostil e o passivo descreviam o mesmo rig base duas vezes.
 
 | Rig / grupo | Usos | Definições | Keyframes aprox. |
 |---|---|---|---|
-| Humanoide compartilhado (Tupã-Raiv, Curupira): idle, walk, attack | 6 | 3 | ~40 |
-| Tupã-Raiv exclusiva | 4 | 1 | ~15 |
+| Base humanoide (Tupã-Raiv, Curupira): idle, walk | 4 | 2 | ~30 |
+| Curupira: attack da base | 1 | 1 | ~10 |
+| Tupã-Raiv exclusiva: ataque de dois braços | 1 | 1 | ~8 |
 | Curupira exclusiva (recuo) | 4 | 1 | ~15 |
 | Mapinguari (rig próprio): idle, walk, attack | 3 | 3 | ~25 |
 | Guardião: idle, walk, attack + 3 variantes | 6 | 6 | ~55 |
@@ -194,7 +195,7 @@ Sem GeckoLib: no vanilla as animações são `AnimationDefinition` + `AnimationC
 | Mico: jump | 1 | 1 | ~10 |
 | Arara: idle, fly, perch, eat | 4 | 4 | ~45 |
 | Boto: swim, surface, jump | 3 | 3 | ~30 |
-| **Total** | **38** | **27** | **~300** |
+| **Total** | **34** | **27** | **~293** |
 
 A arara ganhou uma quinta definição, `glide`, para a descida sem batida de asa: o orçamento dela vira 5 em vez das 4 da tabela, e o `eat` continua fora.
 
@@ -315,8 +316,11 @@ Goals que o vanilla já resolve (seguir pai, reproduzir, panic, atacar corpo a c
 | Peça | Caminho | Reaproveitamento |
 |---|---|---|
 | `AnimationSet` (record, `@OnlyIn(Dist.CLIENT)`) | `.../client/model/AnimationSet.java` | `AnimationDefinition` por estado (idle/walk/attack + extras), resolvido pelo renderer |
-| `HumanoidVohasarModel` | `.../client/model/HumanoidVohasarModel.java` | rig de Tupã-Raiv, Curupira e Guardião |
-| `HumanoidAnimations` | `.../client/model/HumanoidAnimations.java` | idle/walk/attack do rig humanoide, escritos uma vez |
+| `HumanoidVohasarModel` | `.../client/model/HumanoidVohasarModel.java` | classe base dos rigs humanoides (o Guardião futuro reusa) |
+| `CurupiraModel` | `.../client/model/CurupiraModel.java` | geometria própria do Curupira, mesmos nomes de parte |
+| `TupaRaivModel` | `.../client/model/TupaRaivModel.java` | geometria própria do Tupã-Raiv, mesmos nomes de parte |
+| `HumanoidAnimations` | `.../client/model/HumanoidAnimations.java` | idle/walk da base humanaide, escritos uma vez e usados pelo Tupã e pelo Curupira; o attack da base fica com o Curupira |
+| `TupaRaivAnimations` | `.../client/model/TupaRaivAnimations.java` | ataque de dois braços do Tupã-Raiv |
 | `HumanoidVohasarRenderer` | `.../client/render/HumanoidVohasarRenderer.java` | base abstrata dos renderers humanoides: rig e animações no construtor, textura e sombra no mob |
 | `QuadrupedVohasarModel` | `.../client/model/QuadrupedVohasarModel.java` | rig de capivara e mico |
 | `MapinguariModel`, `AraraModel`, `BotoModel` | `.../client/model/{MapinguariModel,AraraModel,BotoModel}.java` | rigs próprios |
@@ -522,13 +526,15 @@ Nota da mecânica: [[Mobs/tupa-raiv|tupa-raiv]].
 | Loot 0–2 vohasarite (decisão da §11 fechada em 0–2) | `ModEntityLootTableProvider` | `hostile_mobs_attack_and_drop`; `runData` gerou `loot_table/entities/tupa_raiv.json` |
 | Tag por ramo | `ModEntityTagProvider` | `tags/entity_type/hostile_mobs.json` |
 | Spawn placement do ramo hostil | `ModEntities.registerSpawnPlacements` | spawn natural por biome modifier segue fora de escopo (fase 9) |
-| Rig humanoide, estados idle/walk/attack e textura | `client/model/HumanoidVohasarModel`, `client/render/TupaRaivRenderer`, `textures/entity/tupa_raiv.png` (64×64) | textura pintada nos mesmos `texOffs` do modelo; **não visto em jogo** |
+| Rig próprio, estados idle/walk/attack e textura | `client/model/TupaRaivModel`, `client/render/TupaRaivRenderer`, `textures/entity/tupa_raiv.png` (128×128) | `ModelGeometryTest` cobre as costuras e a textura; **não visto em jogo** |
 
 Mudança de implementação: a descarga cai no mesmo tick do golpe e o alvo descartaria o segundo dano pela janela de invulnerabilidade; `nextHitEffect` zera `invulnerableTime` antes do dano extra, com o motivo comentado no código.
 
 Verificação: `./gradlew compileJava` OK, `./gradlew runData` OK (loot table, tag hostil e modelo do ovo) e `./gradlew runGameTestServer` com **76 testes, todos passaram** — os 74 anteriores mais `hostile_mobs_attack_and_drop` e `tupa_raiv_hit_applies_shock`. `runClient` não foi executado, então modelo, animações e textura do Tupã-Raiv não foram vistos em jogo.
 
 Ajustes de balanceamento e de rig depois da fase: o ataque do Tupã-Raiv passou a **40 ticks** (metade da cadência vanilla de 20) via `PacedMeleeAttackGoal`, porque cercado por vários ele quase não dava brecha; o som da descarga caiu de 0,4 para **0,16** de volume (40% do anterior), porque o trovão abafava o resto; e o rig humanoide foi levantado 6 px — as pernas terminam em y=24, o chão em unidades de modelo —, porque o modelo andava enterrado no bloco. A causa não era o centro de spawn: o renderer já levanta o modelo em 1,501 bloco.
+
+Em 2026-12-09 o Tupã-Raiv ganhou um visual próprio mais pesado: `TupaRaivModel` (30 unidades de altura, armadura, chifres, presas, garras, pés e cauda) substitui a geometria da base humanoide, mantendo os nomes de parte para reusar idle/walk de `HumanoidAnimations`; o ataque de dois braços vive em `TupaRaivAnimations`, e a textura passou a 128×128. No mesmo dia o Curupira também ganhou geometria própria (`CurupiraModel`); a base `HumanoidVohasarModel` fica como classe base dos rigs humanoides e geometria do futuro Guardião. `ModelGeometryTest` cobre os dois rigs novos; a verificação em jogo segue pendente.
 
 ### 13.6 Fase 3 — Curupira (hit-and-run)
 
@@ -543,10 +549,12 @@ Nota da mecânica: [[Mobs/curupira|curupira]].
 | Registro, ovo de spawn e aba | `ModEntities.CURUPIRA`, `ModItems.CURUPIRA_SPAWN_EGG` | `registryIdsAreStable` com `curupira_spawn_egg` |
 | Loot 0–2 vohasarite | `ModEntityLootTableProvider.hostileDrop()`, agora comum aos dois hostis | `hostile_mobs_attack_and_drop` |
 | Tag por ramo | `ModEntityTagProvider` | `hostile_mobs.json` lista Tupã-Raiv e Curupira |
-| Rig, animações e renderer compartilhados | `HumanoidVohasarModel`, `HumanoidAnimations`, `HumanoidVohasarRenderer`, `CurupiraRenderer` | `runClient` não rodado |
-| Textura | `textures/entity/curupira.png` 64×64 | gerada nos mesmos `texOffs` do rig |
+| Rig, animações e renderer compartilhados | `CurupiraModel`, `HumanoidAnimations`, `CurupiraRenderer`, `CurupiraFlameLayer` | `ModelGeometryTest`; `runClient` não rodado |
+| Textura | `textures/entity/curupira.png` 128×128 + `curupira_glow.png` | geradas nos mesmos `texOffs` do rig |
 
 Ajustes pedidos depois da fase: a vida do Curupira subiu de 30 para **90** (três vezes o valor anterior), porque num combate de hit-and-run ele morria antes de o recuo render.
+
+Renovação visual de 2026-12-09: o Curupira deixou a geometria da base e ganhou `CurupiraModel` — pés atrás do tornozelo com dedos para +Z, tronco com peitoral/dorsais/abdômen, orelhas pontudas e `crest` com sete caixas de chama. Idle/walk continuam em `HumanoidAnimations` e o ataque de um braço é o da base; as chamas oscilam por cima do idle em `setupAnim`. A textura passou a 128×128 e `curupira_glow.png` guarda só chamas e olhos, desenhada por `CurupiraFlameLayer` em `RenderType.eyes` para o fogo brilhar no escuro. `ModelGeometryTest` cobre `curupira` e `curupira_glow`; a verificação em jogo segue pendente.
 
 Decisão tomada na fase: a §4.1 deixava “fogo breve ou cegueira curta”; ficou **cegueira de 60 ticks**, sem dano extra, porque o Curupira vence recuando e o fogo somaria dano a um soldado que já é mais rápido que o Tupã-Raiv.
 

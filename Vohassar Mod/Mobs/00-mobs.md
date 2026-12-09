@@ -38,5 +38,5 @@ Capivara, Tupã-Raiv, Curupira, Arara e boto existem ponta a ponta: registro, ov
 | `src/main/java/net/galak/vohasar/entity/` | `ModEntities`, `MobSpec`, `AttributeProfile`, `VohasarMob`, `BarteringMob` |
 | `src/main/java/net/galak/vohasar/entity/custom/` | bases abstratas (incluindo `AbstractVohasarWaterAnimal` e `AbstractVohasarShoulderAnimal`), `CapivaraMob`, `TupaRaivMob`, `CurupiraMob`, `AraraMob` e `BotoMob` |
 | `src/main/java/net/galak/vohasar/entity/ai/` | goals próprios (`RestWhenAloneGoal`, `FollowHerdLeaderGoal`, `HitAndRunMeleeGoal`, `PacedMeleeAttackGoal`, `PerchOnLogGoal`, `FollowTamedOwnerGoal`, `SurfaceForAirGoal`) |
-| `src/main/java/net/galak/vohasar/client/model/` e `client/render/` | rigs `QuadrupedVohasarModel`/`HumanoidVohasarModel`/`AraraModel`/`BotoModel`, animações e renderers, com `HumanoidVohasarRenderer` como base dos dois hostis |
+| `src/main/java/net/galak/vohasar/client/model/` e `client/render/` | rigs `QuadrupedVohasarModel`/`HumanoidVohasarModel`/`TupaRaivModel`/`AraraModel`/`BotoModel`, animações e renderers, com `HumanoidVohasarRenderer` como base dos dois hostis |
 | `src/main/java/net/galak/vohasar/gametest/EntityGameTests.java` | testes de entidade |

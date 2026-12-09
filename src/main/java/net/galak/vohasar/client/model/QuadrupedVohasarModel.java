@@ -55,42 +55,49 @@ public class QuadrupedVohasarModel<T extends Entity> extends HierarchicalModel<T
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
+        // Capybara proportions at the 0.9-block hitbox: 14 units wide and 7 tall, from y=11 to
+        // y=18, with the top of the head at y=10. The ground is still y=24, the unit the renderer
+        // lifts by -1.501.
         root.addOrReplaceChild("body", CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-5.0F, -12.0F, -8.0F, 10, 8, 16),
+                        .texOffs(0, 0).addBox(-7.0F, -13.0F, -8.0F, 14, 7, 16),
                 PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        // Ears are children of the head so they follow its look. Each one is half a pixel out of the
-        // head and half a pixel up: flush at x = +-4 and y = 21 they shared both head planes and
-        // flickered, and the ear had no face outside the head at all.
+        // Head and snout are the same part so the look turns both. The snout starts half a pixel
+        // inside the head instead of on its front plane, which would flicker.
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(0, 28).addBox(-4.0F, -8.0F, -8.0F, 8, 8, 8),
-                PartPose.offset(0.0F, 21.0F, -7.0F));
+                        .texOffs(0, 24).addBox(-5.0F, -7.0F, -4.0F, 10, 7, 8)
+                        .texOffs(38, 24).addBox(-3.0F, -4.0F, -6.5F, 6, 3, 3),
+                PartPose.offset(0.0F, 17.0F, -8.0F));
+
+        // Ears are children of the head so they follow its look. Each one is half a pixel inside the
+        // head top: flush, the two top planes would z-fight.
         head.addOrReplaceChild("right_ear", CubeListBuilder.create()
-                        .texOffs(36, 0).addBox(-1.0F, -3.0F, -1.0F, 2, 3, 2),
-                PartPose.offset(-3.5F, -0.5F, -4.0F));
+                        .texOffs(0, 40).addBox(-1.0F, -0.5F, -1.0F, 2, 1, 2),
+                PartPose.offset(-3.5F, -7.0F, -2.0F));
         head.addOrReplaceChild("left_ear", CubeListBuilder.create()
-                        .texOffs(36, 0).addBox(-1.0F, -3.0F, -1.0F, 2, 3, 2),
-                PartPose.offset(3.5F, -0.5F, -4.0F));
+                        .texOffs(0, 40).addBox(-1.0F, -0.5F, -1.0F, 2, 1, 2),
+                PartPose.offset(3.5F, -7.0F, -2.0F));
 
-        // Legs pivot at the hips, so walking swings the foot. They sit half a pixel in from the body
-        // side: at x = +-3.5 the outer face landed exactly on the body plane (x = +-5) and the two
-        // faces z-fought along the seam, which flickers while the mob walks.
+        // Legs pivot at the hips and end on y=24. They sit inside the body sides (body edge x=+-7,
+        // outer leg face x=+-6.5) and half a pixel inside its bottom plane (leg top y=17, body
+        // bottom y=18), so no two same-facing planes share a seam.
         root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
-                        .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(-3.0F, 18.0F, 5.0F));
+                        .texOffs(10, 40).addBox(-1.5F, 0.0F, -1.5F, 3, 7, 3),
+                PartPose.offset(-5.0F, 17.0F, 6.0F));
         root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
-                        .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(3.0F, 18.0F, 5.0F));
+                        .texOffs(10, 40).addBox(-1.5F, 0.0F, -1.5F, 3, 7, 3),
+                PartPose.offset(5.0F, 17.0F, 6.0F));
         root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
-                        .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(-3.0F, 18.0F, -5.0F));
+                        .texOffs(10, 40).addBox(-1.5F, 0.0F, -1.5F, 3, 7, 3),
+                PartPose.offset(-5.0F, 17.0F, -6.0F));
         root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
-                        .texOffs(40, 28).addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3),
-                PartPose.offset(3.0F, 18.0F, -5.0F));
+                        .texOffs(10, 40).addBox(-1.5F, 0.0F, -1.5F, 3, 7, 3),
+                PartPose.offset(5.0F, 17.0F, -6.0F));
 
+        // The tail starts half a pixel inside the body's rear plane (body back z=8, tail z=7.5).
         root.addOrReplaceChild("tail", CubeListBuilder.create()
-                        .texOffs(52, 0).addBox(-1.0F, -1.0F, 0.0F, 2, 2, 3),
-                PartPose.offset(0.0F, 20.0F, 8.0F));
+                        .texOffs(24, 40).addBox(-1.0F, -1.0F, -0.5F, 2, 2, 3),
+                PartPose.offset(0.0F, 16.0F, 8.0F));
 
         return LayerDefinition.create(mesh, 64, 64);
     }

@@ -16,9 +16,10 @@ import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Humanoid rig shared by the hostile land mobs (unified mob plan, §8.5); Tupã-Raiv is the first user
- * and the Curupira will reuse it. Boxes are laid out on a 64x64 sheet, and the texture paints exactly
- * these offsets.
+ * Base humanoid rig shared by the hostile land mobs (unified mob plan, §8.5); the Curupira uses it
+ * as-is and the Guardião will reuse it. Tupã-Raiv keeps the same part names and animations but has
+ * its own heavier geometry in {@link TupaRaivModel}. Boxes are laid out on a 64x64 sheet, and the
+ * texture paints exactly these offsets.
  *
  * <p>Motion is keyframed: the renderer passes the {@link AnimationSet} of the mob (§6) and this class
  * only decides which state plays — {@code walk} from the stride, {@code attack} while the vanilla

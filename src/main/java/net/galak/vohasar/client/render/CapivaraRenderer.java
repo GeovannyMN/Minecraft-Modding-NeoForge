@@ -63,7 +63,7 @@ public class CapivaraRenderer extends MobRenderer<CapivaraMob, QuadrupedVohasarM
                 .looping()
                 .addAnimation("body", channel(AnimationChannel.Targets.POSITION,
                         key(0.0F, pos(0.0F, 0.0F)),
-                        key(1.5F, pos(0.0F, 0.35F)),
+                        key(1.5F, pos(0.0F, 0.45F)),
                         key(3.0F, pos(0.0F, 0.0F))))
                 .addAnimation("tail", channel(AnimationChannel.Targets.ROTATION,
                         key(0.0F, rot(0.0F, 0.0F)),
@@ -82,9 +82,9 @@ public class CapivaraRenderer extends MobRenderer<CapivaraMob, QuadrupedVohasarM
                 .addAnimation("right_hind_leg", legSwing(-23.0F))
                 .addAnimation("body", channel(AnimationChannel.Targets.POSITION,
                         key(0.0F, pos(0.0F, 0.0F)),
-                        key(0.125F, pos(0.0F, 0.15F)),
+                        key(0.125F, pos(0.0F, 0.2F)),
                         key(0.25F, pos(0.0F, 0.0F)),
-                        key(0.375F, pos(0.0F, 0.15F)),
+                        key(0.375F, pos(0.0F, 0.2F)),
                         key(0.5F, pos(0.0F, 0.0F))))
                 .build();
     }
@@ -94,7 +94,7 @@ public class CapivaraRenderer extends MobRenderer<CapivaraMob, QuadrupedVohasarM
         return AnimationDefinition.Builder.withLength(0.35F)
                 .addAnimation("body", channel(AnimationChannel.Targets.POSITION,
                         key(0.0F, pos(0.0F, 0.0F)),
-                        key(0.35F, pos(0.0F, -1.0F))))
+                        key(0.35F, pos(0.0F, -1.3F))))
                 .addAnimation("body", channel(AnimationChannel.Targets.ROTATION,
                         key(0.0F, rot(0.0F, 0.0F)),
                         key(0.35F, rot(-20.0F, 0.0F))))
