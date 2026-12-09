@@ -851,5 +851,59 @@
     },
     "done": true
   },
+  "vohasarpro:recipes/combat/vohassaryte_boots": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/tools/vohassaryte_shovel": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/combat/vohassaryte_leggings": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/combat/vohassaryte_chestplate": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/tools/vohassaryte_pickaxe": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/combat/vohassaryte_helmet": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/tools/vohassaryte_sword": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/tools/vohassaryte_hoe": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
+  "vohasarpro:recipes/tools/vohassaryte_axe": {
+    "criteria": {
+      "has_vohasarite": "2026-12-09 20:07:06 -0300"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }
