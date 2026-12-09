@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.galak.vohasar.Vohasar;
 import net.galak.vohasar.entity.custom.AraraMob;
+import net.galak.vohasar.entity.custom.BotoMob;
 import net.galak.vohasar.entity.custom.CapivaraMob;
 import net.galak.vohasar.entity.custom.CurupiraMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
@@ -12,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -49,6 +51,9 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<AraraMob>> ARARA =
             define("arara", AraraMob::new, AraraMob.SPEC);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BotoMob>> BOTO =
+            define("boto", BotoMob::new, BotoMob.SPEC);
 
     private ModEntities() {
     }
@@ -94,6 +99,10 @@ public final class ModEntities {
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ARARA.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // Water branch: the dolphin-like rule, which keeps the spawn inside the top 13 blocks of water.
+        event.register(BOTO.get(), SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

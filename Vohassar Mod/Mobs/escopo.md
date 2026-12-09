@@ -1,11 +1,11 @@
 ---
 tipo: plano
 status: em-andamento
-atualizado: 2026-12-06
-etapa-atual: "fases 0 a 4 concluídas; fase 5 (Boto) é a próxima"
+atualizado: 2026-12-09
+etapa-atual: "fases 0 a 5 concluídas; fase 6 (Mapinguari) é a próxima"
 ---
 
-> [!INFO] Escopo da área de mobs: 5 dos 8 mobs planejados não existem no código. A capivara está em [[Mobs/capivara]], e Tupã-Raiv e Curupira em `TupaRaivMob`/`CurupiraMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
+> [!INFO] Escopo da área de mobs: 3 dos 8 mobs planejados não existem no código (mapinguari, guardião e mico-leão-dourado); capivara, arara, Tupã-Raiv, Curupira e boto já existem. A capivara está em [[Mobs/capivara]], e Tupã-Raiv e Curupira em `TupaRaivMob`/`CurupiraMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
 
 # Vohasar — Plano Unificado de Mobs (Hostis + Passivos)
 
@@ -401,7 +401,7 @@ A ordem antiga era "todos os hostis, depois todos os passivos". A nova é **base
 - [x] **2. Tupã-Raiv completo** — valida o ramo hostil e o rig humanoide: registro, atributos, IA, efeito elétrico, loot, datagen, testes. — **feito (§13.5)**
 - [x] **3. Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`. — **feito (§13.6)**
 - [x] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná. — **feito (§13.7)**
-- [ ] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração.
+- [x] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração. — **feito (§13.8)**
 - [ ] **6. Mapinguari** — tanque, rig próprio, letargia.
 - [ ] **7. Guardião** — mini-boss: ciclo de efeitos e pausas via `SPEC`, sem adds.
 - [ ] **8. Mico-leão-dourado** — opcional, reaproveitando o rig da capivara.
@@ -489,7 +489,6 @@ Verificação executada nesta ordem: `./gradlew compileJava` (OK), `./gradlew ru
 
 ### 13.3 O que ainda não está feito (capivara)
 
-- **Seguir o líder do rebanho**: a §4.2 pede "segue o líder a curta distância", mas a base só traz `FollowParentGoal` (filhote → adulto) e `TemptGoal` (jogador). Falta um goal de rebanho; o grupo de 3–5 hoje é só o spawn.
 - **`eat` e reação à troca** (§6): ainda faltam — `eat` precisa de um goal de pastar que o dispare, e a reação à troca de um gancho em `barter(...)`; `idle`, `walk` e `sit` já estão keyframed.
 - **Verificação visual**: `runClient` nunca rodado — capivara adulta, filhote encolhido, sentar e troca não foram vistos em jogo.
 - **Sons e pelagens próprios** (fase 9): fora do escopo das fases 0–1.
@@ -579,3 +578,27 @@ Ajuste depois da fase: o poleiro quase nunca começava — exigia `onGround()` d
 Correção depois da fase: a arara **não voava** — só andava, e por isso nunca chegava ao topo de um tronco. O `FlyingMoveControl` estava lá, mas `createNavigation()` continuava devolvendo o `GroundPathNavigation` de `PathfinderMob`: caminho de solo não sobe nem aceita o alvo aéreo de `WaterAvoidingRandomFlyingGoal`, então `moveTo` voltava vazio e `PerchOnLogGoal` terminava no primeiro tick. A navegação passou a ser `FlyingPathNavigation` (a configuração do `Parrot` vanilla), o `WaterAvoidingRandomStrollGoal` da base é removido para a ave não preferir andar, e `arara_flies_to_an_air_target` confere a subida até um alvo 15 blocos acima. A ave também estava grande: a hitbox caiu de 0,5 × 0,9 para **0,4 × 0,7** e o `AraraRenderer` escala o rig de 17 unidades por `0,7 × 16 / 17`, para o desenho medir os mesmos 0,7 blocos.
 
 Correção depois da fase: colocar o ovo da arara derrubava o jogo com `IllegalArgumentException: Can't find attribute minecraft:generic.flying_speed`. A causa era o `AttributeProfile.toSupplier()`, que monta uma lista fechada de atributos e não incluía `FLYING_SPEED` — `Mob.createMobAttributes()` não o traz (o vanilla o adiciona por mob voador) e o `FlyingMoveControl` o lê no ar. O atributo passou a ser registrado com a mesma velocidade do `SPEC`, e `every_mob_declares_flying_speed` passou a cobrir a classe inteira do erro para qualquer mob novo.
+
+### 13.8 Fase 5 — Boto (aquático)
+
+Nota da mecânica: [[Mobs/boto|boto]].
+
+| Item do plano | Onde está | Conferência |
+|---|---|---|
+| Ramo aquático com `AbstractVohasarWaterAnimal` (§2.3) | `BotoMob extends AbstractVohasarWaterAnimal` | `every_mob_spawns_with_declared_attributes` e `every_passive_mob_has_no_combat_goals` (o teste já aceita o ramo aquático) |
+| Stats da §3: 14 vida / 0 dano / 0 armadura / 0 dureza / 250‰ / follow 16 / XP 2 / `WATER_CREATURE` | `BotoMob.SPEC`, hitbox 0,8 × 0,5 | `every_mob_spawns_with_declared_attributes` |
+| Ar limitado e superfície (§4.2, §8.4) | `BotoMob.getMaxAirSupply` (1200 t) + `SurfaceForAirGoal` | `boto_air_drains_under_water` e `boto_breathes_at_surface`; `boto_stranded_on_land_loses_air` fixa o encalhe |
+| Natação | `RandomSwimmingGoal` + `SmoothSwimmingMoveControl`/`WaterBoundPathNavigation` da base | sem teste de movimento; verificação em jogo pendente |
+| Loot vazio, porém registrado (§5) | `ModEntityLootTableProvider` | `runData` gerou `loot_table/entities/boto.json` |
+| Registro, ovo de spawn e aba | `ModEntities.BOTO`, `ModItems.BOTO_SPAWN_EGG`, `ModCreativeModeTabs` | `registryIdsAreStable` com `boto_spawn_egg` |
+| Tag por ramo | `ModEntityTagProvider` | `passive_mobs.json` lista o boto |
+| Spawn natural em rio | `ModDatapackProvider` (`spawn_boto`, weight 8, 1–2) e `ModEntities.registerSpawnPlacements` | `runData` gerou o biome modifier; regra `IN_WATER` |
+| Curiosidade (§4.2): acompanhar jogador e barco a curta distância | `entity/ai/CuriousSwimmerGoal` (16 blocos de busca, para a 3, só alvo com os pés na água) | `boto_is_curious_about_players_and_boats` |
+| Salto ocasional (§4.2, §6) | `entity/ai/LeapOutOfWaterGoal` (salto do golfinho, 1 em 200 ticks, céu limpo na frente) + animação `jump`, aberta pela flag `BotoMob.isLeaping()` só com o empurrão do salto | `boto_leaps_out_of_water` e `boto_jump_pose_needs_the_leap_impulse` |
+| Rig, animações e textura | `BotoModel`, `BotoAnimations` (`swim`, `surface`, `jump`), `BotoRenderer`, `textures/entity/boto.png` 64×64 | `ModelGeometryTest` cobre o rig; `runClient` não rodado |
+
+Mudança de implementação: o ar do boto não podia vir de `WaterAnimal` — a base fixa o ar em 300 dentro da água (peixe não afoga) e o gasta em terra. O `BotoMob` usa `getMaxAirSupply` próprio e deixa o gancho de respiração do NeoForge cuidar do ar dentro da água; fora dela o `handleAirSupply` devolve a conta à base, então o ar cai 1/tick. O goal e a conta do ar consultam o fluido pela posição do mundo, e não por `isEyeInFluid`/`isInWaterOrBubble`: esses leem o cache que a entidade só preenche no próprio tick.
+
+Revisão depois da fase: o `TryFindWaterGoal` saiu — `WaterBoundPathNavigation` só monta caminho em água (`allowBreaching` é do tipo golfinho) e o `SmoothSwimmingMoveControl` só move com caminho ativo, então o goal nunca tirava o boto da terra e só ocupava a lista. **O boto encalhado não volta sozinho**: perde 1 tick de ar por tick e depende do jogador. `SurfaceForAirGoal` também perdeu o repath por contador (repete quando `navigation.isDone()`) e a checagem `isInWater()` duplicada. `capybara_follows_the_herd_leader` passou a perguntar ao goal em vez de exigir caminhada: o nível de teste nem sempre dá caminho de solo, o que deixava o teste instável.
+
+Verificação: `./gradlew compileJava` OK, `./gradlew runData` OK (loot table do boto, tag de passivos, modelo do ovo e `spawn_boto`), `./gradlew test` OK (`ModelGeometryTest` e `GeneratedAssetsTest`) e `./gradlew runGameTestServer` com **94 testes, todos passaram**. `runClient` não foi executado: rig, textura, `swim`/`surface` e a natação do boto não foram vistos em jogo.

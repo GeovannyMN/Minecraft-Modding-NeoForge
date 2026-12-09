@@ -13,6 +13,7 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.galak.vohasar.client.model.AraraModel;
+import net.galak.vohasar.client.model.BotoModel;
 import net.galak.vohasar.client.model.HumanoidVohasarModel;
 import net.galak.vohasar.client.model.QuadrupedVohasarModel;
 import net.minecraft.client.model.geom.PartPose;
@@ -60,6 +61,7 @@ class ModelGeometryTest {
     private static Map<String, LayerDefinition> rigsByTexture() {
         Map<String, LayerDefinition> rigs = new LinkedHashMap<>();
         rigs.put("arara", AraraModel.createBodyLayer());
+        rigs.put("boto", BotoModel.createBodyLayer());
         rigs.put("capivara", QuadrupedVohasarModel.createBodyLayer());
         rigs.put("curupira", HumanoidVohasarModel.createBodyLayer());
         rigs.put("tupa_raiv", HumanoidVohasarModel.createBodyLayer());

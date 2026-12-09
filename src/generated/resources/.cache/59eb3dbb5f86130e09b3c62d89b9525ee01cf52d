@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T18:24:17.0892672	Loot Tables
+// 1.21.1	2026-12-08T22:21:03.4587898	Loot Tables
 fd2334f95a8b5a7c35c46fea3e664f8cd83d4976 data/vohasarpro/loot_table/blocks/cassavas.json
 eb4aa3a7ffaa67f84551b2e6d9fcef7ee52c7947 data/vohasarpro/loot_table/blocks/magical_block.json
 f465b87989e5d533297142e8575073ef6f2a0fa0 data/vohasarpro/loot_table/blocks/raw_vohasarite_block.json
@@ -24,6 +24,7 @@ b2ae5748bb91944bdcc3220b845be64c3a4f8611 data/vohasarpro/loot_table/blocks/vohas
 6d32f17c8e952c785b52891f916687d8e83dcf15 data/vohasarpro/loot_table/blocks/vohasar_planks.json
 0d475780282d74670f9ed15dc841ada204985c8f data/vohasarpro/loot_table/blocks/vohasar_sapling.json
 5d3a28cd019b6dbfdddc1793e09282d0db867418 data/vohasarpro/loot_table/entities/arara.json
+ebb1d20f400da2c48ca989f45c291f05b9363c93 data/vohasarpro/loot_table/entities/boto.json
 dad2afc2e8fa6bb343bbb2308e7827e2766763fc data/vohasarpro/loot_table/entities/capivara.json
 7e432ee4a81e257bea018281953016627b9fe17e data/vohasarpro/loot_table/entities/curupira.json
 f6b96c22dccc9f53f2b80a0d84eccffb7e0819b2 data/vohasarpro/loot_table/entities/tupa_raiv.json

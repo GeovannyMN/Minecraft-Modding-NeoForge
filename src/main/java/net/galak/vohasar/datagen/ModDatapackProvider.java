@@ -48,6 +48,12 @@ public class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
                 BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(rivers,
                         new MobSpawnSettings.SpawnerData(ModEntities.CAPIVARA.get(), 10, 3, 5)));
 
+        context.register(
+                ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS,
+                        ResourceLocation.fromNamespaceAndPath(Vohasar.MOD_ID, "spawn_boto")),
+                BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(rivers,
+                        new MobSpawnSettings.SpawnerData(ModEntities.BOTO.get(), 8, 1, 2)));
+
         HolderSet.Named<Biome> jungles = context.lookup(Registries.BIOME).getOrThrow(BiomeTags.IS_JUNGLE);
         context.register(
                 ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS,

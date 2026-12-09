@@ -2,7 +2,7 @@
 tipo: mecanica
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-05
+atualizado: 2026-12-09
 ---
 # Capivara
 
@@ -24,6 +24,7 @@ Animal passivo, o primeiro mob do mod.
 
 Comportamentos:
 
+- **Rebanho:** com `FollowHerdLeaderGoal`, segue o adulto mais antigo do grupo (o de menor id) e para a 3 blocos dele; o líder não tem ninguém a seguir, então o grupo se junta em volta dele. O goal e o descanso dividem a prioridade 4, com o rebanho adicionado antes: andar vence sentar enquanto o grupo está separado, e a tentação com comida (prioridade 4, adicionada antes dos dois) continua vencendo.
 - **Descanso:** com `RestWhenAloneGoal`, senta quando nenhum jogador está a até 8 blocos; levanta ao levar dano.
 - **Reprodução:** `sweet_potato` e `cassava` são comida; filhote é sempre capivara.
 - **Escambo:** oferecer `raw_vohasarite` consome o item e devolve `vohasarite` em **30%** das vezes, com recarga de 2400 ticks (2 min) e sons de aldeão.
@@ -33,7 +34,8 @@ Comportamentos:
 
 | Arquivo | Papel |
 |---|---|
-| `src/main/java/net/galak/vohasar/entity/custom/CapivaraMob.java` | `SPEC`, descanso, reprodução, escambo |
+| `src/main/java/net/galak/vohasar/entity/custom/CapivaraMob.java` | `SPEC`, rebanho, descanso, reprodução, escambo |
+| `src/main/java/net/galak/vohasar/entity/ai/FollowHerdLeaderGoal.java` | goal de rebanho |
 | `src/main/java/net/galak/vohasar/entity/ai/RestWhenAloneGoal.java` | goal de descanso |
 | `src/main/java/net/galak/vohasar/entity/ModEntities.java` | registro, atributos, spawn placement |
 | `src/main/java/net/galak/vohasar/datagen/ModDatapackProvider.java` | biome modifier `spawn_capivara` |
@@ -42,10 +44,9 @@ Comportamentos:
 
 ## Como verificar
 
-1. `./gradlew runGameTestServer` — `EntityGameTests` cobre registro, atributos e escambo.
-2. No jogo: `/summon vohasarpro:capivara`, afastar-se e ver sentar, alimentar com raiz para reproduzir, oferecer minério bruto várias vezes para medir os 30%.
+1. `./gradlew runGameTestServer` — `EntityGameTests` cobre registro, atributos, escambo e rebanho: `capybara_follows_the_herd_leader` spawna duas capivaras a 8 blocos e pergunta ao goal — a mais velha não segue ninguém, a mais nova a 8 blocos quer seguir e, colada na líder, larga a ideia. O andar em si ficou fora do teste: caminhar no nível de teste depende de chão e caminho que ele nem sempre dá.
+2. No jogo: `/summon vohasarpro:capivara` duas vezes, afastar uma da outra e ver a mais nova andar até a mais velha; afastar-se do grupo e ver sentar; alimentar com raiz para reproduzir; oferecer minério bruto várias vezes para medir os 30%.
 
 ## Pendências
 
-- Comportamento de rebanho: o plano pede seguir o líder, mas só existem `FollowParentGoal` e `TemptGoal`; o grupo de 3–5 hoje é só o tamanho do spawn.
 - Escambo: `capybara_barter_roll_is_within_range` fixa 1000 rolagens semeadas em 270–330, mas o caminho real (consumo da oferta, cooldown, sons) não tem teste.

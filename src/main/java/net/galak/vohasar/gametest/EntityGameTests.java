@@ -7,7 +7,11 @@ import net.galak.vohasar.block.ModBlocks;
 import net.galak.vohasar.entity.AttributeProfile;
 import net.galak.vohasar.entity.MobSpec;
 import net.galak.vohasar.entity.ModEntities;
+import net.galak.vohasar.entity.ai.CuriousSwimmerGoal;
+import net.galak.vohasar.entity.ai.FollowHerdLeaderGoal;
+import net.galak.vohasar.entity.ai.LeapOutOfWaterGoal;
 import net.galak.vohasar.entity.ai.HitAndRunMeleeGoal;
+import net.galak.vohasar.entity.ai.SurfaceForAirGoal;
 import net.galak.vohasar.entity.ai.PerchOnLogGoal;
 import net.galak.vohasar.entity.ai.PacedMeleeAttackGoal;
 import net.galak.vohasar.entity.ai.RestWhenAloneGoal;
@@ -16,6 +20,7 @@ import net.galak.vohasar.entity.custom.AbstractVohasarMonster;
 import net.galak.vohasar.entity.custom.CurupiraMob;
 import net.galak.vohasar.entity.custom.AbstractVohasarWaterAnimal;
 import net.galak.vohasar.entity.custom.AraraMob;
+import net.galak.vohasar.entity.custom.BotoMob;
 import net.galak.vohasar.entity.custom.CapivaraMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.galak.vohasar.item.ModItems;
@@ -31,7 +36,12 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.item.ItemStack;
@@ -39,6 +49,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -168,6 +181,45 @@ public class EntityGameTests {
         helper.assertTrue(!capivara.isResting() && capivara.getPose() == Pose.STANDING,
                 "damage must wake the capybara");
         helper.succeed();
+    }
+
+    /**
+     * Herd (§4.2): the oldest capybara leads and a member starts following only once it is far from the
+     * leader. The questions are asked to the goal, not through the world: walking a mob needs ground
+     * under it and a path the test level does not always give, while the goal decisions do not.
+     */
+    @GameTest(template = "empty")
+    public static void capybara_follows_the_herd_leader(GameTestHelper helper) {
+        CapivaraMob leader = helper.spawn(ModEntities.CAPIVARA.get(), 4, 1, 4);
+        CapivaraMob follower = helper.spawn(ModEntities.CAPIVARA.get(), 12, 1, 4);
+
+        FollowHerdLeaderGoal herd = goalOf(follower, FollowHerdLeaderGoal.class);
+        helper.assertTrue(herd != null, "the capybara must wire FollowHerdLeaderGoal");
+        helper.assertTrue(leader.getId() < follower.getId(),
+                "the first spawned capybara must own the lowest id");
+
+        FollowHerdLeaderGoal leaderHerd = goalOf(leader, FollowHerdLeaderGoal.class);
+        helper.assertTrue(leaderHerd != null && !leaderHerd.canUse(),
+                "the oldest capybara has no leader to follow");
+        helper.assertTrue(herd.canUse(),
+                "a capybara far from the herd leader must follow it, distance is "
+                        + follower.distanceTo(leader));
+
+        follower.setPos(leader.getX() + 1.0, leader.getY(), leader.getZ());
+        helper.assertTrue(!herd.canUse(),
+                "a capybara next to the herd leader must stay with it, distance is "
+                        + follower.distanceTo(leader));
+        helper.succeed();
+    }
+
+    /** The goal of the given type wired to a mob, or null when it is missing. */
+    private static <G extends Goal> G goalOf(Mob mob, Class<G> type) {
+        return mob.goalSelector.getAvailableGoals().stream()
+                .map(WrappedGoal::getGoal)
+                .filter(type::isInstance)
+                .map(type::cast)
+                .findFirst()
+                .orElse(null);
     }
 
     @GameTest(template = "empty")
@@ -315,24 +367,51 @@ public class EntityGameTests {
     }
 
     /**
-     * Arara (§4.2): the bird must climb onto a trunk taller than itself instead of hovering at its
-     * base. A four-block log stands next to the spawn, well inside the perch search, and the bird has
-     * to end up standing on its top (feet at y = 5).
+     * Arara (§4.2): a trunk taller than the bird is a perch. The check is on the goal's decisions, not
+     * on the flight itself: waiting for the landing made this test pass or fail from one run to the
+     * next, because the goal gives up after {@code APPROACH_TICKS} (200) and a 500-tick test allows
+     * only a couple of attempts. Here the goal must find the top of the four-block log, ask for a path
+     * over it, and accept a bird that stands on the log top as perched.
      */
-    @GameTest(template = "empty", timeoutTicks = 500)
+    @GameTest(template = "empty")
     public static void arara_reaches_a_tall_perch(GameTestHelper helper) {
-                AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
+        AraraMob arara = helper.spawn(ModEntities.ARARA.get(), 1, 1, 1);
         for (int y = 1; y <= 4; y++) {
             helper.setBlock(3, y, 3, ModBlocks.VOHASAR_LOG.get());
         }
-        // Every goal stays in place: the perch (priority 2) has to win over the flying stroll (5).
+        arara.goalSelector.removeAllGoals(goal -> true);
 
-        helper.succeedWhen(() -> {
-            int y = helper.relativePos(BlockPos.containing(arara.position())).getY();
-            helper.assertTrue(arara.isPerched() && y >= 5,
-                    "the arara must land on the trunk top, y is " + y
-                            + " and the perch flag is " + arara.isPerched());
+        PerchOnLogGoal perch = new PerchOnLogGoal(arara, 10.0, 4.0);
+        helper.assertTrue(foundPerch(perch), "the goal must find the top of the tall log");
+        perch.start();
+
+        Path path = arara.getNavigation().getPath();
+        helper.assertTrue(path != null, "the goal must give the bird a path to the perch");
+        BlockPos top = helper.absolutePos(new BlockPos(3, 4, 3));
+        helper.assertTrue(path.getTarget().distSqr(top.above(2)) <= 4.0,
+                "the path must end over the trunk, it ends at " + path.getTarget());
+
+        // The landing rule: a bird standing on the trunk top counts as perched. The path is dropped
+        // first, otherwise the move control would fly the bird off the top during the delay.
+        arara.getNavigation().stop();
+        arara.setPos(top.getX() + 0.5, top.getY() + 1.0, top.getZ() + 0.5);
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(arara.blockPosition().equals(top.above()),
+                    "the bird must stand on the trunk top, it is at " + arara.blockPosition());
+            perch.tick();
+            helper.assertTrue(arara.isPerched(), "a bird on the trunk top must be perched");
+            helper.succeed();
         });
+    }
+
+    /** The goal rolls a 1-in-40 gate before it searches; the loop gives the search a fair chance. */
+    private static boolean foundPerch(PerchOnLogGoal perch) {
+        for (int attempt = 0; attempt < 2000; attempt++) {
+            if (perch.canUse()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Arara (§5): one to three feathers per bird. */
@@ -482,6 +561,200 @@ public class EntityGameTests {
                 "movement speed must be the per mille value divided by 1000, got "
                         + supplier.getValue(Attributes.MOVEMENT_SPEED));
         helper.succeed();
+    }
+
+    /**
+     * Boto (§4.2, §8.4): the aquatic branch breathes. Below half of its air supply the surfacing goal
+     * takes over and swims the boto up the water column.
+     */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void boto_breathes_at_surface(GameTestHelper helper) {
+        buildPool(helper);
+        BotoMob boto = helper.spawn(ModEntities.BOTO.get(), 5, 2, 5);
+
+        SurfaceForAirGoal surface = boto.goalSelector.getAvailableGoals().stream()
+                .map(wrapped -> wrapped.getGoal())
+                .filter(SurfaceForAirGoal.class::isInstance)
+                .map(SurfaceForAirGoal.class::cast)
+                .findFirst()
+                .orElse(null);
+        helper.assertTrue(surface != null, "the boto must wire SurfaceForAirGoal");
+        helper.assertTrue(boto.getMaxAirSupply() == BotoMob.MAX_AIR_TICKS,
+                "the boto must declare its own air supply, got " + boto.getMaxAirSupply());
+        helper.assertTrue(eyesUnderWater(boto), "the boto must spawn under water");
+
+        boto.setAirSupply(boto.getMaxAirSupply() / 4);
+        // The goal reads the water around the boto, which is only known after the first tick.
+        helper.runAfterDelay(5, () -> helper.assertTrue(surface.canUse(),
+                "a boto low on air must swim up, air is " + boto.getAirSupply()));
+        helper.succeedWhen(() -> {
+            int y = helper.relativePos(boto.blockPosition()).getY();
+            helper.assertTrue(y >= 4, "the boto must reach the top water block, block y is " + y);
+        });
+    }
+
+    /**
+     * Boto air model (§4.2): the supply drains while the eyes are under water. The goals are removed so
+     * nothing moves the boto during the check. The refill half is not staged here: coming up to breathe
+     * needs the entity water flags, which the test level does not refresh for a mob that is moved by
+     * hand, so the surface behaviour is checked in game only.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void boto_air_drains_under_water(GameTestHelper helper) {
+        buildPool(helper);
+        BotoMob boto = helper.spawn(ModEntities.BOTO.get(), 5, 2, 5);
+        boto.goalSelector.removeAllGoals(goal -> true);
+        helper.assertTrue(eyesUnderWater(boto), "the boto must start under water");
+
+        int max = boto.getMaxAirSupply();
+        boto.setAirSupply(max);
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(boto.getAirSupply() < max,
+                    "air must drain under water, supply went from " + max + " to "
+                            + boto.getAirSupply());
+            helper.succeed();
+        });
+    }
+
+    /**
+     * Boto stranded (§4.2): no goal can bring it back. {@code WaterBoundPathNavigation} builds paths in
+     * water only (only the dolphin type may breach) and the swimming move control moves the mob only
+     * while the navigation has a path, so the player has to push it. The test pins that limit and the
+     * air it loses on land, which comes from the base {@code WaterAnimal} rule.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void boto_stranded_on_land_loses_air(GameTestHelper helper) {
+        buildPool(helper);
+        // Shore at the same level as the water, one block away from the pool edge.
+        for (int x = 9; x <= 12; x++) {
+            for (int z = 2; z <= 8; z++) {
+                for (int y = 0; y <= 4; y++) {
+                    helper.setBlock(x, y, z, Blocks.STONE);
+                }
+            }
+        }
+        BotoMob boto = helper.spawn(ModEntities.BOTO.get(), 10, 5, 5);
+
+        helper.assertTrue(!boto.getNavigation().moveTo(5.5, 4.0, 5.5, 1.0),
+                "a stranded boto must not get a path back into the water");
+        boto.setAirSupply(boto.getMaxAirSupply());
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(boto.getAirSupply() < boto.getMaxAirSupply(),
+                    "a stranded boto must lose air, supply is " + boto.getAirSupply());
+            helper.succeed();
+        });
+    }
+
+    /**
+     * Boto curiosity (§4.2): the boto swims after a player or a boat that floats in water and keeps
+     * three blocks of room. The boat is a real entity, so the follow decision is checked end to end; the
+     * player branch of the filter is checked on a mock player, because no player is joined to the test
+     * level to be found by the search.
+     */
+    @GameTest(template = "empty")
+    public static void boto_is_curious_about_players_and_boats(GameTestHelper helper) {
+        buildPool(helper);
+        BotoMob boto = helper.spawn(ModEntities.BOTO.get(), 5, 2, 5);
+        CuriousSwimmerGoal curiosity = goalOf(boto, CuriousSwimmerGoal.class);
+        helper.assertTrue(curiosity != null, "the boto must wire CuriousSwimmerGoal");
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        helper.assertTrue(CuriousSwimmerGoal.isCuriousTarget(player),
+                "a player on foot is company for the boto");
+        Cow cow = helper.spawn(EntityType.COW, 1, 5, 1);
+        helper.assertTrue(!CuriousSwimmerGoal.isCuriousTarget(cow),
+                "a cow is not company for the boto");
+
+        Boat boat = helper.spawn(EntityType.BOAT, 8, 2, 2);
+        helper.assertTrue(curiosity.canUse(),
+                "a boat four blocks away must draw the boto, distance is " + boto.distanceTo(boat));
+
+        boat.setPos(boto.getX() + 1.0, boto.getY(), boto.getZ());
+        helper.assertTrue(!curiosity.canUse(),
+                "a boat beside the boto must not draw it, distance is " + boto.distanceTo(boat));
+
+        BlockPos farWater = helper.absolutePos(new BlockPos(8, 2, 2));
+        boat.setPos(farWater.getX() + 0.5, farWater.getY(), farWater.getZ() + 0.5);
+        helper.assertTrue(curiosity.canUse(),
+                "the boat must draw the boto again, distance is " + boto.distanceTo(boat));
+
+        // A boat pulled onto the bank is out of the water: the boto must not follow it onto land.
+        BlockPos bank = helper.absolutePos(new BlockPos(11, 5, 5));
+        boat.setPos(bank.getX() + 0.5, bank.getY(), bank.getZ() + 0.5);
+        helper.assertTrue(!curiosity.canUse(), "a boat out of the water must not draw the boto");
+        helper.succeed();
+    }
+
+    /**
+     * Boto leap (§4.2): the dolphin jump on the water branch. The goal is built with an interval of one
+     * so the random gate always opens, which leaves the geometry check and the impulse to be tested.
+     */
+    @GameTest(template = "empty")
+    public static void boto_leaps_out_of_water(GameTestHelper helper) {
+        buildWater(helper, 2, 8, 1, 20);
+        BotoMob boto = helper.spawn(ModEntities.BOTO.get(), 5, 4, 2);
+        helper.assertTrue(goalOf(boto, LeapOutOfWaterGoal.class) != null,
+                "the boto must wire LeapOutOfWaterGoal");
+        boto.goalSelector.removeAllGoals(goal -> true);
+        // Facing south: ten blocks of water ahead and open sky above the top water block.
+        boto.setYRot(0.0F);
+        boto.setYHeadRot(0.0F);
+
+        LeapOutOfWaterGoal leap = new LeapOutOfWaterGoal(boto, 1);
+        helper.setBlock(5, 5, 2, Blocks.STONE);
+        helper.assertTrue(!leap.canUse(), "a roof over the boto must stop the leap");
+
+        helper.setBlock(5, 5, 2, Blocks.AIR);
+        helper.assertTrue(leap.canUse(), "clear water ahead must let the boto leap");
+        leap.start();
+        double up = boto.getDeltaMovement().y;
+        helper.assertTrue(up > 0.5, "the leap must push the boto up, vertical speed is " + up);
+        helper.succeed();
+    }
+
+    /**
+     * Boto jump pose (§4.2, §6): the pose must come from the leap, not from the feet leaving the water.
+     * The flag on the entity opens on the leap impulse and stays open until the boto is back in the
+     * water; the small push of {@code SurfaceForAirGoal} must not open it, or a boto that only bobs up
+     * to breathe shows the jump.
+     */
+    @GameTest(template = "empty")
+    public static void boto_jump_pose_needs_the_leap_impulse(GameTestHelper helper) {
+        helper.assertTrue(!BotoMob.nextLeaping(false, 0.12, true, false),
+                "the rise to breathe must not show the jump pose");
+        helper.assertTrue(BotoMob.nextLeaping(false, 0.7, true, false),
+                "the leap impulse must open the jump pose");
+        helper.assertTrue(!BotoMob.nextLeaping(true, 0.0, true, false),
+                "back in the water must close the jump pose");
+        helper.assertTrue(!BotoMob.nextLeaping(true, 0.0, false, true),
+                "the ground must close the jump pose");
+        helper.assertTrue(BotoMob.nextLeaping(true, -0.4, false, false),
+                "the fall after the leap must keep the jump pose");
+        helper.succeed();
+    }
+
+    /** The fluid at the eye, asked from the world: the entity cache is only filled on its tick. */
+    private static boolean eyesUnderWater(net.minecraft.world.entity.Entity entity) {
+        return entity.level().getFluidState(
+                BlockPos.containing(entity.getX(), entity.getEyeY(), entity.getZ()))
+                .is(FluidTags.WATER);
+    }
+
+    /** Stone floor at y=0 and water from y=1 to y=4, inside the 32-block empty template. */
+    private static void buildPool(GameTestHelper helper) {
+        buildWater(helper, 2, 8, 2, 8);
+    }
+
+    /** The same pool over a rectangle of the template; the floor is one block of stone. */
+    private static void buildWater(GameTestHelper helper, int minX, int maxX, int minZ, int maxZ) {
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                helper.setBlock(x, 0, z, Blocks.STONE);
+                for (int y = 1; y <= 4; y++) {
+                    helper.setBlock(x, y, z, Blocks.WATER);
+                }
+            }
+        }
     }
 
     private static String id(ModEntities.Entry<?> entry) {

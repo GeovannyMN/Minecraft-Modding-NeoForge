@@ -2,7 +2,7 @@
 tipo: mecanica
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 # Arara
 
@@ -50,12 +50,12 @@ Comportamentos:
 
 ## Como verificar
 
-1. `./gradlew runGameTestServer` — `arara_is_tamed_with_guarana` (comida, domesticação e cooldown do ombro), `arara_perches_on_mod_wood` (coloca um `vohasar_log` ao lado, confirma que a busca acha o poleiro e que a flag de decolagem limpa o estado), `arara_flies_to_an_air_target` (limpa os goals, manda a navegação a um alvo 15 blocos acima e exige que y suba em 20 ticks — com navegação de solo o `moveTo` falhava), `arara_reaches_a_tall_perch` (levanta um tronco de quatro blocos ao lado, mantém **todos** os goals ativos e exige a ave **pousada** no topo dele em 500 ticks — sem o alvo acima do tronco ela subia e caía sem pousar), `arara_ignores_fall_damage` (derruba a ave de 15 blocos e exige vida cheia), `arara_lands_when_the_flight_ends` (corta o caminho com a ave ainda no ar, sem goals, e exige que ela chegue ao chão — um controle que paira não passa), `arara_drops_feathers` (1–3 penas) e `every_passive_mob_has_no_combat_goals` (dano 0 e nenhum goal de ataque).
+1. `./gradlew runGameTestServer` — `arara_is_tamed_with_guarana` (comida, domesticação e cooldown do ombro), `arara_perches_on_mod_wood` (coloca um `vohasar_log` ao lado, confirma que a busca acha o poleiro e que a flag de decolagem limpa o estado), `arara_flies_to_an_air_target` (limpa os goals, manda a navegação a um alvo 15 blocos acima e exige que y suba em 20 ticks — com navegação de solo o `moveTo` falhava), `arara_reaches_a_tall_perch` (levanta um tronco de quatro blocos ao lado, tira os outros goals do caminho e confere as decisões do goal: encontra o topo do tronco, pede um caminho sobre ele e trata como pousada a ave que está em cima do tronco — antes ele esperava o voo terminar em 500 ticks e falhava de vez em quando, porque o goal desiste depois de 200 ticks de aproximação), `arara_ignores_fall_damage` (derruba a ave de 15 blocos e exige vida cheia), `arara_lands_when_the_flight_ends` (corta o caminho com a ave ainda no ar, sem goals, e exige que ela chegue ao chão — um controle que paira não passa), `arara_drops_feathers` (1–3 penas) e `every_passive_mob_has_no_combat_goals` (dano 0 e nenhum goal de ataque).
 2. `./gradlew test` — `ModelGeometryTest` confere o rig da ave: nenhuma caixa pode dividir um plano de face com outra virada para o mesmo lado (o que pisca). O bico começa um pixel dentro da cabeça, as asas meio pixel dentro do corpo, a cauda um pixel dentro do corpo, e a cabeça tem a base no topo do corpo (y = 13) porque tem a mesma largura dele. O teste também falha se `textures/entity/` ganhar um `.png` sem rig cadastrado.
 3. No jogo: `/summon vohasarpro:arara`, ver o voo e o pouso em tronco, correr perto para ela decolar, domesticar com guaraná e clicar com a mão vazia para ir ao ombro.
 
 ## Pendências
 
-- O ombro não é testado em movimento: só a domesticação e a flag. O voo e o pouso em tronco agora têm teste (`arara_flies_to_an_air_target`, `arara_reaches_a_tall_perch`).
+- O ombro não é testado em movimento: só a domesticação e a flag. O voo tem teste (`arara_flies_to_an_air_target`); o pouso em tronco é testado pelas decisões do goal (`arara_reaches_a_tall_perch`), e o voo até o topo do tronco só se confere em jogo.
 - A animação `eat` do orçamento da §6 não existe: nada a tocaria, já que a ave não tem estado de alimentação.
 - `runClient` nunca foi executado: voo, poleiro, rig, animações e textura não foram vistos em jogo.

@@ -4,6 +4,7 @@ import net.galak.vohasar.entity.AttributeProfile;
 import net.galak.vohasar.entity.BarteringMob;
 import net.galak.vohasar.entity.MobSpec;
 import net.galak.vohasar.entity.ModEntities;
+import net.galak.vohasar.entity.ai.FollowHerdLeaderGoal;
 import net.galak.vohasar.entity.ai.RestWhenAloneGoal;
 import net.galak.vohasar.item.ModItems;
 import net.minecraft.server.level.ServerLevel;
@@ -37,6 +38,8 @@ public class CapivaraMob extends AbstractVohasarAnimal implements BarteringMob {
 
     private static final int BARTER_COOLDOWN_TICKS = 2400;
     private static final double REST_PLAYER_RANGE = 8.0;
+    private static final double HERD_RANGE = 16.0;
+    private static final double HERD_SPEED = 1.1;
 
     private boolean resting;
     private long nextBarterTick;
@@ -52,9 +55,16 @@ public class CapivaraMob extends AbstractVohasarAnimal implements BarteringMob {
 
     // --- resting ---
 
+    /**
+     * Both extras sit at priority 4, with the herd goal first. {@code TemptGoal} is also 4 and was
+     * added earlier, so a player with food still leads the capybara; goals of equal priority cannot
+     * replace each other, so between the two extras the one added first wins while they overlap, and
+     * both beat the random stroll (5).
+     */
     @Override
     protected void addExtraGoals(GoalSelector goalSelector) {
-        goalSelector.addGoal(3, new RestWhenAloneGoal(this, REST_PLAYER_RANGE));
+        goalSelector.addGoal(4, new FollowHerdLeaderGoal(this, HERD_RANGE, HERD_SPEED));
+        goalSelector.addGoal(4, new RestWhenAloneGoal(this, REST_PLAYER_RANGE));
     }
 
     public boolean isResting() {

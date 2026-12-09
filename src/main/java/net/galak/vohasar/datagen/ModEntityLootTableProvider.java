@@ -36,8 +36,10 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
         // Hostile drop closed in phase 2 (§11): zero to two vohasarite per kill.
         this.add(ModEntities.TUPA_RAIV.get(), hostileDrop());
         this.add(ModEntities.CURUPIRA.get(), hostileDrop());
-        // Arara drops its feathers (§5).
-        this.add(ModEntities.ARARA.get(), featherDrop());
+                // Arara drops its feathers (§5).
+        this.add(ModEntities.ARARA.get(), featherDrop());
+        // The boto drops nothing, only XP (§5); the empty table still counts as declared.
+        this.add(ModEntities.BOTO.get(), LootTable.lootTable());
     }
 
     /** One to three feathers per bird (unified mob plan, §5). */

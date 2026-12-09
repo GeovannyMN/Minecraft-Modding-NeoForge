@@ -11,7 +11,7 @@ Painel derivado do frontmatter das notas. **Não escreva estado aqui**: marque o
 | Área | Central | O que cobre |
 |---|---|---|
 | Comidas e culturas | [[Comidas/00-comidas\|00-comidas]] | 7 comidas, culturas de mandioca e batata-doce, cozimento, receita do chocolate |
-| Mobs | [[Mobs/00-mobs\|00-mobs]] | hierarquia, capivara implementada, plano dos 8 mobs |
+| Mobs | [[Mobs/00-mobs\|00-mobs]] | hierarquia, fases 0–5 feitas (capivara, Tupã-Raiv, Curupira, Arara, Boto), Mapinguari é a próxima |
 | Itens | [[Itens/00-itens\|00-itens]] | vohasarite, Blink Wand, Chisel, ferramentas |
 | Equipamento | [[Equipamento/00-equipamento\|00-equipamento]] | armadura de vohassaryte; equipamento de mob em escopo |
 | Mundo | [[Mundo/00-mundo\|00-mundo]] | minérios e blocos, palmeira, decoração |

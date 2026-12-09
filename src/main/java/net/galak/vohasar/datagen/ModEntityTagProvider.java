@@ -29,6 +29,7 @@ public class ModEntityTagProvider extends EntityTypeTagsProvider {
                 .add(ModEntities.CURUPIRA.get());
         this.tag(ModTags.EntityTypes.PASSIVE_MOBS)
                 .add(ModEntities.CAPIVARA.get())
-                .add(ModEntities.ARARA.get());
+                .add(ModEntities.ARARA.get())
+                .add(ModEntities.BOTO.get());
     }
 }

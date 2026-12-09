@@ -35,6 +35,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.TUPA_RAIV_SPAWN_EGG);
                                 output.accept(ModItems.CURUPIRA_SPAWN_EGG);
                                 output.accept(ModItems.ARARA_SPAWN_EGG);
+                                output.accept(ModItems.BOTO_SPAWN_EGG);
 
                                 output.accept(ModItems.VOHASSARYTE_PICKAXE);
                                 output.accept(ModItems.VOHASSARYTE_AXE);
