@@ -2,7 +2,7 @@
 tipo: sistema
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 # Mobs
 
@@ -20,7 +20,8 @@ A hierarquia de entidades do mod e os mobs que a usam. Hoje existem **6 dos 8** 
 | [[Mobs/curupira\|curupira]] | em-andamento | bate e recua 4 blocos, Cegueira ao acertar, 90 de vida |
 | [[Mobs/arara\|arara]] | em-andamento | voa, empoleira em tronco, domestica com guaraná e vai ao ombro |
 | [[Mobs/boto\|boto]] | em-andamento | nada, ar limitado, sobe para respirar |
-| [[Mobs/mapinguari\|mapinguari]] | em-andamento | tanque lento, não é empurrado, Lentidão II ao acertar |
+| [[Mobs/mapinguari\|mapinguari]] | em-andamento | tanque lento, não é empurrado, golpe de 25 a cada 3 s com Lentidão II |
+| [[Mobs/plano-guardiao\|plano-guardiao]] | plano | 140 vida, 20 de dano a cada 2 s, ciclo de três efeitos |
 | [[Mobs/escopo#Etapas\|escopo]] | em-andamento | fases 0–6 concluídas; fase 7 (Guardião) é a próxima |
 | [[Mobs/escopo\|escopo]] | plano | os 8 mobs planejados, fases 0–9, riscos |
 
@@ -31,6 +32,7 @@ Capivara, Tupã-Raiv, Curupira, Arara, boto e Mapinguari existem ponta a ponta: 
 ## Decisões
 
 - [[Tecnico/decisoes-da-vault|Decisões da vault]] — nota central + notas curtas.
+- [[Mobs/golpe-do-mapinguari|Golpe do Mapinguari]] — por que 25 de dano a cada 3 s.
 
 ## Onde está no código
 

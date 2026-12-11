@@ -1,7 +1,7 @@
 ---
 tipo: referencia
 status: pronto
-atualizado: 2026-12-07
+atualizado: 2026-12-11
 ---
 # Testes
 
@@ -19,7 +19,7 @@ Catálogo do que verifica o mod e como rodar. Nenhum teste aqui substitui a veri
 
 ## Arquivos e testes
 
-**Gametests — 87 testes em 7 classes (`src/main/java/net/galak/vohasar/gametest/`):**
+**Gametests — 95 testes em 7 classes (`src/main/java/net/galak/vohasar/gametest/`):**
 
 | Classe | Cobre |
 |---|---|
@@ -27,7 +27,7 @@ Catálogo do que verifica o mod e como rodar. Nenhum teste aqui substitui a veri
 | `AchievementTabGameTests.java` | aba de conquistas: arquivo declarado, arquivo existente, capacidade |
 | `ArmorTagGameTests.java` | tags de armadura |
 | `BlockMiningGameTests.java` | mineração e drops de bloco |
-| `EntityGameTests.java` | entidade e atributos |
+| `EntityGameTests.java` | entidade e atributos: rebanho, hit-and-run, voo, respiração, knockback, cadência e efeitos de acerto de cada mob |
 | `ToolGameTests.java` | ferramentas e tier |
 | `VohasarLeavesGameTests.java` | folhas, decaimento e imunidade ao tick aleatório |
 

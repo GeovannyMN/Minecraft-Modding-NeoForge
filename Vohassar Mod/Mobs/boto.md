@@ -2,7 +2,7 @@
 tipo: mecanica
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 # Boto
 
@@ -50,13 +50,13 @@ Comportamentos:
 | `src/main/java/net/galak/vohasar/datagen/ModDatapackProvider.java` | biome modifier `spawn_boto` |
 | `src/main/java/net/galak/vohasar/datagen/ModEntityLootTableProvider.java` | loot table vazia |
 | `src/main/java/net/galak/vohasar/client/render/BotoRenderer.java`, `client/model/BotoModel.java`, `client/model/BotoAnimations.java` | render, rig e animações `swim`/`surface`/`jump` |
-| `src/main/resources/assets/vohasarpro/textures/entity/boto.png` | textura 64×64 pintada nos `texOffs` do rig |
+| `src/main/resources/assets/vohasarpro/textures/entity/boto.png` | textura 64×64 repintada nos `texOffs` do rig: rosa de boto-de-rio, dorso cinza-rosa salpicado, barriga clara e olho lateral |
 
 ## Como verificar
 
 1. `./gradlew runGameTestServer` — `EntityGameTests`: `boto_air_drains_under_water` (o ar cai debaixo d'água), `boto_breathes_at_surface` (goal ligado, ar baixo sobe, chega ao último bloco de água), `boto_stranded_on_land_loses_air` (numa laje ao lado da piscina, `moveTo` não acha caminho e o ar cai), `boto_is_curious_about_players_and_boats` (barco a 4 blocos puxa, barco colado não, barco na terra não, jogador a pé conta e vaca não) `boto_leaps_out_of_water` (teto barra o salto; água limpa na frente deixa e o empurrão vertical acontece) e `boto_jump_pose_needs_the_leap_impulse` (a subida de 0,12 para respirar não abre a pose `jump`, o empurrão de 0,7 abre, a água e o chão fecham e a queda mantém).
 2. `./gradlew test` — `ModelGeometryTest` cobre o rig `boto` e `GeneratedAssetsTest` cobre o ovo de spawn.
-3. No jogo: `/summon vohasarpro:boto` num rio, afastar-se e ver o boto subir para respirar; conferir vida, hitbox e categoria.
+3. No jogo: `/summon vohasarpro:boto` num rio, afastar-se e ver o boto subir para respirar; conferir vida, hitbox e categoria. Na arte, o corpo rosa de boto-de-rio com dorso salpicado, barriga clara, olho 2×2 com brilho nas laterais da cabeça, linha da boca no bico alongado e nadadeiras/cauda em rosa mais escuro.
 
 ## Pendências
 

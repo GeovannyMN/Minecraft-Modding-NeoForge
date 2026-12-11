@@ -2,13 +2,13 @@
 tipo: sistema
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-05
+atualizado: 2026-12-11
 ---
 # Client
 
 ## O que é
 
-Tudo que só existe no lado cliente: HUD da Blink Wand, partículas, modelo e renderer da capivara, animações e predicados de modelo.
+Tudo que só existe no lado cliente: HUD da Blink Wand, partículas, os rigs e renderers dos seis mobs, animações e predicados de modelo.
 
 ## Mecânicas
 
@@ -16,11 +16,11 @@ Tudo que só existe no lado cliente: HUD da Blink Wand, partículas, modelo e re
 |---|---|---|
 | [[Client/hud-blink-wand\|hud-blink-wand]] | em-andamento | três pips acima da hotbar, um por carga |
 | [[Client/particulas\|particulas]] | em-andamento | partícula `vohasar_particles`, usada pelo Chisel |
-| [[Client/modelo-e-animacoes\|modelo-e-animacoes]] | em-andamento | modelo quadrúpede, renderer e `AnimationSet` |
+| [[Client/modelo-e-animacoes\|modelo-e-animacoes]] | em-andamento | rigs dos seis mobs, animações, camada emissiva e escala por hitbox |
 
 ## Estado
 
-Providers de partícula e camada de HUD ficam em `Vohasar.ClientModEvents`; camada do modelo e renderer da capivara, em `VohasarClient`.
+Providers de partícula e camada de HUD ficam em `Vohasar.ClientModEvents`; as camadas de modelo e os renderers dos seis mobs, em `VohasarClient`. Cada mob de terra tem rig próprio; `QuadrupedVohasarModel` e `HumanoidVohasarModel` ficam como base dos rigs quadrúpedes e humanoides, e nenhum deles foi visto em jogo.
 
 ## Onde está no código
 

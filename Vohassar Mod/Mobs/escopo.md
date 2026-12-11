@@ -123,11 +123,11 @@ Dois usos de polimorfismo que valem destacar porque removem duplicata de código
 | Curupira | 3 | hostil | soldado ágil (hit-and-run) | 90 | 4 | 2 | 0 | 350 | 24 | 8 | `MONSTER` |
 | Arara | 4 | passivo | ave que voa e empoleira | 8 | 0 | 0 | 0 | 300 | 24 | 2 | `CREATURE` |
 | Boto | 5 | passivo | aquático curioso | 14 | 0 | 0 | 0 | 250 | 16 | 2 | `WATER_CREATURE` |
-| Mapinguari | 6 | hostil | tanque lento | 80 | 10 | 20 | 8 | 210 | 24 | 12 | `MONSTER` |
-| Guardião | 7 | hostil | mini-boss | 200 | 14 | 20 | 8 | 250 | 40 | 50 | `MONSTER` |
+| Mapinguari | 6 | hostil | tanque lento | 80 | 25 | 20 | 8 | 210 | 24 | 12 | `MONSTER` |
+| Guardião | 7 | hostil | mini-boss | 140 | 20 | 20 | 8 | 270 | 40 | 50 | `MONSTER` |
 | Mico-leão-dourado | 9 (opcional) | passivo | arborícola | 10 | 0 | 0 | 0 | 300 | 16 | 1 | `CREATURE` |
 
-Leitura: os passivos são todos dano 0 / armadura 0 — isso não é omissão de tabela, é o contrato do ramo (§2.4). No lado hostil, Tupã-Raiv é o mais rápido e alcança de longe (follow 32); Curupira bate e recua com a maior velocidade e 90 de vida (ajuste da fase 3), mas sem armadura; Mapinguari é vida + armadura com velocidade baixa; Guardião fecha a onda com vida e XP altos. Dano e armadura conversam com a linha vohassaryte sem estourar a escala: nenhum mob comum passa de 4 de armadura, e só o tanque e o mini-boss chegam a 20 (ver regra de tier, §10). A coluna XP é **valor fixo por mob**: as três bases sobrescrevem `getBaseExperienceReward()` devolvendo `spec().xp()` (§2.2), o que anula o `1 + random.nextInt(3)` de `Animal`/`WaterAnimal`.
+Leitura: os passivos são todos dano 0 / armadura 0 — isso não é omissão de tabela, é o contrato do ramo (§2.4). No lado hostil, Tupã-Raiv é o mais rápido e alcança de longe (follow 32); Curupira bate e recua com a maior velocidade e 90 de vida (ajuste da fase 3), mas sem armadura; Mapinguari é vida + armadura com velocidade baixa e o maior dano do ramo, 25 por golpe a cada 3 s (ajuste da fase 6, ver [[Mobs/golpe-do-mapinguari|golpe do Mapinguari]]); Guardião fecha a onda com vida e XP altos. Dano e armadura conversam com a linha vohassaryte sem estourar a escala: nenhum mob comum passa de 4 de armadura, e só o tanque e o mini-boss chegam a 20 (ver regra de tier, §10). A coluna XP é **valor fixo por mob**: as três bases sobrescrevem `getBaseExperienceReward()` devolvendo `spec().xp()` (§2.2), o que anula o `1 + random.nextInt(3)` de `Animal`/`WaterAnimal`.
 
 ## 4. Mecânicas por mob (comportamento, não stats)
 
@@ -135,8 +135,8 @@ Leitura: os passivos são todos dano 0 / armadura 0 — isso não é omissão de
 
 - **Tupã-Raiv** — perseguição direta com `MeleeAttackGoal`; follow range 32 para puxar o jogador de longe e 330‰ para fechar a distância. `nextHitEffect`: descarga elétrica curta (dano extra + Lentidão I por ~2 s), a validar na fase 2.
 - **Curupira** — `HitAndRunMeleeGoal`: aproxima, acerta e recua por alguns ticks, usando 350‰ e o dano menor. `nextHitEffect`: fogo breve ou cegueira curta, a validar na fase 3.
-- **Mapinguari** — aproximação lenta, dano alto, `KNOCKBACK_RESISTANCE = 1`. `nextHitEffect`: atordoamento/letargia, a validar na fase 6.
-- **Guardião** — `attackCooldown` longo (pausas entre golpes) e `nextHitEffect` ciclando os efeitos dos soldados; chefe da onda final. Sem invocação de adds no escopo inicial.
+- **Mapinguari** — aproximação lenta, dano alto (25), `KNOCKBACK_RESISTANCE = 1` e `PacedMeleeAttackGoal` com 60 ticks entre golpes. `nextHitEffect`: Lentidão II por 120 ticks — validado na fase 6.
+- **Guardião** — `PacedMeleeAttackGoal` de 40 ticks (pausas entre golpes) e `nextHitEffect` ciclando os efeitos dos soldados; chefe da onda final. Sem invocação de adds no escopo inicial. Números em [[Mobs/plano-guardiao|plano do Guardião]].
 
 ### 4.2 Ramo passivo
 
@@ -187,7 +187,7 @@ Sem GeckoLib: no vanilla as animações são `AnimationDefinition` + `AnimationC
 | Curupira: attack da base | 1 | 1 | ~10 |
 | Tupã-Raiv exclusiva: ataque de dois braços | 1 | 1 | ~8 |
 | Curupira exclusiva (recuo) | 4 | 1 | ~15 |
-| Mapinguari (rig próprio): idle, walk, attack | 3 | 3 | ~25 |
+| Mapinguari (rig próprio): reusa idle, walk e attack da base humanoide | 3 | 0 | — |
 | Guardião: idle, walk, attack + 3 variantes | 6 | 6 | ~55 |
 | Quadrúpede compartilhado (capivara, mico): idle, walk | 4 | 2 | ~30 |
 | Capivara: sit, eat | 2 | 2 | ~25 |
@@ -408,7 +408,7 @@ A ordem antiga era "todos os hostis, depois todos os passivos". A nova é **base
 - [x] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná. — **feito (§13.7)**
 - [x] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração. — **feito (§13.8)**
 - [x] **6. Mapinguari** — tanque, rig próprio, letargia. — **feito (§13.9)**
-- [ ] **7. Guardião** — mini-boss: ciclo de efeitos e pausas via `SPEC`, sem adds.
+- [ ] **7. Guardião** — mini-boss: ciclo de efeitos e pausas via `SPEC`, sem adds. Números fechados em [[Mobs/plano-guardiao|plano do Guardião]].
 - [ ] **8. Mico-leão-dourado** — opcional, reaproveitando o rig da capivara.
 - [ ] **9. Opcionais de fechamento** — sons/pelagens próprios; spawn natural dos hostis; regra de tier de armadura (>20).
 
@@ -588,7 +588,7 @@ Correção depois da fase: a arara **não voava** — só andava, e por isso nun
 
 Correção depois da fase: colocar o ovo da arara derrubava o jogo com `IllegalArgumentException: Can't find attribute minecraft:generic.flying_speed`. A causa era o `AttributeProfile.toSupplier()`, que monta uma lista fechada de atributos e não incluía `FLYING_SPEED` — `Mob.createMobAttributes()` não o traz (o vanilla o adiciona por mob voador) e o `FlyingMoveControl` o lê no ar. O atributo passou a ser registrado com a mesma velocidade do `SPEC`, e `every_mob_declares_flying_speed` passou a cobrir a classe inteira do erro para qualquer mob novo.
 
-Renovação de arte (2026-12-10): o rig da arara saiu do `AraraModel` de 64×64 e ganhou um de 29 caixas em 128×128, com a cabeça filha do `body`, o bico filho da cabeça, a cauda longa em três penas, asas em três camadas (coberturas, médias e primárias) e pés de papagaio com dois dedos à frente e dois atrás. A altura subiu para 21,5 unidades (pés em y=24, coroa em y=2,5), então o `AraraRenderer` passou a escalar por `0,7 × 16 / 21,5 ≈ 0,521` para manter o desenho em 0,7 bloco; stats, IA e hitbox não mudaram. `ModelGeometryTest` passou a mapear `arara` (128×128) e `./gradlew test` está verde; `runClient` continua pendente.
+Renovação de arte (2026-12-10): o rig da arara saiu do `AraraModel` de 64×64 e ganhou um de 29 caixas em 128×128, com a cabeça filha do `body`, o bico filho da cabeça, a cauda longa em três penas, asas em três camadas (coberturas, médias e primárias) e pés de papagaio com dois dedos à frente e dois atrás. A altura subiu para 21,5 unidades (pés em y=24, coroa em y=2,5), então o `AraraRenderer` passou a escalar por `0,7 × 16 / 21,5 ≈ 0,521` para manter o desenho em 0,7 bloco; stats, IA e hitbox não mudaram. A textura foi repintada em seguida: olho 2×2 no extremo frontal da bochecha branca (íris amarela do lado do bico), asas com só dois azuis constantes (coberturas/médias claras, primárias profundas) e a troca num degrau rígido e espelhado, e peito/barriga num amarelo único e chapado. `ModelGeometryTest` passou a mapear `arara` (128×128) e `./gradlew test` está verde; `runClient` continua pendente.
 
 ### 13.8 Fase 5 — Boto (aquático)
 
@@ -606,7 +606,7 @@ Nota da mecânica: [[Mobs/boto|boto]].
 | Spawn natural em rio | `ModDatapackProvider` (`spawn_boto`, weight 8, 1–2) e `ModEntities.registerSpawnPlacements` | `runData` gerou o biome modifier; regra `IN_WATER` |
 | Curiosidade (§4.2): acompanhar jogador e barco a curta distância | `entity/ai/CuriousSwimmerGoal` (16 blocos de busca, para a 3, só alvo com os pés na água) | `boto_is_curious_about_players_and_boats` |
 | Salto ocasional (§4.2, §6) | `entity/ai/LeapOutOfWaterGoal` (salto do golfinho, 1 em 200 ticks, céu limpo na frente) + animação `jump`, aberta pela flag `BotoMob.isLeaping()` só com o empurrão do salto | `boto_leaps_out_of_water` e `boto_jump_pose_needs_the_leap_impulse` |
-| Rig, animações e textura | `BotoModel`, `BotoAnimations` (`swim`, `surface`, `jump`), `BotoRenderer`, `textures/entity/boto.png` 64×64 | `ModelGeometryTest` cobre o rig; `runClient` não rodado |
+| Rig, animações e textura | `BotoModel`, `BotoAnimations` (`swim`, `surface`, `jump`), `BotoRenderer`, `textures/entity/boto.png` 64×64 (rosa de boto-de-rio) | `ModelGeometryTest` cobre o rig; `runClient` não rodado |
 
 Mudança de implementação: o ar do boto não podia vir de `WaterAnimal` — a base fixa o ar em 300 dentro da água (peixe não afoga) e o gasta em terra. O `BotoMob` usa `getMaxAirSupply` próprio e deixa o gancho de respiração do NeoForge cuidar do ar dentro da água; fora dela o `handleAirSupply` devolve a conta à base, então o ar cai 1/tick. O goal e a conta do ar consultam o fluido pela posição do mundo, e não por `isEyeInFluid`/`isInWaterOrBubble`: esses leem o cache que a entidade só preenche no próprio tick.
 
@@ -614,22 +614,26 @@ Revisão depois da fase: o `TryFindWaterGoal` saiu — `WaterBoundPathNavigation
 
 Verificação: `./gradlew compileJava` OK, `./gradlew runData` OK (loot table do boto, tag de passivos, modelo do ovo e `spawn_boto`), `./gradlew test` OK (`ModelGeometryTest` e `GeneratedAssetsTest`) e `./gradlew runGameTestServer` com **94 testes, todos passaram**. `runClient` não foi executado: rig, textura, `swim`/`surface` e a natação do boto não foram vistos em jogo.
 
+Renovação de arte (2026-12-10): a textura 64×64 do boto foi repintada nos mesmos `texOffs`, sem tocar no rig nem no Java — rosa de boto-de-rio com dorso cinza-rosa salpicado e cicatrizes claras, barriga clara com dobras, olho 2×2 com brilho nas laterais da cabeça, linha da boca no bico alongado e nadadeiras/cauda em rosa mais escuro. `ModelGeometryTest` continua verde; a verificação em jogo segue pendente.
+
 ### 13.9 Fase 6 — Mapinguari (tanque)
 
 Nota da mecânica: [[Mobs/mapinguari|mapinguari]].
 
 | Item do plano | Onde está | Conferência |
 |---|---|---|
-| Stats da §3: 80 vida / 10 dano / 20 armadura / 8 dureza / 210‰ / follow 24 / XP 12 / `MONSTER` | `MapinguariMob.SPEC`, hitbox 1,6 × 2,0 | `every_mob_spawns_with_declared_attributes` |
+| Stats da §3: 80 vida / 25 dano / 20 armadura / 8 dureza / 210‰ / follow 24 / XP 12 / `MONSTER` | `MapinguariMob.SPEC`, hitbox 1,6 × 2,0 | `every_mob_spawns_with_declared_attributes` |
 | `KNOCKBACK_RESISTANCE = 1` (§4.1) | `AttributeProfile` do spec | `mapinguari_hit_causes_lethargy` |
-| Aproximação lenta com dano alto | `MapinguariMob.addCombatGoals` com `MeleeAttackGoal` a 1,0; a lentidão vem do 210‰ | `hostile_mobs_attack_and_drop` |
+| Aproximação lenta com dano alto | `MapinguariMob.addCombatGoals` com `PacedMeleeAttackGoal` a 1,0 e 60 ticks entre golpes; a lentidão vem do 210‰ | `mapinguari_hit_causes_lethargy` e `hostile_mobs_attack_and_drop` |
 | Letargia ao acertar (§4.1) | `MapinguariMob.nextHitEffect`: Lentidão II por 120 ticks | `mapinguari_hit_causes_lethargy` |
 | Loot 0–2 vohasarite | `ModEntityLootTableProvider.hostileDrop()`, comum aos três hostis | `hostile_mobs_attack_and_drop`; `runData` gerou `loot_table/entities/mapinguari.json` |
 | Registro, ovo de spawn e aba | `ModEntities.MAPINGUARI`, `ModItems.MAPINGUARI_SPAWN_EGG`, `ModCreativeModeTabs` | `registryIdsAreStable` com `mapinguari_spawn_egg`; `GeneratedAssetsTest` cobre o modelo do ovo e as traduções |
 | Tag por ramo | `ModEntityTagProvider` | `hostile_mobs.json` lista os três hostis |
 | Rig próprio, idle/walk/attack e textura | `MapinguariModel`, `HumanoidAnimations`, `MapinguariRenderer`, `textures/entity/mapinguari.png` 128×128 | `ModelGeometryTest` cobre as costuras e a textura; **não visto em jogo** |
 
-Decisões tomadas na fase: o ataque é um `MeleeAttackGoal` comum, porque a lentidão do tanque já vem da velocidade do spec e um goal mais lento deixaria o bicho parado; o rig tem 32 unidades e o chão em y=24, então ele mede exatamente os 2,0 blocos da hitbox e o renderer não escala nada; idle, walk e ataque são as definições compartilhadas do rig humanoide, como no Curupira. A revisão da fase tirou o conjunto de animações próprio (o golpe de dois braços era cópia lenta do Tupã-Raiv), o override de escala do renderer, a constante do amplificador e a checagem de goal do gametest, que o teste de ramo hostil já cobre.
+Decisões tomadas na fase: o golpe é um `PacedMeleeAttackGoal` de 60 ticks (3 s), três vezes a cadência vanilla, para o dano de 25 caber num bicho lento; o rig tem 32 unidades e o chão em y=24, então ele mede exatamente os 2,0 blocos da hitbox e o renderer não escala nada; idle, walk e ataque são as definições compartilhadas do rig humanoide, como no Curupira. A revisão da fase tirou o conjunto de animações próprio (o golpe de dois braços era cópia lenta do Tupã-Raiv), o override de escala do renderer, a constante do amplificador e a checagem de goal do gametest, que o teste de ramo hostil já cobre.
+
+Ajuste de balanceamento (2026-12-11): o dano subiu de 10 para 25 e o `MeleeAttackGoal` virou `PacedMeleeAttackGoal` de 60 ticks, para o tanque doer de verdade sem virar uma metralhadora — detalhes e alternativas em [[Mobs/golpe-do-mapinguari|golpe do Mapinguari]].
 
 Armadura 20 já é o teto vanilla (§10); a regra de tier acima de 20 continua adiada para a fase 9.
 

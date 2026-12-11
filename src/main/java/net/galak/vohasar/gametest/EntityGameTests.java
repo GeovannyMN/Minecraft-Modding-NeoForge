@@ -529,8 +529,8 @@ public class EntityGameTests {
     }
 
     /**
-     * Mapinguari (§4.1): the tank ignores knockback and a landed blow leaves the target lethargic —
-     * a long, strong Slowness instead of extra damage.
+     * Mapinguari (§4.1): the tank ignores knockback, hits once every three seconds and a landed blow
+     * leaves the target lethargic — a long, strong Slowness on top of the heavy damage.
      */
     @GameTest(template = "empty")
     public static void mapinguari_hit_causes_lethargy(GameTestHelper helper) {
@@ -538,6 +538,12 @@ public class EntityGameTests {
         helper.assertTrue(mapinguari.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) == 1.0,
                 "the mapinguari must ignore knockback, resistance is "
                         + mapinguari.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+
+        PacedMeleeAttackGoal goal = goalOf(mapinguari, PacedMeleeAttackGoal.class);
+        helper.assertTrue(goal != null && goal.attackIntervalTicks()
+                        == MapinguariMob.ATTACK_INTERVAL_TICKS,
+                "the mapinguari must hit every " + MapinguariMob.ATTACK_INTERVAL_TICKS
+                        + " ticks, got " + (goal == null ? "no paced goal" : goal.attackIntervalTicks()));
 
         Cow target = helper.spawn(EntityType.COW, 2, 1, 1);
         helper.assertTrue(mapinguari.doHurtTarget(target), "the melee hit must land");
