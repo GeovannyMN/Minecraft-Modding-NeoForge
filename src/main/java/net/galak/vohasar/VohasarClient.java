@@ -4,12 +4,14 @@ import net.galak.vohasar.client.model.AraraModel;
 import net.galak.vohasar.client.model.BotoModel;
 import net.galak.vohasar.client.model.CurupiraModel;
 import net.galak.vohasar.client.model.HumanoidVohasarModel;
+import net.galak.vohasar.client.model.MapinguariModel;
 import net.galak.vohasar.client.model.QuadrupedVohasarModel;
 import net.galak.vohasar.client.model.TupaRaivModel;
 import net.galak.vohasar.client.render.AraraRenderer;
 import net.galak.vohasar.client.render.BotoRenderer;
 import net.galak.vohasar.client.render.CapivaraRenderer;
 import net.galak.vohasar.client.render.CurupiraRenderer;
+import net.galak.vohasar.client.render.MapinguariRenderer;
 import net.galak.vohasar.client.render.TupaRaivRenderer;
 import net.galak.vohasar.entity.ModEntities;
 import net.galak.vohasar.item.ModItems;
@@ -49,6 +51,7 @@ public class VohasarClient {
         event.registerLayerDefinition(TupaRaivModel.LAYER_LOCATION, TupaRaivModel::createBodyLayer);
         event.registerLayerDefinition(AraraModel.LAYER_LOCATION, AraraModel::createBodyLayer);
         event.registerLayerDefinition(BotoModel.LAYER_LOCATION, BotoModel::createBodyLayer);
+        event.registerLayerDefinition(MapinguariModel.LAYER_LOCATION, MapinguariModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -58,6 +61,7 @@ public class VohasarClient {
         event.registerEntityRenderer(ModEntities.CURUPIRA.get(), CurupiraRenderer::new);
         event.registerEntityRenderer(ModEntities.ARARA.get(), AraraRenderer::new);
         event.registerEntityRenderer(ModEntities.BOTO.get(), BotoRenderer::new);
+        event.registerEntityRenderer(ModEntities.MAPINGUARI.get(), MapinguariRenderer::new);
     }
 
     @SubscribeEvent

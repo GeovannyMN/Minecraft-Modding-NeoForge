@@ -31,6 +31,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         spawnEggItem(ModItems.CURUPIRA_SPAWN_EGG.get());
         spawnEggItem(ModItems.ARARA_SPAWN_EGG.get());
         spawnEggItem(ModItems.BOTO_SPAWN_EGG.get());
+        spawnEggItem(ModItems.MAPINGUARI_SPAWN_EGG.get());
 
         basicItem(ModItems.GUARANA.get());
         basicItem(ModItems.CHOCOLATED_MILK.get());

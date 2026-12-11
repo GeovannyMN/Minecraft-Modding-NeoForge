@@ -18,6 +18,7 @@ import net.galak.vohasar.client.model.AraraModel;
 import net.galak.vohasar.client.model.BotoModel;
 import net.galak.vohasar.client.model.CurupiraModel;
 import net.galak.vohasar.client.model.HumanoidVohasarModel;
+import net.galak.vohasar.client.model.MapinguariModel;
 import net.galak.vohasar.client.model.QuadrupedVohasarModel;
 import net.galak.vohasar.client.model.TupaRaivModel;
 import net.minecraft.client.model.geom.PartPose;
@@ -81,6 +82,7 @@ class ModelGeometryTest {
         rigs.put("capivara", QuadrupedVohasarModel.createBodyLayer());
         rigs.put("curupira", CurupiraModel.createBodyLayer());
         rigs.put("curupira_glow", CurupiraModel.createBodyLayer());
+        rigs.put("mapinguari", MapinguariModel.createBodyLayer());
         rigs.put("tupa_raiv", TupaRaivModel.createBodyLayer());
         return rigs;
     }

@@ -1,11 +1,11 @@
 ---
 tipo: plano
 status: em-andamento
-atualizado: 2026-12-09
-etapa-atual: "fases 0 a 5 concluídas; fase 6 (Mapinguari) é a próxima"
+atualizado: 2026-12-11
+etapa-atual: "fases 0 a 6 concluídas; fase 7 (Guardião) é a próxima"
 ---
 
-> [!INFO] Escopo da área de mobs: 3 dos 8 mobs planejados não existem no código (mapinguari, guardião e mico-leão-dourado); capivara, arara, Tupã-Raiv, Curupira e boto já existem. A capivara está em [[Mobs/capivara]], e Tupã-Raiv e Curupira em `TupaRaivMob`/`CurupiraMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
+> [!INFO] Escopo da área de mobs: 2 dos 8 mobs planejados não existem no código (guardião e mico-leão-dourado); capivara, arara, Tupã-Raiv, Curupira, boto e mapinguari já existem. A capivara está em [[Mobs/capivara]], e Tupã-Raiv e Curupira em `TupaRaivMob`/`CurupiraMob`. Texto migrado do antigo `docs/mobs.md` (removido; histórico no git) em 2026-12-05 sem reescrita; as fases estão na checklist de `## Etapas`.
 
 # Vohasar — Plano Unificado de Mobs (Hostis + Passivos)
 
@@ -244,6 +244,7 @@ Nova classe `EntityGameTests` — `ModGameTests` já tem 1820 linhas e não deve
 | `parrotPerchesOnModWood` | arara | poleiro em `vohasar_log`/`vohasar_leaves` |
 | `araraFliesToAirTarget` | arara | navegação aérea e subida até um alvo no ar |
 | `dolphinBreathesAtSurface` | boto | ar limitado e superfície |
+| `mapinguari_hit_causes_lethargy` | mapinguari | sem knockback e Lentidão II ao acertar |
 
 Consequência prática: ao adicionar um mob concreto, os testes marcados "todos (por spec)" já o cobrem, porque iteram a lista de specs. Cobertura de loot **não** vira teste: o override de `getKnownEntityTypes()` faz o `runData` falhar para mob conhecido sem tabela (§7.3). Só um hook novo sobrescrito (um efeito de acerto inédito, uma mecânica exclusiva) pede teste próprio.
 
@@ -257,7 +258,7 @@ Consequência prática: ao adicionar um mob concreto, os testes marcados "todos 
 ./gradlew runGameTestServer
 ```
 
-`./gradlew test` roda `GeneratedAssetsTest` (gerados) e `ModelGeometryTest` (rigs e cobertura de textura) e é o portão antes de declarar um mob ou textura pronta. Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **83 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
+`./gradlew test` roda `GeneratedAssetsTest` (gerados) e `ModelGeometryTest` (rigs e cobertura de textura) e é o portão antes de declarar um mob ou textura pronta. Nunca na mesma invocação: `runData` antes, `runGameTestServer` depois, senão o teste lê recursos antigos. Não rodar `runData` quando a mudança é só de documentação. A suíte atual tem **95 gametests em 7 classes** e todos devem seguir passando. Logs em `run/logs/latest.log`.
 
 ## 8. Pacotes e caminhos de arquivo
 
@@ -406,7 +407,7 @@ A ordem antiga era "todos os hostis, depois todos os passivos". A nova é **base
 - [x] **3. Curupira** — reuso do rig humanoide + `HitAndRunMeleeGoal`. — **feito (§13.6)**
 - [x] **4. Arara** — voo, poleiro, ombro, domesticar com guaraná. — **feito (§13.7)**
 - [x] **5. Boto** — valida o ramo aquático (`AbstractVohasarWaterAnimal`) e a respiração. — **feito (§13.8)**
-- [ ] **6. Mapinguari** — tanque, rig próprio, letargia.
+- [x] **6. Mapinguari** — tanque, rig próprio, letargia. — **feito (§13.9)**
 - [ ] **7. Guardião** — mini-boss: ciclo de efeitos e pausas via `SPEC`, sem adds.
 - [ ] **8. Mico-leão-dourado** — opcional, reaproveitando o rig da capivara.
 - [ ] **9. Opcionais de fechamento** — sons/pelagens próprios; spawn natural dos hostis; regra de tier de armadura (>20).
@@ -575,7 +576,7 @@ Nota da mecânica: [[Mobs/arara|arara]].
 | Registro, ovo de spawn e aba | `ModEntities.ARARA`, `ModItems.ARARA_SPAWN_EGG` | `registryIdsAreStable` com `arara_spawn_egg` |
 | Tag por ramo | `ModEntityTagProvider` | `passive_mobs.json` lista capivara e arara |
 | Spawn natural na selva | `ModDatapackProvider` (`spawn_arara`), `ModEntities.registerSpawnPlacements` | `runData` gerou o biome modifier |
-| Rig, animações e textura | `AraraModel`, `AraraAnimations`, `AraraRenderer`, `textures/entity/arara.png` (64×64) | `runClient` não rodado |
+| Rig, animações e textura | `AraraModel`, `AraraAnimations`, `AraraRenderer`, `textures/entity/arara.png` (128×128) | `runClient` não rodado |
 
 Decisões tomadas na fase: a arara **não** estende `ShoulderRidingEntity` (é classe), então o ombro virou `AbstractVohasarShoulderAnimal`; o follow do dono ganhou goal próprio pelo mesmo motivo (`FollowOwnerGoal` exige `TamableAnimal`); e a animação `eat` do orçamento da §6 ficou de fora porque a ave ainda não tem estado de alimentação.
 
@@ -586,6 +587,8 @@ Ajuste depois da fase: o poleiro quase nunca começava — exigia `onGround()` d
 Correção depois da fase: a arara **não voava** — só andava, e por isso nunca chegava ao topo de um tronco. O `FlyingMoveControl` estava lá, mas `createNavigation()` continuava devolvendo o `GroundPathNavigation` de `PathfinderMob`: caminho de solo não sobe nem aceita o alvo aéreo de `WaterAvoidingRandomFlyingGoal`, então `moveTo` voltava vazio e `PerchOnLogGoal` terminava no primeiro tick. A navegação passou a ser `FlyingPathNavigation` (a configuração do `Parrot` vanilla), o `WaterAvoidingRandomStrollGoal` da base é removido para a ave não preferir andar, e `arara_flies_to_an_air_target` confere a subida até um alvo 15 blocos acima. A ave também estava grande: a hitbox caiu de 0,5 × 0,9 para **0,4 × 0,7** e o `AraraRenderer` escala o rig de 17 unidades por `0,7 × 16 / 17`, para o desenho medir os mesmos 0,7 blocos.
 
 Correção depois da fase: colocar o ovo da arara derrubava o jogo com `IllegalArgumentException: Can't find attribute minecraft:generic.flying_speed`. A causa era o `AttributeProfile.toSupplier()`, que monta uma lista fechada de atributos e não incluía `FLYING_SPEED` — `Mob.createMobAttributes()` não o traz (o vanilla o adiciona por mob voador) e o `FlyingMoveControl` o lê no ar. O atributo passou a ser registrado com a mesma velocidade do `SPEC`, e `every_mob_declares_flying_speed` passou a cobrir a classe inteira do erro para qualquer mob novo.
+
+Renovação de arte (2026-12-10): o rig da arara saiu do `AraraModel` de 64×64 e ganhou um de 29 caixas em 128×128, com a cabeça filha do `body`, o bico filho da cabeça, a cauda longa em três penas, asas em três camadas (coberturas, médias e primárias) e pés de papagaio com dois dedos à frente e dois atrás. A altura subiu para 21,5 unidades (pés em y=24, coroa em y=2,5), então o `AraraRenderer` passou a escalar por `0,7 × 16 / 21,5 ≈ 0,521` para manter o desenho em 0,7 bloco; stats, IA e hitbox não mudaram. `ModelGeometryTest` passou a mapear `arara` (128×128) e `./gradlew test` está verde; `runClient` continua pendente.
 
 ### 13.8 Fase 5 — Boto (aquático)
 
@@ -610,3 +613,24 @@ Mudança de implementação: o ar do boto não podia vir de `WaterAnimal` — a 
 Revisão depois da fase: o `TryFindWaterGoal` saiu — `WaterBoundPathNavigation` só monta caminho em água (`allowBreaching` é do tipo golfinho) e o `SmoothSwimmingMoveControl` só move com caminho ativo, então o goal nunca tirava o boto da terra e só ocupava a lista. **O boto encalhado não volta sozinho**: perde 1 tick de ar por tick e depende do jogador. `SurfaceForAirGoal` também perdeu o repath por contador (repete quando `navigation.isDone()`) e a checagem `isInWater()` duplicada. `capybara_follows_the_herd_leader` passou a perguntar ao goal em vez de exigir caminhada: o nível de teste nem sempre dá caminho de solo, o que deixava o teste instável.
 
 Verificação: `./gradlew compileJava` OK, `./gradlew runData` OK (loot table do boto, tag de passivos, modelo do ovo e `spawn_boto`), `./gradlew test` OK (`ModelGeometryTest` e `GeneratedAssetsTest`) e `./gradlew runGameTestServer` com **94 testes, todos passaram**. `runClient` não foi executado: rig, textura, `swim`/`surface` e a natação do boto não foram vistos em jogo.
+
+### 13.9 Fase 6 — Mapinguari (tanque)
+
+Nota da mecânica: [[Mobs/mapinguari|mapinguari]].
+
+| Item do plano | Onde está | Conferência |
+|---|---|---|
+| Stats da §3: 80 vida / 10 dano / 20 armadura / 8 dureza / 210‰ / follow 24 / XP 12 / `MONSTER` | `MapinguariMob.SPEC`, hitbox 1,6 × 2,0 | `every_mob_spawns_with_declared_attributes` |
+| `KNOCKBACK_RESISTANCE = 1` (§4.1) | `AttributeProfile` do spec | `mapinguari_hit_causes_lethargy` |
+| Aproximação lenta com dano alto | `MapinguariMob.addCombatGoals` com `MeleeAttackGoal` a 1,0; a lentidão vem do 210‰ | `hostile_mobs_attack_and_drop` |
+| Letargia ao acertar (§4.1) | `MapinguariMob.nextHitEffect`: Lentidão II por 120 ticks | `mapinguari_hit_causes_lethargy` |
+| Loot 0–2 vohasarite | `ModEntityLootTableProvider.hostileDrop()`, comum aos três hostis | `hostile_mobs_attack_and_drop`; `runData` gerou `loot_table/entities/mapinguari.json` |
+| Registro, ovo de spawn e aba | `ModEntities.MAPINGUARI`, `ModItems.MAPINGUARI_SPAWN_EGG`, `ModCreativeModeTabs` | `registryIdsAreStable` com `mapinguari_spawn_egg`; `GeneratedAssetsTest` cobre o modelo do ovo e as traduções |
+| Tag por ramo | `ModEntityTagProvider` | `hostile_mobs.json` lista os três hostis |
+| Rig próprio, idle/walk/attack e textura | `MapinguariModel`, `HumanoidAnimations`, `MapinguariRenderer`, `textures/entity/mapinguari.png` 128×128 | `ModelGeometryTest` cobre as costuras e a textura; **não visto em jogo** |
+
+Decisões tomadas na fase: o ataque é um `MeleeAttackGoal` comum, porque a lentidão do tanque já vem da velocidade do spec e um goal mais lento deixaria o bicho parado; o rig tem 32 unidades e o chão em y=24, então ele mede exatamente os 2,0 blocos da hitbox e o renderer não escala nada; idle, walk e ataque são as definições compartilhadas do rig humanoide, como no Curupira. A revisão da fase tirou o conjunto de animações próprio (o golpe de dois braços era cópia lenta do Tupã-Raiv), o override de escala do renderer, a constante do amplificador e a checagem de goal do gametest, que o teste de ramo hostil já cobre.
+
+Armadura 20 já é o teto vanilla (§10); a regra de tier acima de 20 continua adiada para a fase 9.
+
+Verificação: `./gradlew compileJava compileTestJava` OK, `./gradlew runData` OK (loot table do mapinguari, tag de hostis e modelo do ovo), `./gradlew test` OK (`ModelGeometryTest` e `GeneratedAssetsTest`) e `./gradlew runGameTestServer` com **95 testes, todos passaram**. `runClient` não foi executado: rig e textura do Mapinguari não foram vistos em jogo.

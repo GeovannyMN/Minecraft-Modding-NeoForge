@@ -2,7 +2,7 @@
 tipo: mecanica
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 # Arara
 
@@ -34,7 +34,7 @@ Comportamentos:
 - **Reprodução:** guaraná alimenta e reproduz; filhote é sempre arara. O filhote encolhe pela metade: `getAgeScale()` 0,5 entra tanto na hitbox (o `LivingEntity` escala as dimensões do tipo) quanto na escala do renderer, então ele mede **0,35** bloco, coerente com o adulto de 0,7.
 - **Loot:** 1–3 `FEATHER`.
 - **Spawn:** ovo de spawn e spawn natural na selva (`#minecraft:is_jungle`, weight 8, grupo 1–3), com `Animal::checkAnimalSpawnRules` em `ON_GROUND`.
-- **Cliente:** rig de ave próprio (`AraraModel`, 64×64) com body, head, beak, tail, duas asas e duas pernas; sombra 0,3. Quatro animações: `idle` no chão, `perch` empoleirada, `fly` (asa batendo) enquanto sobe ou se desloca no ar e `glide` (asas paradas, corpo inclinado) enquanto perde altitude — a batida não segue mais só o flag de "no ar", então descer não bate asa e subir bate sem parar. O rig tem 17 unidades de altura (pés em y=24, topo da cabeça em y=7) e o `AraraRenderer` escala por `0,7 × 16 / 17 ≈ 0,659`, então a ave desenhada mede os mesmos 0,7 blocos da hitbox.
+- **Cliente:** rig de ave próprio (`AraraModel`, 128×128) repintado em 2026-12-10 como arara-azul: corpo azul-cobalto com peito e barriga amarelos, cabeça com coroa, face branca e bochecha com olho lateral, bico escuro em gancho, cauda longa de três penas e asas em três camadas (coberturas, médias e primárias). A cabeça é filha do `body` (o balanço e a inclinação do corpo levam a cabeça junto) e o bico é filho da cabeça, então o olhar o gira também. As pernas têm quatro dedos, dois à frente e dois atrás, como um papagaio. Sombra 0,3. Quatro animações: `idle` no chão, `perch` empoleirada, `fly` (asa batendo) enquanto sobe ou se desloca no ar e `glide` (asas paradas, corpo inclinado) enquanto perde altitude — a batida não segue mais só o flag de "no ar", então descer não bate asa e subir bate sem parar. O rig tem **21,5 unidades** de altura (pés em y=24, topo da coroa em y=2,5) e o `AraraRenderer` escala por `0,7 × 16 / 21,5 ≈ 0,521`, então a ave desenhada mede os mesmos 0,7 blocos da hitbox.
 
 ## Onde está no código
 
@@ -46,16 +46,17 @@ Comportamentos:
 | `src/main/java/net/galak/vohasar/entity/ai/FollowTamedOwnerGoal.java` | seguir o dono sem `TamableAnimal` |
 | `src/main/java/net/galak/vohasar/client/model/AraraModel.java`, `AraraAnimations.java` | rig de ave e animações idle/fly/glide/perch |
 | `src/main/java/net/galak/vohasar/client/render/AraraRenderer.java` | textura, sombra e escala de filhote |
+| `src/main/resources/assets/vohasarpro/textures/entity/arara.png` | textura 128×128 do rig (azul/amarelo, face branca e olho lateral) |
 | `src/main/java/net/galak/vohasar/datagen/ModDatapackProvider.java` | biome modifier `spawn_arara` |
 
 ## Como verificar
 
 1. `./gradlew runGameTestServer` — `arara_is_tamed_with_guarana` (comida, domesticação e cooldown do ombro), `arara_perches_on_mod_wood` (coloca um `vohasar_log` ao lado, confirma que a busca acha o poleiro e que a flag de decolagem limpa o estado), `arara_flies_to_an_air_target` (limpa os goals, manda a navegação a um alvo 15 blocos acima e exige que y suba em 20 ticks — com navegação de solo o `moveTo` falhava), `arara_reaches_a_tall_perch` (levanta um tronco de quatro blocos ao lado, tira os outros goals do caminho e confere as decisões do goal: encontra o topo do tronco, pede um caminho sobre ele e trata como pousada a ave que está em cima do tronco — antes ele esperava o voo terminar em 500 ticks e falhava de vez em quando, porque o goal desiste depois de 200 ticks de aproximação), `arara_ignores_fall_damage` (derruba a ave de 15 blocos e exige vida cheia), `arara_lands_when_the_flight_ends` (corta o caminho com a ave ainda no ar, sem goals, e exige que ela chegue ao chão — um controle que paira não passa), `arara_drops_feathers` (1–3 penas) e `every_passive_mob_has_no_combat_goals` (dano 0 e nenhum goal de ataque).
-2. `./gradlew test` — `ModelGeometryTest` confere o rig da ave: nenhuma caixa pode dividir um plano de face com outra virada para o mesmo lado (o que pisca). O bico começa um pixel dentro da cabeça, as asas meio pixel dentro do corpo, a cauda um pixel dentro do corpo, e a cabeça tem a base no topo do corpo (y = 13) porque tem a mesma largura dele. O teste também falha se `textures/entity/` ganhar um `.png` sem rig cadastrado.
-3. No jogo: `/summon vohasarpro:arara`, ver o voo e o pouso em tronco, correr perto para ela decolar, domesticar com guaraná e clicar com a mão vazia para ir ao ombro.
+2. `./gradlew test` — `ModelGeometryTest` confere o rig da ave: nenhuma caixa pode dividir um plano de face com outra virada para o mesmo lado (o que pisca). O bico entra meio pixel na cabeça, as coberturas das asas meio pixel no peito, a cauda começa sobre o uropígio, a coroa sobrepõe o topo da cabeça e o pescoço cobre a junta corpo/cabeça. O teste também falha se `textures/entity/` ganhar um `.png` sem rig cadastrado.
+3. No jogo: `/summon vohasarpro:arara`, ver o voo e o pouso em tronco, correr perto para ela decolar, domesticar com guaraná e clicar com a mão vazia para ir ao ombro. Na arte, conferir o bico em gancho, a face branca com o olho na lateral, a barriga amarela, as asas em camadas e os dedos dois à frente/dois atrás.
 
 ## Pendências
 
 - O ombro não é testado em movimento: só a domesticação e a flag. O voo tem teste (`arara_flies_to_an_air_target`); o pouso em tronco é testado pelas decisões do goal (`arara_reaches_a_tall_perch`), e o voo até o topo do tronco só se confere em jogo.
 - A animação `eat` do orçamento da §6 não existe: nada a tocaria, já que a ave não tem estado de alimentação.
-- `runClient` nunca foi executado: voo, poleiro, rig, animações e textura não foram vistos em jogo.
+- `runClient` nunca foi executado: voo, poleiro, rig novo, animações e textura não foram vistos em jogo.

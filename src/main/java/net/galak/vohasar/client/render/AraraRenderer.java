@@ -14,8 +14,8 @@ public class AraraRenderer extends MobRenderer<AraraMob, AraraModel<AraraMob>> {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Vohasar.MOD_ID, "textures/entity/arara.png");
 
-    /** Feet at y=24 and top of the head at y=7 in model units, so the rig is 17 units tall. */
-    private static final float MODEL_HEIGHT_UNITS = 17.0F;
+    /** Feet at y=24 and top of the crown at y=2.5 in model units, so the rig is 21.5 units tall. */
+    private static final float MODEL_HEIGHT_UNITS = 21.5F;
     /** Height in blocks the hitbox declares (0.7), so the model must end up the same size. */
     private static final float TARGET_HEIGHT_BLOCKS = 0.7F;
     private static final float ADULT_SCALE = TARGET_HEIGHT_BLOCKS * 16.0F / MODEL_HEIGHT_UNITS;
@@ -34,7 +34,7 @@ public class AraraRenderer extends MobRenderer<AraraMob, AraraModel<AraraMob>> {
 
     /**
      * Same reason as the capybara: {@link MobRenderer} does not shrink babies by itself. The adult
-     * scale makes the 17-unit rig 0.7 blocks tall. It scales about the feet — this hook runs before
+     * scale makes the 21.5-unit rig 0.7 blocks tall. It scales about the feet — this hook runs before
      * the renderer's own -1.501 translate, so that offset is scaled with the model and never lifts it.
      */
     @Override

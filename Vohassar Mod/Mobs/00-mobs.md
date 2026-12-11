@@ -2,13 +2,13 @@
 tipo: sistema
 status: em-andamento
 verificacao: automatizada
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 # Mobs
 
 ## O que é
 
-A hierarquia de entidades do mod e os mobs que a usam. Hoje existem **5 dos 8** planejados: a capivara e a arara (ramo passivo), o Tupã-Raiv e o Curupira (ramo hostil) e o boto (ramo aquático). O plano completo dos oito vive em [[Mobs/escopo|escopo]].
+A hierarquia de entidades do mod e os mobs que a usam. Hoje existem **6 dos 8** planejados: a capivara e a arara (ramo passivo), o Tupã-Raiv, o Curupira e o Mapinguari (ramo hostil) e o boto (ramo aquático). O plano completo dos oito vive em [[Mobs/escopo|escopo]].
 
 ## Mecânicas
 
@@ -20,12 +20,13 @@ A hierarquia de entidades do mod e os mobs que a usam. Hoje existem **5 dos 8** 
 | [[Mobs/curupira\|curupira]] | em-andamento | bate e recua 4 blocos, Cegueira ao acertar, 90 de vida |
 | [[Mobs/arara\|arara]] | em-andamento | voa, empoleira em tronco, domestica com guaraná e vai ao ombro |
 | [[Mobs/boto\|boto]] | em-andamento | nada, ar limitado, sobe para respirar |
-| [[Mobs/escopo#Etapas\|escopo]] | em-andamento | fases 0–5 concluídas; fase 6 (Mapinguari) é a próxima |
+| [[Mobs/mapinguari\|mapinguari]] | em-andamento | tanque lento, não é empurrado, Lentidão II ao acertar |
+| [[Mobs/escopo#Etapas\|escopo]] | em-andamento | fases 0–6 concluídas; fase 7 (Guardião) é a próxima |
 | [[Mobs/escopo\|escopo]] | plano | os 8 mobs planejados, fases 0–9, riscos |
 
 ## Estado
 
-Capivara, Tupã-Raiv, Curupira, Arara e boto existem ponta a ponta: registro, ovo de spawn, atributos, IA, modelo/renderer, loot e gametests. Os outros três mobs do plano não têm código. Nenhum deles foi visto em jogo (`runClient` não rodado).
+Capivara, Tupã-Raiv, Curupira, Arara, boto e Mapinguari existem ponta a ponta: registro, ovo de spawn, atributos, IA, modelo/renderer, loot e gametests. Guardião e mico-leão-dourado ainda não têm código. Nenhum deles foi visto em jogo (`runClient` não rodado).
 
 ## Decisões
 
@@ -36,7 +37,7 @@ Capivara, Tupã-Raiv, Curupira, Arara e boto existem ponta a ponta: registro, ov
 | Caminho | Papel |
 |---|---|
 | `src/main/java/net/galak/vohasar/entity/` | `ModEntities`, `MobSpec`, `AttributeProfile`, `VohasarMob`, `BarteringMob` |
-| `src/main/java/net/galak/vohasar/entity/custom/` | bases abstratas (incluindo `AbstractVohasarWaterAnimal` e `AbstractVohasarShoulderAnimal`), `CapivaraMob`, `TupaRaivMob`, `CurupiraMob`, `AraraMob` e `BotoMob` |
+| `src/main/java/net/galak/vohasar/entity/custom/` | bases abstratas (incluindo `AbstractVohasarWaterAnimal` e `AbstractVohasarShoulderAnimal`), `CapivaraMob`, `TupaRaivMob`, `CurupiraMob`, `MapinguariMob`, `AraraMob` e `BotoMob` |
 | `src/main/java/net/galak/vohasar/entity/ai/` | goals próprios (`RestWhenAloneGoal`, `FollowHerdLeaderGoal`, `HitAndRunMeleeGoal`, `PacedMeleeAttackGoal`, `PerchOnLogGoal`, `FollowTamedOwnerGoal`, `SurfaceForAirGoal`) |
-| `src/main/java/net/galak/vohasar/client/model/` e `client/render/` | rigs `QuadrupedVohasarModel`/`HumanoidVohasarModel`/`TupaRaivModel`/`AraraModel`/`BotoModel`, animações e renderers, com `HumanoidVohasarRenderer` como base dos dois hostis |
+| `src/main/java/net/galak/vohasar/client/model/` e `client/render/` | rigs `QuadrupedVohasarModel`/`HumanoidVohasarModel`/`TupaRaivModel`/`MapinguariModel`/`AraraModel`/`BotoModel`, animações e renderers, com `HumanoidVohasarRenderer` como base dos três hostis |
 | `src/main/java/net/galak/vohasar/gametest/EntityGameTests.java` | testes de entidade |

@@ -22,12 +22,14 @@ import net.galak.vohasar.entity.custom.AbstractVohasarWaterAnimal;
 import net.galak.vohasar.entity.custom.AraraMob;
 import net.galak.vohasar.entity.custom.BotoMob;
 import net.galak.vohasar.entity.custom.CapivaraMob;
+import net.galak.vohasar.entity.custom.MapinguariMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.galak.vohasar.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
@@ -523,6 +525,30 @@ public class EntityGameTests {
         helper.assertTrue(curupira.doHurtTarget(target), "the melee hit must land");
         helper.assertTrue(target.hasEffect(MobEffects.BLINDNESS),
                 "the curupira blow must blind");
+        helper.succeed();
+    }
+
+    /**
+     * Mapinguari (§4.1): the tank ignores knockback and a landed blow leaves the target lethargic —
+     * a long, strong Slowness instead of extra damage.
+     */
+    @GameTest(template = "empty")
+    public static void mapinguari_hit_causes_lethargy(GameTestHelper helper) {
+        MapinguariMob mapinguari = helper.spawn(ModEntities.MAPINGUARI.get(), 1, 1, 1);
+        helper.assertTrue(mapinguari.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) == 1.0,
+                "the mapinguari must ignore knockback, resistance is "
+                        + mapinguari.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+
+        Cow target = helper.spawn(EntityType.COW, 2, 1, 1);
+        helper.assertTrue(mapinguari.doHurtTarget(target), "the melee hit must land");
+
+        MobEffectInstance lethargy = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        helper.assertTrue(lethargy != null, "a mapinguari blow must leave the target lethargic");
+        helper.assertTrue(lethargy.getAmplifier() == 1,
+                "lethargy must be Slowness II, got amplifier " + lethargy.getAmplifier());
+        helper.assertTrue(lethargy.getDuration() == MapinguariMob.LETHARGY_TICKS,
+                "lethargy must last " + MapinguariMob.LETHARGY_TICKS + " ticks, got "
+                        + lethargy.getDuration());
         helper.succeed();
     }
 

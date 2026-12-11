@@ -7,6 +7,7 @@ import net.galak.vohasar.entity.custom.AraraMob;
 import net.galak.vohasar.entity.custom.BotoMob;
 import net.galak.vohasar.entity.custom.CapivaraMob;
 import net.galak.vohasar.entity.custom.CurupiraMob;
+import net.galak.vohasar.entity.custom.MapinguariMob;
 import net.galak.vohasar.entity.custom.TupaRaivMob;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -54,6 +55,9 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<BotoMob>> BOTO =
             define("boto", BotoMob::new, BotoMob.SPEC);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MapinguariMob>> MAPINGUARI =
+            define("mapinguari", MapinguariMob::new, MapinguariMob.SPEC);
 
     private ModEntities() {
     }
