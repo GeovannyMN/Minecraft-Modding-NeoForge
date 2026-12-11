@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-08T22:21:03.4688312	Item Models: vohasarpro
+// 1.21.1	2026-12-10T21:51:04.1937874	Item Models: vohasarpro
 30b04e3d28e6c67017a1426aa6100af17740955d assets/vohasarpro/models/item/acai.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/vohasarpro/models/item/arara_spawn_egg.json
 250680c2884a8fd1fa860eed30dae5bb6987e74a assets/vohasarpro/models/item/baked_cassava.json
@@ -15,6 +15,7 @@ fa4abea5247489b18d6c63f7d8c641c7f263587d assets/vohasarpro/models/item/chisel_us
 eac15441af36ecb5d500c9f946a894a6b3c8ce17 assets/vohasarpro/models/item/chocolated_milk.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/vohasarpro/models/item/curupira_spawn_egg.json
 b58dad5527b916cfdd37716f94a9eec5ad486205 assets/vohasarpro/models/item/guarana.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/vohasarpro/models/item/mapinguari_spawn_egg.json
 6be2d76c456bbc04d92017eb2a70b98877476c7d assets/vohasarpro/models/item/raw_vohasarite.json
 1fc3ecbfb8a94f17381cc5f5b11c9e29d61d3ae2 assets/vohasarpro/models/item/sweet_potato.json
 1fc3ecbfb8a94f17381cc5f5b11c9e29d61d3ae2 assets/vohasarpro/models/item/sweet_potatoes.json
