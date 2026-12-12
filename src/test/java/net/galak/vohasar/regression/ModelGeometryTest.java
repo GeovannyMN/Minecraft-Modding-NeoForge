@@ -24,6 +24,7 @@ import net.galak.vohasar.client.model.TupaRaivModel;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDefinition;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MaterialDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.model.geom.builders.UVPair;
@@ -63,6 +64,9 @@ class ModelGeometryTest {
     private static final Path ENTITY_TEXTURES = Path.of("src/main/resources/assets/vohasarpro/textures/entity");
 
     private static final Field MESH = accessible(LayerDefinition.class, "mesh");
+    private static final Field MATERIAL = accessible(LayerDefinition.class, "material");
+    private static final Field TEX_WIDTH = accessible(MaterialDefinition.class, "xTexSize");
+    private static final Field TEX_HEIGHT = accessible(MaterialDefinition.class, "yTexSize");
     private static final Field PART_POSE = accessible(PartDefinition.class, "partPose");
     private static final Field PART_CUBES = accessible(PartDefinition.class, "cubes");
     private static final Field PART_CHILDREN = accessible(PartDefinition.class, "children");
@@ -83,6 +87,7 @@ class ModelGeometryTest {
         rigs.put("curupira", CurupiraModel.createBodyLayer());
         rigs.put("curupira_glow", CurupiraModel.createBodyLayer());
         rigs.put("mapinguari", MapinguariModel.createBodyLayer());
+        rigs.put("mapinguari_glow", MapinguariModel.createBodyLayer());
         rigs.put("tupa_raiv", TupaRaivModel.createBodyLayer());
         return rigs;
     }
@@ -92,6 +97,44 @@ class ModelGeometryTest {
     void noCoplanarFaces() throws Exception {
         for (Map.Entry<String, LayerDefinition> rig : rigsByTexture().entrySet()) {
             assertNoCoplanarFaces(rig.getKey(), rig.getValue());
+        }
+    }
+
+    @Test
+    @DisplayName("every box UV region fits the sheet and no two regions overlap")
+    void uvRegionsFitTheSheet() throws Exception {
+        for (Map.Entry<String, LayerDefinition> rig : rigsByTexture().entrySet()) {
+            LayerDefinition layer = rig.getValue();
+            Object material = MATERIAL.get(layer);
+            int texWidth = (int) TEX_WIDTH.get(material);
+            int texHeight = (int) TEX_HEIGHT.get(material);
+            List<UvRect> rects = new ArrayList<>();
+            collectUv(((MeshDefinition) MESH.get(layer)).getRoot(), rects);
+
+            List<String> problems = new ArrayList<>();
+            for (UvRect rect : rects) {
+                if (rect.u() < 0 || rect.v() < 0
+                        || rect.u() + rect.width() > texWidth
+                        || rect.v() + rect.height() > texHeight) {
+                    problems.add(rect.describe() + " runs past the " + texWidth + "x" + texHeight + " sheet");
+                }
+            }
+            for (int a = 0; a < rects.size(); a++) {
+                for (int b = a + 1; b < rects.size(); b++) {
+                    UvRect first = rects.get(a);
+                    UvRect second = rects.get(b);
+                    if (first.sameRegion(second)) {
+                        continue;
+                    }
+                    String clash = first.overlap(second);
+                    if (clash != null) {
+                        problems.add(clash);
+                    }
+                }
+            }
+            assertTrue(problems.isEmpty(), rig.getKey() + ".png has an ambiguous UV layout (boxes would"
+                    + " share pixels): " + problems + " — a texOffs only moves a box; it does not shrink"
+                    + " the face region that the box dimensions demand");
         }
     }
 
@@ -184,6 +227,28 @@ class ModelGeometryTest {
                 + " (u=" + uFrom + ".." + (uTo - 1) + " v=" + vFrom + ".." + (vTo - 1)
                 + "), where the muzzle box hides them: " + hidden
                 + " — move the eyes above or beside the muzzle");
+    }
+
+    @Test
+    @DisplayName("boto texture stays five flat colours")
+    void botoTextureUsesFiveFlatColours() throws IOException {
+        BufferedImage texture = readTexture("boto");
+        assertEquals(64, texture.getWidth(), "boto.png is a 64x64 sheet");
+        assertEquals(64, texture.getHeight(), "boto.png is a 64x64 sheet");
+
+        Set<Integer> colours = new TreeSet<>();
+        for (int u = 0; u < texture.getWidth(); u++) {
+            for (int v = 0; v < texture.getHeight(); v++) {
+                int argb = texture.getRGB(u, v);
+                if ((argb >>> 24) != 0) {
+                    colours.add(argb & 0xFFFFFF);
+                }
+            }
+        }
+        assertEquals(5, colours.size(), "boto.png must stay flat: five opaque colours, no shading,"
+                + " no dithering. Found " + colours.stream()
+                        .map(colour -> String.format("#%06X", colour))
+                        .collect(Collectors.joining(", ")));
     }
 
     private static float volume(CubeDefinition cube) throws Exception {
@@ -291,6 +356,24 @@ class ModelGeometryTest {
         return Math.abs(a - b) < EPSILON;
     }
 
+    private static void collectUv(PartDefinition part, List<UvRect> rects) throws Exception {
+        @SuppressWarnings("unchecked")
+        List<CubeDefinition> cubes = (List<CubeDefinition>) PART_CUBES.get(part);
+        for (CubeDefinition cube : cubes) {
+            UVPair texCoord = (UVPair) CUBE_TEX_COORD.get(cube);
+            Vector3f size = dimensions(cube);
+            rects.add(new UvRect(
+                    Math.round(texCoord.u()),
+                    Math.round(texCoord.v()),
+                    Math.round(2.0F * (size.x() + size.z())),
+                    Math.round(size.y() + size.z())));
+        }
+
+        for (PartDefinition child : childrenOf(part).values()) {
+            collectUv(child, rects);
+        }
+    }
+
     private static void collect(String name, PartDefinition part, float x, float y, float z,
                                 List<Box> boxes) throws Exception {
         PartPose pose = (PartPose) PART_POSE.get(part);
@@ -349,6 +432,31 @@ class ModelGeometryTest {
                 case 1 -> this.maxY;
                 default -> this.maxZ;
             };
+        }
+    }
+
+    /** UV footprint of one box on the sheet: the faces tile 2(w+d) by (h+d) texels. */
+    private record UvRect(int u, int v, int width, int height) {
+
+        boolean sameRegion(UvRect other) {
+            return this.u == other.u && this.v == other.v
+                    && this.width == other.width && this.height == other.height;
+        }
+
+        String overlap(UvRect other) {
+            int horizontal = Math.min(this.u + this.width, other.u + other.width)
+                    - Math.max(this.u, other.u);
+            int vertical = Math.min(this.v + this.height, other.v + other.height)
+                    - Math.max(this.v, other.v);
+            if (horizontal <= 0 || vertical <= 0) {
+                return null;
+            }
+            return describe() + " overlaps " + other.describe();
+        }
+
+        String describe() {
+            return "u=" + this.u + ".." + (this.u + this.width - 1)
+                    + " v=" + this.v + ".." + (this.v + this.height - 1);
         }
     }
 }

@@ -22,6 +22,10 @@ Tudo que só existe no lado cliente: HUD da Blink Wand, partículas, os rigs e r
 
 Providers de partícula e camada de HUD ficam em `Vohasar.ClientModEvents`; as camadas de modelo e os renderers dos seis mobs, em `VohasarClient`. Cada mob de terra tem rig próprio; `QuadrupedVohasarModel` e `HumanoidVohasarModel` ficam como base dos rigs quadrúpedes e humanoides, e nenhum deles foi visto em jogo.
 
+## Decisões
+
+- [[Client/texturas-dos-rigs|texturas-dos-rigs]] — 64×64 só para rigs que cabem em 4096 texels; arara, curupira, mapinguari e Tupã-Raiv ficam 128×128.
+
 ## Onde está no código
 
 | Caminho | Papel |

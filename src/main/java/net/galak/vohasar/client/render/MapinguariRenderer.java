@@ -16,5 +16,6 @@ public class MapinguariRenderer extends HumanoidVohasarRenderer<MapinguariMob> {
         super(context, TEXTURE, 0.9F,
                 new MapinguariModel<>(context.bakeLayer(MapinguariModel.LAYER_LOCATION),
                         HumanoidAnimations.create()));
+        this.addLayer(new MapinguariEyesLayer(this));
     }
 }
