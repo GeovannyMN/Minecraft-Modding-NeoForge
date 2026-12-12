@@ -1,9 +1,3 @@
-/gamemode survival
-/gamemode creative
-/time set day
-/time set ni
-/time set night
-/kill @a
 /time set day
 /gam
 /gamemode survival
@@ -47,4 +41,10 @@
 /time set day
 /gamemode survival
 /gamemode creative
+/gamemode survival
+/gamemode creative
+/time set day
+/gamemode survival
+/gamemode creative
+/time set day
 /gamemode survival
